@@ -28,7 +28,7 @@ function Label({ htmlFor, children }) {
 }
 
 function Login() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const authContext = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -90,12 +90,16 @@ function Login() {
       setAccessToken(response.access_token);
       setRefreshToken(response.refresh_token);
 
-      if (response.roles[0] === "seller") {
+      // An account can have several roles: a traveller who became a seller keeps "customer" and
+      // gets "seller" ([customer, seller]). Only the first role was checked, so those sellers were
+      // told "not a seller account yet" at every sign-in (2026-12-02).
+      const roles = (response.roles || []).map((r) => String(r).toLowerCase());
+      if (roles.includes("seller") || roles.includes("super-admin")) {
         authContext.login(response.access_token, response.refresh_token, { remember: keepSignedIn });
       } else {
         setIsSubmitting(false);
         setUserId(response.id);
-        setRole(response.roles[0]);
+        setRole(roles[0] || "customer");
       }
     } catch (res) {
       setIsSubmitting(false);
@@ -231,6 +235,34 @@ function Login() {
                 >
                   {t("Become a seller")}
                 </SoftButton>
+                {/* A traveller who came here by mistake: their bookings are on rents.ma. And the
+                    Sign in button was gone, so another account could not be tried. */}
+                <SoftButton
+                  sx={{ mt: 1.25, py: 1.5 }}
+                  variant="outlined"
+                  color="info"
+                  fullWidth
+                  component="a"
+                  href={i18n.language === "fr" ? "https://rents.ma/fr/dashboard/reservations" : "https://rents.ma/en/dashboard/reservations"}
+                >
+                  {t("I'm a traveller: see my bookings on rents.ma")}
+                </SoftButton>
+                <Box textAlign="center" mt={1.5}>
+                  <SoftTypography
+                    component="button"
+                    type="button"
+                    variant="button"
+                    color="text"
+                    fontWeight="medium"
+                    onClick={() => {
+                      setRole(null);
+                      setInputs({ email: "", password: "" });
+                    }}
+                    sx={{ background: "none", border: 0, cursor: "pointer", textDecoration: "underline" }}
+                  >
+                    {t("Use another account")}
+                  </SoftTypography>
+                </Box>
               </Box>
             )}
           </Box>

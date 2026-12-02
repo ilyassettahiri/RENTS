@@ -43,14 +43,15 @@ export const AuthContextProvider = ({ children }) => {
 
       // Fetch user role info
       const userRes = await CrudService.getUser(profileData.id);
-      const roleRelation = userRes?.included?.find(
-        (item) => item.type === 'roles' || item.type === 'role'
-      );
-
-      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+      // All the account's roles, not only the first: a traveller who became a seller has
+      // [customer, seller], and the first one ("customer") sent them back to "Become a seller" on
+      // every page, even after they had filled it in (2026-12-02).
+      const roleNames = (userRes?.included || [])
+        .filter((item) => item.type === 'roles' || item.type === 'role')
+        .map((item) => String(item?.attributes?.name || '').toLowerCase());
       let mappedRole = 'customer';
-      if (dbRoleName === 'super-admin') mappedRole = 'super admin';
-      if (dbRoleName === 'seller')      mappedRole = 'seller';
+      if (roleNames.includes('seller')) mappedRole = 'seller';
+      if (roleNames.includes('super-admin')) mappedRole = 'super admin';
 
       settledRef.current = {
         token: Cookies.get("authToken"),
