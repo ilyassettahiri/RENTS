@@ -34,7 +34,9 @@ import { NAV } from '../../../config-layout';
 // button (the drawer code is then only downloaded on the first tap).
 export default function NavMobile({ data, open, onClose }) {
   const pathname = usePathname();
-  const { isAuthenticated } = useContext(AuthContext);
+  const { isAuthenticated, userRole, user } = useContext(AuthContext);
+  // A company signed in here also gets a way to its seller dashboard (its customers' bookings)
+  const isCompany = userRole === 'seller' || Boolean(user?.attributes?.has_store ?? user?.has_store);
 
   const { t, i18n } = useTranslation();
   const isFr = i18n?.language?.startsWith('fr');
@@ -168,6 +170,21 @@ export default function NavMobile({ data, open, onClose }) {
               </>
             )}
           </Stack>
+          {isAuthenticated && isCompany && (
+            <Box sx={{ px: 2.5, mt: -1, mb: 2 }}>
+              <Button
+                fullWidth
+                variant="outlined"
+                color="primary"
+                href="https://accounts.rents.ma/dashboard"
+                onClick={mobileOpen.onFalse}
+                startIcon={<Iconify icon="solar:shop-bold-duotone" />}
+                sx={{ textTransform: 'none', fontWeight: 700, py: 1.1 }}
+              >
+                {t('accountSellerButton')}
+              </Button>
+            </Box>
+          )}
 
           <Typography variant="overline" sx={{ display: 'block', px: 3, pb: 0.5, color: 'text.disabled' }}>
             {t('menuRent')}

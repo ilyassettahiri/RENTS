@@ -292,6 +292,31 @@ export default function AccountLayout({ children }) {
             {t('accountBrowse')}
           </Button>
         </Stack>
+
+        {/* A company signed in here: "My reservations" lists only trips it booked as a traveller
+            (its customers' bookings are excluded on purpose), so it looked empty. Point to the
+            seller dashboard, where the store's bookings are. */}
+        {(authContext?.userRole === 'seller' || (authContext?.user?.attributes?.has_store ?? authContext?.user?.has_store)) && (
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={1.5}
+            alignItems={{ sm: 'center' }}
+            justifyContent="space-between"
+            sx={{ mt: 3, p: 2, borderRadius: 2, bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}
+          >
+            <Typography variant="body2" sx={{ color: 'grey.300', lineHeight: 1.5 }}>
+              {t('accountSellerNote')}
+            </Typography>
+            <Button
+              href="https://accounts.rents.ma/dashboard"
+              variant="outlined"
+              size="small"
+              sx={{ flexShrink: 0, alignSelf: { xs: 'flex-start', sm: 'center' }, textTransform: 'none', fontWeight: 700, color: 'common.white', borderColor: 'rgba(255,255,255,0.5)', '&:hover': { borderColor: 'common.white' } }}
+            >
+              {t('accountSellerButton')}
+            </Button>
+          </Stack>
+        )}
       </Box>
 
       <Container

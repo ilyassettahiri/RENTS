@@ -110,16 +110,14 @@ const AuthContextProvider = ({ children, initialAuthState = false, city: cityPro
     queryFn: async () => {
       const res = await CrudService.getUser(userId);
 
-      const roleRelation = res?.included?.find(
-        (item) => item.type === 'roles' || item.type === 'role'
-      );
-
-      const dbRoleName = roleRelation?.attributes?.name?.toLowerCase() || 'customer';
+      // All the account's roles, not only the first (a traveller who became a seller has both)
+      const roleNames = (res?.included || [])
+        .filter((item) => item.type === 'roles' || item.type === 'role')
+        .map((item) => String(item?.attributes?.name || '').toLowerCase());
 
       let evaluatedRole = 'customer';
-      if (dbRoleName === 'super-admin') evaluatedRole = 'super admin';
-      if (dbRoleName === 'seller')      evaluatedRole = 'seller';
-      if (dbRoleName === 'customer')    evaluatedRole = 'customer';
+      if (roleNames.includes('seller')) evaluatedRole = 'seller';
+      if (roleNames.includes('super-admin')) evaluatedRole = 'super admin';
 
       setUserRole(evaluatedRole);
       return evaluatedRole;

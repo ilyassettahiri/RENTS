@@ -381,5 +381,7 @@
   "footerPayPickup": "Pay the company at pickup",
   "footerPayFree": "Free cancellation up to 24 h before",
   "homeStatOffers_one": "offer from verified companies",
-  "homeStatOffers_other": "offers from verified companies"
+  "homeStatOffers_other": "offers from verified companies",
+  "accountSellerNote": "You also have a company account. Your customers' bookings are in your seller dashboard; this page shows the trips you booked as a traveller.",
+  "accountSellerButton": "Open my seller dashboard"
 }
