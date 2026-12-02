@@ -54,11 +54,15 @@ const CheckoutSchema = Yup.object().shape({
 
 
     phoneNumber: Yup.string()
-        // "00212 6…" is the same as "+212 6…": accept it instead of refusing the number.
-        .transform((value) => (typeof value === 'string' ? value.trim().replace(/^00(?=\d)/, '+') : value))
+        // "00212 6…" is the same as "+212 6…": accept it instead of refusing the number. "+44 (0)7700…":
+        // the "(0)" is dropped in international format (kept, the number became +4407700…, which
+        // WhatsApp and phone links can't reach).
+        .transform((value) =>
+          typeof value === 'string' ? value.trim().replace(/^00(?=\d)/, '+').replace(/\(\s*0\s*\)/g, '') : value
+        )
         .required('Phone number is required')
         .matches(
-          /^\+[\d\s()-]{7,20}$/,
+          /^\+[\d\s().-]{7,20}$/,
           'Add your country code, e.g. +212 612 345 678'
         )
         .test('digit-count', 'Phone number must contain between 8 and 15 digits', (value) => {

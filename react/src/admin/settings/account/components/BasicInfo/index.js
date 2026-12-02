@@ -286,11 +286,11 @@ function BasicInfo({ user }) {
         setPhoneNumber({
           ...phoneNumber,
           text: newValue,
-          error: newValue.trim().length < 1 || !/^\+?[\d\s\-()]+$/.test(newValue) || newValue.replace(/\D/g, "").length < 9 || newValue.replace(/\D/g, "").length > 15,
+          error: newValue.trim().length < 1 || !/^\+?[\d\s\-().]+$/.test(newValue) || newValue.replace(/\D/g, "").length < 9 || newValue.replace(/\D/g, "").length > 15,
           textError:
             newValue.trim().length < 1
               ? "The Phone Number is required."
-              : !/^\+?[\d\s\-()]+$/.test(newValue)
+              : !/^\+?[\d\s\-().]+$/.test(newValue)
               ? "Use digits, with an optional + and country code (e.g. +212 6 12 34 56 78)."
               : newValue.replace(/\D/g, "").length < 9 || newValue.replace(/\D/g, "").length > 15
               ? "The phone number must have 9 to 15 digits."
@@ -496,7 +496,7 @@ function BasicInfo({ user }) {
       // Phone Number validation
       if (
         phoneNumber.text.trim().length === 0 ||
-        !/^\+?[\d\s\-()]+$/.test(phoneNumber.text) ||
+        !/^\+?[\d\s\-().]+$/.test(phoneNumber.text) ||
         phoneNumber.text.replace(/\D/g, "").length < 9 ||
         phoneNumber.text.replace(/\D/g, "").length > 15
       ) {
@@ -506,7 +506,7 @@ function BasicInfo({ user }) {
           textError:
             phoneNumber.text.trim().length === 0
               ? "The Phone Number is required."
-              : !/^\+?[\d\s\-()]+$/.test(phoneNumber.text)
+              : !/^\+?[\d\s\-().]+$/.test(phoneNumber.text)
               ? "Use digits, with an optional + and country code (e.g. +212 6 12 34 56 78)."
               : "The phone number must have 9 to 15 digits.",
         });

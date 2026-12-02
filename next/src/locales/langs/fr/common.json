@@ -838,7 +838,7 @@
   "reviewInviteAlready": "Cette réservation a déjà un avis. Merci !",
   "reviewInviteSeeListing": "Voir l'annonce",
   "reviewInviteInvalidTitle": "Ce lien ne fonctionne pas",
-  "reviewInviteInvalidText": "Il a peut-être expiré (les liens durent 60 jours). Vous pouvez toujours donner votre avis depuis la page de l'annonce après connexion.",
+  "reviewInviteInvalidText": "Il a peut-être expiré (les liens durent 60 jours). Demandez un nouveau lien à la société de location, ou écrivez-nous sur WhatsApp ou à contact@rents.ma et nous vous l'enverrons.",
   "reviewInviteNotYetTitle": "Pas encore",
   "reviewInviteNotYetText": "Vous pourrez donner votre avis une fois votre location commencée.",
   "reviewInviteFailed": "Votre avis n'a pas pu être envoyé. Réessayez.",

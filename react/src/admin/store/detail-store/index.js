@@ -279,7 +279,7 @@ function DetailStore() {
     const newValue = e.target.value;
     
     // Allows optional leading '+', digits, spaces, and hyphens
-    const phoneRegex = /^\+?[0-9\s\-]+$/;
+    const phoneRegex = /^\+?[0-9\s\-().]+$/;
     const digitsOnly = newValue.replace(/\D/g, "");
 
     const isEmpty = newValue.trim().length < 1;
@@ -335,11 +335,11 @@ function DetailStore() {
     setEmail({
       ...email,
       text: newValue,
-      error: newValue.trim().length < 1 || !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(newValue),
+      error: newValue.trim().length < 1 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newValue),
       textError:
         newValue.trim().length < 1
           ? "The Email is required"
-          : !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(newValue)
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newValue)
           ? "The Email format is invalid"
           : "",
     });
@@ -509,7 +509,7 @@ function DetailStore() {
 
       const phoneDigitsOnly = phone.text.replace(/\D/g, "");
       const isPhoneEmpty = phone.text.trim().length < 1;
-      const isPhoneFormatInvalid = !/^\+?[0-9\s\-]+$/.test(phone.text);
+      const isPhoneFormatInvalid = !/^\+?[0-9\s\-().]+$/.test(phone.text);
       const isPhoneLengthInvalid = phoneDigitsOnly.length < 8 || phoneDigitsOnly.length > 15;
 
       if (isPhoneEmpty || isPhoneFormatInvalid || isPhoneLengthInvalid) {
@@ -532,7 +532,7 @@ function DetailStore() {
 
     if (
       email.text.trim().length < 1 ||
-      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email.text) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.text) ||
       urlPattern.test(email.text)
     ) {
       setIsSubmitting(false);
@@ -542,7 +542,7 @@ function DetailStore() {
         textError:
           email.text.trim().length < 1
             ? "The Email is required."
-            : !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email.text)
+            : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.text)
             ? "The Email format is invalid."
             : "The Email cannot contain URLs.",
       });
@@ -950,9 +950,15 @@ function DetailStore() {
                                     onChange={changeEmailHandler}
                                     error={email.error}
                                   />
-                                  {email.error && (
+                                  {email.error ? (
                                     <SoftTypography variant="caption" color="error" fontWeight="light">
                                       {t(email.textError)}
+                                    </SoftTypography>
+                                  ) : (
+                                    // Booking confirmations and pickup reminders set this address as their
+                                    // reply-to (2026-12-02): say so, so companies use an inbox they read
+                                    <SoftTypography variant="caption" color="text" display="block" mt={0.5} lineHeight={1.4}>
+                                      {t("Travellers' replies to their booking emails come to this address.")}
                                     </SoftTypography>
                                   )}
                                 </SoftBox>

@@ -25,8 +25,9 @@ const SHOW_AFTER_MS = 1500;
 const HIDE_AFTER_MS = 10000;
 const HIDE_AFTER_SCROLL_PX = 300;
 
-// Not during booking, sign-in or in the account area, where a prompt would only distract.
-const SKIP = /^\/(en|fr)\/(checkout|auth|dashboard|thank-you|verification)(\/|$)/;
+// Not during booking, sign-in, the account area or a review link (a personal one-off page, in the
+// language the email was sent in), where a prompt would only distract or cover the title.
+const SKIP = /^\/(en|fr)\/(checkout|auth|dashboard|thank-you|verification|review)(\/|$)/;
 
 const TEXT = {
   fr: { message: 'Cette page existe en français.', action: 'Voir en français', close: 'Fermer' },

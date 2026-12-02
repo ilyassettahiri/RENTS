@@ -113,7 +113,7 @@ function CreateStore() {
 
     // International Phone Validation (allows country code +, spaces, hyphens, and 8-15 digits)
     if (fieldName === "Phone") {
-      const phoneRegex = /^\+?[0-9\s\-]+$/;
+      const phoneRegex = /^\+?[0-9\s\-().]+$/;
       const digitsOnly = textValue.replace(/\D/g, "");
 
       if (!phoneRegex.test(textValue)) {
@@ -124,7 +124,7 @@ function CreateStore() {
       }
     }
 
-    if (fieldName === "Email" && !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(textValue)) {
+    if (fieldName === "Email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(textValue)) {
       return t("The Email format is invalid.");
     }
 
@@ -433,9 +433,13 @@ function CreateStore() {
                         onChange={handleInputChange}
                         error={!!errors.email}
                       />
-                      {errors.email && (
+                      {errors.email ? (
                         <SoftTypography variant="caption" color="error" fontWeight="light" sx={{ mt: 0.5, display: "block" }}>
                           {errors.email}
+                        </SoftTypography>
+                      ) : (
+                        <SoftTypography variant="caption" color="text" sx={{ mt: 0.5, display: "block", lineHeight: 1.4 }}>
+                          {t("Travellers' replies to their booking emails come to this address.")}
                         </SoftTypography>
                       )}
                     </SoftBox>
