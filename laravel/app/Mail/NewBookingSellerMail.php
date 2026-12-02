@@ -35,6 +35,11 @@ class NewBookingSellerMail extends Mailable implements ShouldQueue
             ? '🔔 Nouvelle réservation n°' . $this->reservation->id . ' - Rents.ma'
             : '🔔 New Booking Received #' . $this->reservation->id . ' - Rents.ma';
 
+        // Replies go to the traveller who booked (see App\Support\BookingReplyTo)
+        if ($replyTo = \App\Support\BookingReplyTo::traveller($this->reservation)) {
+            $this->replyTo($replyTo[0], $replyTo[1]);
+        }
+
         return $this->subject($subject)
                     ->view('emails.new_booking_seller');
     }

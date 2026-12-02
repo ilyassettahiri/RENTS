@@ -41,6 +41,11 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
             ? 'Confirmation de réservation n°' . $this->reservation->id . ' - Rents.ma'
             : 'Booking Confirmation #' . $this->reservation->id . ' - Rents.ma';
 
+        // Replies go to the company of the booking (see App\Support\BookingReplyTo)
+        if ($replyTo = \App\Support\BookingReplyTo::company($this->reservation)) {
+            $this->replyTo($replyTo[0], $replyTo[1]);
+        }
+
         return $this->subject($subject)
                     ->view('emails.reservation_confirmation');
     }

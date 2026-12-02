@@ -36,6 +36,11 @@ class PickupReminderMail extends Mailable implements ShouldQueue
             ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - Rents.ma'
             : 'Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - Rents.ma';
 
+        // Replies go to the company of the booking (see App\Support\BookingReplyTo)
+        if ($replyTo = \App\Support\BookingReplyTo::company($this->reservation)) {
+            $this->replyTo($replyTo[0], $replyTo[1]);
+        }
+
         return $this->subject($subject)
                     ->view('emails.pickup_reminder');
     }
