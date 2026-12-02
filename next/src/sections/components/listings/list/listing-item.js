@@ -11,6 +11,7 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 import { useFavorite } from 'src/context/favorites';
 
 import { waLink } from 'src/utils/whatsapp';
+import { trackEvent } from 'src/utils/analytics';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
 import { inCityFr, CATEGORIES, PLURAL_TO_SINGULAR } from 'src/utils/listing-seo';
@@ -280,6 +281,7 @@ export default function ListingsItem({ tour }) {
 
             <a
               href={whatsappHref}
+              onClick={() => trackEvent('contact_whatsapp', { place: 'card', page_path: window.location.pathname })}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.iconButton}
@@ -291,7 +293,11 @@ export default function ListingsItem({ tour }) {
             {callOpen && (
               <div className={styles.callBox} role="dialog" aria-label={t('Call seller')}>
                 <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={22} className={styles.callIcon} />
-                <a href={`tel:${phone}`} className={styles.callNumber}>
+                <a
+                  href={`tel:${phone}`}
+                  className={styles.callNumber}
+                  onClick={() => trackEvent('contact_call', { place: 'card', page_path: window.location.pathname })}
+                >
                   {phone}
                 </a>
               </div>

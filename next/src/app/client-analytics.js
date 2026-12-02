@@ -68,6 +68,8 @@ export default function ClientAnalytics() {
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
+          (window.__rentsPendingEvents || []).forEach(function (e) { gtag('event', e[0], e[1]); });
+          window.__rentsPendingEvents = [];
         `}
       </Script>
     </>

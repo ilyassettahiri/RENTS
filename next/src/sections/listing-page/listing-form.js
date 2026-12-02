@@ -17,6 +17,7 @@ import { paths as getPaths } from 'src/routes/paths';
 import { fDate } from 'src/utils/format-time';
 import { isPerBooking } from 'src/utils/price-display';
 import { LISTING_DATES_KEY } from 'src/utils/whatsapp';
+import { trackEvent } from 'src/utils/analytics';
 
 import ProductPrice from 'src/sections/store/common/product-price';
 import ProductPriceSample from 'src/sections/store/common/product-price-sample';
@@ -358,6 +359,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             sessionStorage.setItem('startDate', startDate);
             sessionStorage.setItem('endDate', endDate);
             sessionStorage.setItem('guests', String(guests));
+            trackEvent('begin_checkout', { category, listing_url: url, currency: 'MAD' });
           }}
           sx={{
             height: 60,

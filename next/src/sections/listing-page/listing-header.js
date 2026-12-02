@@ -31,6 +31,7 @@ import { useFavorite } from 'src/context/favorites';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { waLink, chosenListingDates } from 'src/utils/whatsapp';
+import { trackEvent } from 'src/utils/analytics';
 
 import StoreIcon from 'src/assets/icons/StoreIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
@@ -437,6 +438,7 @@ export default function ListingHeader({ tour, seller }) {
             href={waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` })}
             // Adds the dates chosen in the booking box at the moment of the tap
             onClick={(event) => {
+              trackEvent('contact_whatsapp', { place: 'listing', page_path: window.location.pathname });
               const dates = chosenListingDates(window.location.pathname);
               if (dates) {
                 event.currentTarget.href = waLink({
@@ -491,6 +493,7 @@ export default function ListingHeader({ tour, seller }) {
         <StyledActionButton
           component="a"
           href={`tel:${phone}`}
+          onClick={() => trackEvent('contact_call', { place: 'listing', page_path: window.location.pathname })}
           sx={{
             bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
             color: 'primary.main',

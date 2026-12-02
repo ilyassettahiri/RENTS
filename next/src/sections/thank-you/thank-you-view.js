@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useContext } from 'react';
+import { useMemo, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
 import { useQuery } from '@tanstack/react-query';
 
@@ -22,6 +22,8 @@ import CrudService from 'src/services/cruds-service';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ThankYouSummarySkeleton from 'src/sections/thank-you/thank-you-summary-skeleton';
+import { trackOnce } from 'src/utils/analytics';
+
 import ThankYouSummary from './thank-you-summary';
 import AddToCalendar from './add-to-calendar';
 
@@ -40,6 +42,20 @@ export default function ThankYouView({ params }) {
     if (thankyouError) return null;
     return thankyouData?.data || null;
   }, [thankyouData, thankyouError]);
+
+  // Booking made: counted once per booking in Google Analytics (mark "booking_completed" as a
+  // key event there). Value in MAD, as paid to the company at pickup.
+  useEffect(() => {
+    const a = reservationData?.attributes;
+    if (!a) return;
+    trackOnce(`booking-${checkout_id}`, 'booking_completed', {
+      value: Number(a.total) || 0,
+      currency: 'MAD',
+      category: a.listing?.category || a.category || undefined,
+      city: a.city || a.listing?.city || undefined,
+      language: lang,
+    });
+  }, [reservationData, checkout_id, lang]);
 
   // A wrong or incomplete link (or a removed booking) said "Reservation Confirmed!" above an
   // empty summary. Now it says the booking was not found and where to find the real one.
