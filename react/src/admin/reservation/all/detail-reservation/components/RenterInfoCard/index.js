@@ -42,6 +42,10 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
   const listing = (listingsData?.data || []).find((l) => String(l.id) === String(booking?.listing_id))?.attributes;
   const listingUrlFor = (lang) =>
     listing?.url && listing?.city ? publicListingUrl({ category: listing.category, url: listing.url, city: listing.city, lang }) : "";
+  // "Thank you" message: the one-tap review link (no account needed, sent by the server once the
+  // rental is completed), else the listing page. Reviews on the listing page need the customer to
+  // sign in with an account that booked it, which walk-in / WhatsApp customers don't have.
+  const reviewUrlFor = (lang) => booking?.review_links?.[lang] || listingUrlFor(lang);
   const openWhatsapp = (text) => {
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setWaMenu(null);
@@ -126,7 +130,7 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
               ))}
             </ListSubheader>
             {(booking.status === "overdue" ? ["late", ...TEMPLATE_KEYS] : TEMPLATE_KEYS).map((k) => (
-              <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang, listingUrl: listingUrlFor(waLang) }))}>
+              <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang, listingUrl: reviewUrlFor(waLang) }))}>
                 {t(TEMPLATE_LABELS[k])}
               </MenuItem>
             ))}

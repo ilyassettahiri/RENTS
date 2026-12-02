@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTranslation } from "react-i18next";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import SoftBox from "components/SoftBox";
@@ -7,6 +8,7 @@ import SoftBadge from "components/SoftBadge";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 function ListingCard({ title, picture, category, city, price, currency }) {
+  const { t } = useTranslation();
   const imageSource = picture 
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picture}`
     : LISTING_PLACEHOLDER;
@@ -55,7 +57,7 @@ function ListingCard({ title, picture, category, city, price, currency }) {
               )}
 
               <SoftTypography variant="subtitle2" fontWeight="medium" >
-                {formattedPrice} {unitCurrency} / day
+                {formattedPrice} {unitCurrency} / {t("day")}
               </SoftTypography>
             </SoftBox>
           </SoftBox>

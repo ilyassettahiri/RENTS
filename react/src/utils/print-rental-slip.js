@@ -1,7 +1,8 @@
 import { withBookingTime } from "utils/booking-time";
 // Printable rental slip for a reservation (opened in a new window, then the print dialog).
 // Used at handover: who rents what, for which dates, how much is paid and still due, and
-// signature lines. Values are escaped before going into the page.
+// signature lines, and blank lines filled in by hand at handover (ID, licence, plate, fuel / km,
+// condition), as on a paper rental contract. Values are escaped before going into the page.
 
 const esc = (v) =>
   String(v ?? "")
@@ -27,6 +28,8 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   const storeLine = [store.address, store.city].filter(Boolean).join(", ");
 
   const row = (label, value) => `<tr><th>${esc(label)}</th><td>${esc(value)}</td></tr>`;
+  // Blank line to fill in by hand at handover (ID, licence, plate, fuel / km, condition)
+  const blank = (label) => `<tr class="fill"><th>${esc(label)}</th><td></td></tr>`;
 
   const html = `<!doctype html>
 <html lang="${language === "fr" ? "fr" : "en"}"><head><meta charset="utf-8">
@@ -44,6 +47,8 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   tr + tr th, tr + tr td { border-top: 1px solid #f0f0f0; }
   .money td { font-weight: 600; }
   .due td { font-size: 15px; font-weight: 700; }
+  .fill td { border-bottom: 1px dotted #9ca3af; height: 22px; }
+  .notes { border: 1px solid #d1d5db; border-radius: 6px; height: 70px; margin-top: 4px; }
   .sign { display: flex; gap: 32px; margin-top: 40px; }
   .sign div { flex: 1; border-top: 1px solid #9ca3af; padding-top: 6px; color: #4b5563; }
   .foot { margin-top: 28px; font-size: 11px; color: #9ca3af; }
@@ -86,7 +91,19 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   <tr class="money"><th>${esc(t("Already paid"))}</th><td>${esc(money(paid, locale))}</td></tr>
   <tr class="due"><th>${esc(t("Still to pay"))}</th><td>${esc(money(due, locale))}</td></tr>
   ${row(t("Payment method"), payment)}
+  ${blank(t("Deposit"))}
 </table>
+
+<h2>${esc(t("At handover"))}</h2>
+<table>
+  ${blank(t("ID / passport no."))}
+  ${blank(t("Driving licence no."))}
+  ${blank(t("Plate / serial no."))}
+  ${blank(t("Fuel and km at pickup"))}
+  ${blank(t("Fuel and km at return"))}
+</table>
+<div class="muted" style="margin-top:10px">${esc(t("Condition of the vehicle (scratches, damage)"))}</div>
+<div class="notes"></div>
 
 <div class="sign">
   <div>${esc(t("Customer signature"))}</div>

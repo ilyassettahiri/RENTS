@@ -139,6 +139,7 @@ function SoftBadge({ color, variant, badgeContent, children, label, status, sx, 
           padding: 0,
           lineHeight: 1.2,
           textTransform: "capitalize",
+          'html[lang="fr"] &': { textTransform: "none" },
         },
         ...sx,
       }}

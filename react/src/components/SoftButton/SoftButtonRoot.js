@@ -46,6 +46,7 @@ export default styled(Button)(({ theme, ownerState }) => {
       backgroundColor: backgroundValue,
       color: colorValue,
       textTransform: "capitalize",
+      'html[lang="fr"] &': { textTransform: "none" },
       "&:hover": {
         backgroundColor: backgroundValue,
       },
@@ -162,5 +163,7 @@ export default styled(Button)(({ theme, ownerState }) => {
     ...(circular && circularStyles()),
     ...(iconOnly && iconOnlyStyles()),
     textTransform: "capitalize",
+    // French labels are written as French writes them ("Créer une annonce", not "Créer Une Annonce")
+    'html[lang="fr"] &': { textTransform: "none" },
   };
 });

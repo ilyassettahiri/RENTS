@@ -108,8 +108,8 @@
         $storeName = $storeId ? optional(\App\Models\Onlinestore::withoutGlobalScopes()->find($storeId))->name : null;
         $waDigits = preg_replace('/\D+/', '', (string) $reservation->phone);
         $waText = $fr
-            ? 'Bonjour ' . ($reservation->first_name ?: '') . ', ici ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' au sujet de votre réservation n°' . $reservation->id . ' : ' . ($reservation->listing->title ?? '') . '.'
-            : 'Hello ' . ($reservation->first_name ?: '') . ', this is ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' about your booking #' . $reservation->id . ': ' . ($reservation->listing->title ?? '') . '.';
+            ? 'Bonjour ' . (\App\Support\PersonName::display($reservation->first_name) ?: '') . ', ici ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' au sujet de votre réservation n°' . $reservation->id . ' : ' . ($reservation->listing->title ?? '') . '.'
+            : 'Hello ' . (\App\Support\PersonName::display($reservation->first_name) ?: '') . ', this is ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' about your booking #' . $reservation->id . ': ' . ($reservation->listing->title ?? '') . '.';
         $waLink = strlen($waDigits) >= 8 ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode($waText) : null;
         $toCollect = max(0, (float) ($reservation->total ?? 0) - (float) ($reservation->total_paid ?? 0));
     @endphp
@@ -130,7 +130,7 @@
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
-                    <span class="value">{{ $reservation->name ?? $tr('Customer', 'Client') }}</span>
+                    <span class="value">{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Phone / WhatsApp:', 'Téléphone / WhatsApp :') }}</span>

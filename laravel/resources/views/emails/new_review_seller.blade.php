@@ -151,7 +151,7 @@
             <div class="details-box">
                 <div class="details-row">
                     <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
-                    <span class="value">{{ $review->user->name ?? $review->author_name ?? $tr('Verified Renter', 'Client vérifié') }}</span>
+                    <span class="value">{{ \App\Support\PersonName::display($review->user->name ?? $review->author_name) ?? $tr('Verified Renter', 'Client vérifié') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Listing:', 'Annonce :') }}</span>

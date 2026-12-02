@@ -120,7 +120,7 @@
             <span class="badge-cancelled">{{ $tr('Cancellation Notice', 'Annulation') }}</span>
             <h2>{{ $tr('Reservation #' . $reservation->id . ' has been cancelled', 'La réservation n°' . $reservation->id . ' a été annulée') }}</h2>
             <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ $reservation->name ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">

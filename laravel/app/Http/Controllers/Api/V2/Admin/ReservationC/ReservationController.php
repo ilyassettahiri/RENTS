@@ -149,6 +149,13 @@ class ReservationController extends JsonApiController
                     'price' => $listing->price ?? 0,
                     'picture' => $listing->picture ?? null,
                     'currency' => $listing->currency ?? 'MAD',
+
+                    // One-tap review links (no account needed, same as the review email) for the
+                    // WhatsApp "Thank you" message, once the rental is completed and not yet reviewed.
+                    // The listing page asked customers to sign in with an account that booked it.
+                    'review_links' => $reservation->status === 'completed' && !$reservation->review()->exists()
+                        ? ['en' => \App\Support\ReviewInvite::url($reservation, 'en'), 'fr' => \App\Support\ReviewInvite::url($reservation, 'fr')]
+                        : null,
                 ],
                 'relationships' => [
                     'seller' => [

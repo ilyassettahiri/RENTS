@@ -149,7 +149,7 @@
             <div class="details-box">
                 <div class="details-row">
                     <span class="label">{{ $tr('Customer Name:', 'Nom du client :') }}</span>
-                    <span class="value">{{ $reservation->name ?? $tr('Customer', 'Client') }}</span>
+                    <span class="value">{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Customer Phone:', 'Téléphone du client :') }}</span>

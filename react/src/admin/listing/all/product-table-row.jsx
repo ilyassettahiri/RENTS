@@ -10,6 +10,7 @@ import ListItemText from '@mui/material/ListItemText';
 import LinearProgress from '@mui/material/LinearProgress';
 import  Image  from 'components/image';
 import SoftTypography from "components/SoftTypography";
+import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 import ProductPriceSample from "admin/listing/all/product-price-sample";
 import InitialsAvatar from "components/InitialsAvatar";
@@ -77,7 +78,15 @@ export function RenderCellStock({ params }) {
 
 // ----------------------------------------------------------------------
 
+// Category as a label in the portal's language ("cars" showed as is, also on French pages)
+const CATEGORY_LABELS = {
+  motorcycles: "Motorcycles", cars: "Cars", scooters: "Scooters", surf: "Surf", "airport-taxis": "Airport Taxis",
+  transportation: "Transportation", bicycles: "Bicycles", apartments: "Apartments", riads: "Riads", villas: "Villas",
+  services: "Services", activities: "Activities", tours: "Tours", boats: "Boats", caravans: "Caravans",
+};
+
 export function RenderCellProduct({ params, onViewRow }) {
+  const { t } = useTranslation();
 
   
 
@@ -105,7 +114,7 @@ export function RenderCellProduct({ params, onViewRow }) {
           
 
           <SoftTypography variant="caption"  >
-          {params.row.category}
+          {t(CATEGORY_LABELS[params.row.category] || params.row.category)}
           </SoftTypography>
         }
         sx={{ display: 'flex', flexDirection: 'column' }}

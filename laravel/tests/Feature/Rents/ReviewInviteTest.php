@@ -98,4 +98,20 @@ class ReviewInviteTest extends RentsTestCase
         $this->assertTrue(ReviewInvite::valid($id, $q['exp'], $q['sig']));
         $this->assertStringContainsString(e($mail->reviewUrl), $mail->render()); // HTML-escaped in the email (&amp;)
     }
+
+    public function test_the_seller_gets_the_one_tap_links_for_a_completed_booking_only(): void
+    {
+        [$listing, $id] = $this->completedBooking();
+        $seller = \App\Models\User::find($listing->user_id);
+
+        $links = $this->api('GET', "reservations/{$id}", [], $seller, true)->assertOk()->json('data.attributes.review_links');
+        $this->assertMatchesRegularExpression('#^https://rents\.ma/fr/review/' . $id . '\?exp=\d+&sig=[a-f0-9]{64}$#', $links['fr']);
+        $this->assertStringStartsWith("https://rents.ma/en/review/{$id}?", $links['en']);
+        parse_str(parse_url($links['en'], PHP_URL_QUERY), $q);
+        $this->assertTrue(ReviewInvite::valid($id, $q['exp'], $q['sig']));
+
+        // Not before the rental is over
+        DB::table('reservations')->where('id', $id)->update(['status' => 'active']);
+        $this->assertNull($this->api('GET', "reservations/{$id}", [], $seller, true)->json('data.attributes.review_links'));
+    }
 }
