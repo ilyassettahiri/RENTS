@@ -1,17 +1,17 @@
 // Partner terms (rental companies listing on Rents.ma), English and French.
-// Choices approved by the owner (decisions 0-10, December 2026). Before publishing, fill the three
-// blanks marked ⟦…⟧ (ICE, registered address, price with or without VAT): the pages refuse to
-// render while any blank remains (see PARTNER_TERMS_READY).
+// Choices approved by the owner (decisions 0-10, December 2026). Blanks filled by the owner on
+// 2026-12-03 (ICE, registered office in Tamraght, price TTC). A value marked with double square
+// brackets keeps the pages hidden (see PARTNER_TERMS_READY).
 // When the text changes in a significant way, change PARTNER_TERMS_VERSION here and in
 // laravel config/partners.php: partners are then asked to accept the new version.
 
 export const PARTNER_TERMS_VERSION = '2026-12';
 
-const ICE = '⟦ICE⟧';
-const ADDRESS_FR = '⟦adresse du siège⟧';
-const ADDRESS_EN = '⟦registered address⟧';
-const VAT_FR = '⟦TTC ou HT⟧';
-const VAT_EN = '⟦including or excluding VAT⟧';
+const ICE = '003730262000063';
+const ADDRESS_FR = 'à Tamraght, Agadir 80023, Maroc';
+const ADDRESS_EN = 'Tamraght, Agadir 80023, Morocco';
+const VAT_FR = 'TTC';
+const VAT_EN = 'including VAT';
 const CONTACT = 'contact@rents.ma · +212 673-044836';
 
 export const PARTNER_TERMS = {

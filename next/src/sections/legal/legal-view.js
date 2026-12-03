@@ -19,6 +19,7 @@ import { RouterLink } from 'src/routes/components';
 import Iconify from 'src/components/iconify';
 
 import ContactInfo from 'src/sections/contact/contact-info';
+import { PARTNER_TERMS_READY } from 'src/sections/legal/partner-terms-content';
 
 // ----------------------------------------------------------------------
 
@@ -38,6 +39,7 @@ const LABELS = {
     other: 'Other legal pages',
     privacy: 'Privacy policy',
     terms: 'Terms of service',
+    partnerTerms: 'Partner terms (rental companies)',
     top: 'Back to top',
     contents: 'Contents',
   },
@@ -52,6 +54,7 @@ const LABELS = {
     other: 'Autres pages légales',
     privacy: 'Politique de confidentialité',
     terms: "Conditions d'utilisation",
+    partnerTerms: 'Conditions partenaires (sociétés de location)',
     top: 'Haut de page',
     contents: 'Sommaire',
   },
@@ -149,10 +152,11 @@ export default function LegalView({ doc, lang = 'en', heroWidth = 'lg', current 
 
   const border = `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`;
 
-  // Links to the other published legal pages (partner terms are not public yet)
+  // Links to the other published legal pages (partner terms published on 2026-12-03)
   const otherPages = [
     { key: 'terms', label: L.terms, href: `${prefix}/terms-of-service` },
     { key: 'privacy', label: L.privacy, href: `${prefix}/privacy-policy` },
+    ...(PARTNER_TERMS_READY ? [{ key: 'partners', label: L.partnerTerms, href: `${prefix}/partners/terms` }] : []),
   ].filter((p) => p.key !== current);
 
   const renderToc = (

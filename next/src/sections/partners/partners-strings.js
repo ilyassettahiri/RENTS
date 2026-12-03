@@ -44,6 +44,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     ],
 
     pricingTitle: 'One simple price',
+    termsLink: 'Read the partner terms',
     pricingPrice: `${PRICE} DH`,
     pricingPer: 'per month',
     pricingPoints: [
@@ -108,6 +109,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     ],
 
     pricingTitle: 'Un seul prix, simple',
+    termsLink: 'Lire les conditions partenaires',
     pricingPrice: `${PRICE} DH`,
     pricingPer: 'par mois',
     pricingPoints: [

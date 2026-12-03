@@ -20,6 +20,7 @@ import { RouterLink } from 'src/routes/components';
 import Iconify from 'src/components/iconify';
 
 import { trackEvent } from 'src/utils/analytics';
+import { PARTNER_TERMS_READY } from 'src/sections/legal/partner-terms-content';
 
 import { REGISTER_URL, partnersStrings } from './partners-strings';
 
@@ -314,6 +315,17 @@ export default function PartnersView({ lang = 'en', terms }) {
               <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'pricing' })} variant="contained" size="large" fullWidth sx={WHITE_BUTTON}>
                 {s.pricingCta}
               </Button>
+              {/* The terms companies accept at verification, readable before signing up */}
+              {PARTNER_TERMS_READY && (
+                <Typography
+                  component="a"
+                  href={lang === 'fr' ? '/fr/partners/terms' : '/partners/terms'}
+                  variant="body2"
+                  sx={{ display: 'block', textAlign: 'center', mt: 1.5, color: 'grey.400', textDecoration: 'underline', '&:hover': { color: 'common.white' } }}
+                >
+                  {s.termsLink}
+                </Typography>
+              )}
             </Box>
 
             <Card elevation={0} sx={{ p: { xs: 3.5, md: 5 }, borderRadius: 4, border }}>

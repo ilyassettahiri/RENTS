@@ -93,8 +93,8 @@ const config = {
     '/callback',
     '/verification',
     '/*/verification',
-    // Partner terms: 404 until the blanks in src/sections/legal/partner-terms-content.js are
-    // filled. Remove these three lines once the terms are published.
+    // Partner terms (published 2026-12-03): listed by additionalPaths with hreflang; /en/… only
+    // redirects to the unprefixed page.
     '/partners/terms',
     '/fr/partners/terms',
     '/en/partners/terms',
@@ -123,7 +123,7 @@ const config = {
         priority: loc === '/blog' ? 0.6 : 0.3,
       })),
       // Help centre, contact, about, partner and legal pages: /x (English) and /fr/x (French), linked to each other.
-      ...['/faqs', '/contact-us', '/about', '/partners', '/privacy-policy', '/terms-of-service'].flatMap((page) =>
+      ...['/faqs', '/contact-us', '/about', '/partners', '/partners/terms', '/privacy-policy', '/terms-of-service'].flatMap((page) =>
         [page, `/fr${page}`].map((loc) => ({
           loc,
           changefreq: 'monthly',
