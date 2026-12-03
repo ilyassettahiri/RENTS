@@ -100,7 +100,10 @@ const EXTRA_COLORS = {
   white: { backgroundColor: "#fff", color: "#344767" },
 };
 
-function SoftBadge({ color, variant, badgeContent, children, label, status, sx, size, ...rest }) {
+// container / circular / indicator come from the old Soft UI badge; Chip doesn't use them and
+// React warned about them reaching the page.
+// eslint-disable-next-line no-unused-vars
+function SoftBadge({ color, variant, badgeContent, children, label, status, sx, size, container, circular, indicator, ...rest }) {
   const { t } = useTranslation();
   const config = status ? STATUS_CONFIG[status] : null;
 
@@ -177,6 +180,9 @@ SoftBadge.propTypes = {
     "archived",
   ]),
   sx: PropTypes.object,
+  container: PropTypes.bool,
+  circular: PropTypes.bool,
+  indicator: PropTypes.bool,
 };
 
 export default SoftBadge;

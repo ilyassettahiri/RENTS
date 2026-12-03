@@ -11,7 +11,7 @@ import Iconify from 'src/components/iconify';
 // strip in the page content. They were under the booking box, which made it too tall to stay in
 // view while scrolling. Same texts as why-rents.js (each promise is true in the code).
 const ITEMS = [
-  { icon: 'solar:verified-check-bold-duotone', title: 'whyVerifiedTitle', text: 'trustVerifiedShort' },
+  { icon: 'solar:verified-check-bold-duotone', title: 'trustVerifiedTitle', text: 'trustVerifiedShort' },
   { icon: 'solar:calendar-mark-bold-duotone', title: 'whyCancelTitle', text: 'trustCancelShort' },
   { icon: 'solar:hand-money-bold-duotone', title: 'whyPayTitle', text: 'trustPayShort' },
   { icon: 'solar:tag-price-bold-duotone', title: 'whyFeesTitle', text: 'trustFeesShort' },

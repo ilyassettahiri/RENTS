@@ -208,7 +208,7 @@ function ListDiscount() {
    
     {
       field: 'status',
-      headerName: t('Status'),
+      headerName: 'Status',
       flex: 2,
       renderCell: (params) => {
         let color = 'default';
@@ -242,7 +242,7 @@ function ListDiscount() {
 
     {
       field: 'type',
-      headerName: t('Type'),
+      headerName: 'Type',
       flex: 2,
       renderCell: (params) => (params.value === 'percentage' ? t('Percentage') : params.value),
 
@@ -250,7 +250,7 @@ function ListDiscount() {
 
     {
       field: 'createdAt',
-      headerName: t('Created at'),
+      headerName: 'Created at',
       flex: 2,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },
@@ -316,6 +316,8 @@ function ListDiscount() {
       value: state.value,
       text: state.text,
     });
+    // Forget the banner so a reload doesn't show it again.
+    window.history.replaceState({ ...window.history.state, usr: null }, '');
   }, [state]);
 
  

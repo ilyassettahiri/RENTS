@@ -237,6 +237,8 @@ function ListEndingToday() {
       value: state.value,
       text: state.text,
     });
+    // Forget the banner so a reload doesn't show it again.
+    window.history.replaceState({ ...window.history.state, usr: null }, '');
   }, [state]);
 
   useEffect(() => {
