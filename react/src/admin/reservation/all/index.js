@@ -531,7 +531,12 @@ function ListReservation() {
             onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
             slots={{
               toolbar: CustomToolbarCallback,
-              noRowsOverlay: () => <EmptyContent title="No reservations yet" />,
+              noRowsOverlay: () => (
+                <EmptyContent
+                  title="No reservations yet"
+                  description="When a traveller books one of your listings, you get an email and the booking appears here. Bookings taken by phone or in person can be added with New booking."
+                />
+              ),
               noResultsOverlay: () => <EmptyContent title="No results found" />,
             }}
             slotProps={{

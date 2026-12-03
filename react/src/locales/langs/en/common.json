@@ -364,5 +364,20 @@
   "Weekly or monthly rates not set": "Weekly or monthly rates not set",
   "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.": "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.",
   "Choose a city": "Choose a city",
-  "Please choose a city.": "Please choose a city."
+  "Please choose a city.": "Please choose a city.",
+  "No listings yet": "No listings yet",
+  "Create your first listing: a vehicle, equipment or an activity, with its photos and price. Once it is active, travellers can find it on rents.ma and book it.": "Create your first listing: a vehicle, equipment or an activity, with its photos and price. Once it is active, travellers can find it on rents.ma and book it.",
+  "Create your first listing": "Create your first listing",
+  "When a traveller books one of your listings, you get an email and the booking appears here. Bookings taken by phone or in person can be added with New booking.": "When a traveller books one of your listings, you get an email and the booking appears here. Bookings taken by phone or in person can be added with New booking.",
+  "No customers yet": "No customers yet",
+  "Travellers who book with you are added here automatically, with their contact details.": "Travellers who book with you are added here automatically, with their contact details.",
+  "Weekly & monthly prices": "Weekly & monthly prices",
+  "Discount from 7 days": "Discount from 7 days",
+  "Discount from 30 days": "Discount from 30 days",
+  "Off each listing's daily price, rounded to whole MAD. Leave a box empty to keep that price as it is; 0 removes it.": "Off each listing's daily price, rounded to whole MAD. Leave a box empty to keep that price as it is; 0 removes it.",
+  "{{count}} listings priced per hour, trip or week are left out.": "{{count}} listings priced per hour, trip or week are left out.",
+  "7+ days": "7+ days",
+  "30+ days": "30+ days",
+  "Enter a weekly or a monthly discount.": "Enter a weekly or a monthly discount.",
+  "/day": "/day"
 }

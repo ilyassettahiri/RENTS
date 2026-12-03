@@ -455,7 +455,7 @@ function ListCustomer() {
       <SoftBox my={3}>
 
       <ListActionHeader
-        title="New Customer"
+        title="New customer"
         clickAddHandler={clickAddHandler}
         heading={t('Customers')}
         subheading={tableData.length ? t('{{count}} customers', { count: tableData.length }) : null}
@@ -486,7 +486,12 @@ function ListCustomer() {
                 slots={{
                   toolbar: CustomToolbarCallback,
                   
-                  noRowsOverlay: () => <EmptyContent />,
+                  noRowsOverlay: () => (
+                    <EmptyContent
+                      title="No customers yet"
+                      description="Travellers who book with you are added here automatically, with their contact details."
+                    />
+                  ),
                   noResultsOverlay: () => <EmptyContent title="No results found" />,
                 }}
                 slotProps={{

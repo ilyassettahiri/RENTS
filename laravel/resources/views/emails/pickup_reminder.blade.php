@@ -172,10 +172,34 @@
 
             <div class="checklist">
                 <h4>📋 {{ $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
+                @php
+                    // By what was booked (2026-12-03): everyone was told to bring a driving licence
+                    // and check the fuel, also for surf boards, luggage storage or an airport taxi.
+                    $kind = strtolower((string) optional($listing)->category);
+                    $checklist = match (true) {
+                        in_array($kind, ['cars', 'motorcycles', 'scooters'], true) => [
+                            $tr("Bring your driving licence and an ID card or passport.", "Apportez votre permis de conduire et une pièce d'identité ou un passeport."),
+                            $tr('Check the vehicle with the company before you leave (scratches, fuel level) and take a few photos.', 'Vérifiez le véhicule avec le loueur avant de partir (rayures, niveau de carburant) et prenez quelques photos.'),
+                        ],
+                        $kind === 'airport-taxis' => [
+                            $tr('Send your flight number and arrival time to the company, so the driver can follow delays.', "Envoyez votre numéro de vol et votre heure d'arrivée au loueur, pour que le chauffeur suive les retards."),
+                            $tr('Keep your phone on when you land: the driver may call or message you on WhatsApp.', "Gardez votre téléphone allumé à l'atterrissage : le chauffeur peut vous appeler ou vous écrire sur WhatsApp."),
+                        ],
+                        in_array($kind, ['activities', 'tours', 'excursions'], true) => [
+                            $tr('Arrive a few minutes before the agreed time, with an ID card or passport.', "Arrivez quelques minutes avant l'heure convenue, avec une pièce d'identité ou un passeport."),
+                            $tr('Ask the company what to wear or bring if you are not sure.', 'Demandez au loueur quoi porter ou apporter en cas de doute.'),
+                        ],
+                        default => [
+                            $tr('Bring an ID card or passport.', "Apportez une pièce d'identité ou un passeport."),
+                            $tr('Check your rental with the company before you leave.', 'Vérifiez votre location avec le loueur avant de partir.'),
+                        ],
+                    };
+                    if (($due ?? 1) > 0) $checklist[] = $tr('Prepare the payment due (cash or as agreed with the company).', 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).');
+                @endphp
                 <ul>
-                    <li>{{ $tr("Bring a valid driver's license and ID or passport.", "Apportez un permis de conduire valide et une pièce d'identité ou un passeport.") }}</li>
-                    <li>{{ $tr('Prepare the payment due (cash or as agreed with the company).', 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).') }}</li>
-                    <li>{{ $tr('Check your rental before you leave (and the fuel level for a vehicle).', 'Vérifiez votre location avant de partir (et le niveau de carburant pour un véhicule).') }}</li>
+                    @foreach ($checklist as $item)
+                    <li>{{ $item }}</li>
+                    @endforeach
                 </ul>
             </div>
 

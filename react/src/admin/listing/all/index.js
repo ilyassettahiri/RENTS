@@ -151,6 +151,9 @@ function ListListing() {
           listingId: row.id, // Keep the original listing ID
           title: row.attributes.title,
           price: row.attributes.price,
+          per: row.attributes.per,
+          weeklyPrice: row.attributes.weekly_price,
+          monthlyPrice: row.attributes.monthly_price,
           status: row.attributes.status,
           createdAt: row.attributes.created_at,
           category: row.attributes.category,
@@ -517,8 +520,22 @@ function ListListing() {
 
       <ListingTips />
 
-
-          
+      {/* A company with no listings yet saw an empty table saying "No data"; it now gets the
+          next step (this is the first page many companies open after approval). */}
+      {!isLoading && !error && tableData.length === 0 ? (
+        <Card sx={{ py: 6 }}>
+          <EmptyContent
+            icon="add_business"
+            title="No listings yet"
+            description="Create your first listing: a vehicle, equipment or an activity, with its photos and price. Once it is active, travellers can find it on rents.ma and book it."
+            action={
+              <SoftButton variant="gradient" color="info" onClick={() => navigate("/listing/create-listing")}>
+                {t("Create your first listing")}
+              </SoftButton>
+            }
+          />
+        </Card>
+      ) : (
             <Card>
 
               {remove.dialog}
@@ -568,8 +585,7 @@ function ListListing() {
                 }}
               />
             </Card>
-
-          
+      )}
       </SoftBox>
     </>
   );

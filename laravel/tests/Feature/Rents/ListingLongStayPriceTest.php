@@ -146,4 +146,42 @@ class ListingLongStayPriceTest extends RentsTestCase
         $this->assertEquals(180, $card['attributes']['monthly_price']);
         $this->assertNull($card['attributes']['weekly_price']);
     }
+
+    public function test_bulk_long_stay_sets_weekly_and_monthly_from_discounts(): void
+    {
+        $seller = $this->makeUser('seller');
+        $store = $this->makeStore($seller);
+        $day = $this->makeListing($store, ['price' => 200, 'per' => 'Day']);
+        $hour = $this->makeListing($store, ['price' => 300, 'per' => 'Hour']);
+        $other = $this->makeListing($this->makeStore($this->makeUser('seller')), ['price' => 200, 'per' => 'Day']);
+
+        $res = $this->api('POST', 'seller-listings/prices', [
+            'ids' => [$day->id, $hour->id, $other->id], 'mode' => 'long_stay', 'weekly_discount' => 15, 'monthly_discount' => 30,
+        ], $seller)->assertOk();
+        $this->assertSame(['changed' => 1, 'skipped' => 1, 'ignored' => 1], $res->json('meta'));
+
+        $row = DB::table('listings')->where('id', $day->id)->first();
+        $this->assertEquals([200, 170, 140], [(float) $row->price, (float) $row->weekly_price, (float) $row->monthly_price]);
+        $this->assertNull(DB::table('listings')->where('id', $hour->id)->value('weekly_price'), 'per hour: no long-stay prices');
+        $this->assertNull(DB::table('listings')->where('id', $other->id)->value('weekly_price'), "another seller's listing");
+    }
+
+    public function test_bulk_long_stay_leaves_out_unchanged_and_zero_removes(): void
+    {
+        $seller = $this->makeUser('seller');
+        $l = $this->makeListing($this->makeStore($seller), ['price' => 100, 'per' => 'Day', 'weekly_price' => 90, 'monthly_price' => 80]);
+
+        $this->api('POST', 'seller-listings/prices', ['ids' => [$l->id], 'mode' => 'long_stay', 'monthly_discount' => 0], $seller)->assertOk();
+        $row = DB::table('listings')->where('id', $l->id)->first();
+        $this->assertEquals(90, (float) $row->weekly_price, 'not sent: unchanged');
+        $this->assertNull($row->monthly_price, '0: removed');
+
+        // a monthly discount smaller than the weekly one would make a month dearer: capped
+        $this->api('POST', 'seller-listings/prices', ['ids' => [$l->id], 'mode' => 'long_stay', 'weekly_discount' => 20, 'monthly_discount' => 10], $seller)->assertOk();
+        $row = DB::table('listings')->where('id', $l->id)->first();
+        $this->assertEquals([80, 80], [(float) $row->weekly_price, (float) $row->monthly_price]);
+
+        $this->api('POST', 'seller-listings/prices', ['ids' => [$l->id], 'mode' => 'long_stay'], $seller)->assertStatus(422);
+        $this->api('POST', 'seller-listings/prices', ['ids' => [$l->id], 'mode' => 'long_stay', 'weekly_discount' => 95], $seller)->assertStatus(422);
+    }
 }
