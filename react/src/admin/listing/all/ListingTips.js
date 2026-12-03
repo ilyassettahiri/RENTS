@@ -26,6 +26,7 @@ const ISSUE_TEXT = {
   short_title: "Title too short",
   copy_title: 'Still titled "(copy)"',
   no_bookings_90d: "No bookings in 90 days",
+  long_stay_in_text: "Weekly or monthly rates not set",
 };
 
 const HINTS = {
@@ -34,6 +35,7 @@ const HINTS = {
   short_description: "Describe the model, condition, what is included (helmet, insurance...).",
   copy_title: "This copy still has the original's title. Rename it before activating it.",
   no_bookings_90d: "Try better photos or a lower price.",
+  long_stay_in_text: "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.",
 };
 
 const FOLD_KEY = "rents.listingTips.folded";

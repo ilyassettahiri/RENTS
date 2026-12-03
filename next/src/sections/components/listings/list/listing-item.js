@@ -13,7 +13,7 @@ import { useFavorite } from 'src/context/favorites';
 import { waLink } from 'src/utils/whatsapp';
 import { trackEvent } from 'src/utils/analytics';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+import { unitKey, formatMad, priceUnit, longStayTeaser } from 'src/utils/price-display';
 import { inCityFr, CATEGORIES, PLURAL_TO_SINGULAR } from 'src/utils/listing-seo';
 
 import { useGuidePrice } from 'src/context/currency';
@@ -103,6 +103,8 @@ export default function ListingsItem({ tour }) {
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
   const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(unitKey(per, category)))}`;
   const priceGuide = formatGuide(price, currentLang.value);
+  const longStay = longStayTeaser(attributes);
+  const currency = attributes.currency || 'MAD';
 
   // ---- Photo slider: loaded on interest ----
   const [slider, setSlider] = useState({ active: false, startAt: 0 });
@@ -251,6 +253,13 @@ export default function ListingsItem({ tour }) {
           </span>
         )}
 
+        {/* Lower price per day for long rentals, when the company set one (weekly / monthly prices) */}
+        {longStay && (
+          <span className={styles.longStay}>
+            {t('longStayFrom', { price: formatMad(longStay.price, currentLang.value, currency), days: longStay.days })}
+          </span>
+        )}
+
         {/* Social proof: travellers who saved it (only sent where ranking uses it, e.g. home page) */}
         {Number(saves) >= 2 && (
           <span className={styles.savesLabel}>
@@ -317,6 +326,9 @@ ListingsItem.propTypes = {
       title: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,
       price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+      weekly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      monthly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      currency: PropTypes.string,
       phone: PropTypes.string.isRequired,
       averageRating: PropTypes.number,
       totalReviews: PropTypes.number,

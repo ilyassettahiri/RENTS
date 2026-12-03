@@ -102,3 +102,11 @@ export function rentalTotal(attributes = {}, days = 1) {
   if (unitDays) return Math.ceil(d / unitDays) * (Number(attributes.price) || 0);
   return Math.round(d * dailyRateFor(attributes, d).rate * 100) / 100;
 }
+
+// Cheapest long-rental price for a listing card: { price, days } (monthly first, the lowest) or null
+export function longStayTeaser(attributes = {}) {
+  const { weekly, monthly } = longStayPrices(attributes);
+  if (monthly !== null && (weekly === null || monthly <= weekly)) return { price: monthly, days: MONTHLY_FROM_DAYS };
+  if (weekly !== null) return { price: weekly, days: WEEKLY_FROM_DAYS };
+  return null;
+}

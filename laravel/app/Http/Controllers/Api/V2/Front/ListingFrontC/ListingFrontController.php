@@ -180,6 +180,7 @@ class ListingFrontController extends JsonApiController
                         'attributes' => [
                             'title'         => $recentlisting->title,
                             'price'         => $recentlisting->price,
+                            ...\App\Models\Listing::longStayAttributes($recentlisting), // weekly / monthly price per day
                             'per'           => $recentlisting->per ?? 'day',
                             'currency'      => $recentlisting->currency ?? 'MAD',
                             'city'          => $recentlisting->city,
@@ -895,6 +896,7 @@ class ListingFrontController extends JsonApiController
                                 ],
                                 'title'      => $recentlisting->title,
                                 'price'      => $recentlisting->price,
+                                ...\App\Models\Listing::longStayAttributes($recentlisting), // weekly / monthly price per day
                                 'per'        => $recentlisting->per ?? 'day',
                                 'currency'   => $recentlisting->currency ?? 'MAD',
                                 'city'       => $recentlisting->city,

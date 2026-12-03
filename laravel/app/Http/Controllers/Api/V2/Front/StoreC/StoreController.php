@@ -202,6 +202,7 @@ class StoreController extends JsonApiController
                                     'category' => $listing->category,
                                     'title' => $listing->title,
                                     'price' => $listing->price,
+                                    ...\App\Models\Listing::longStayAttributes($listing), // weekly / monthly price per day
                                     'currency' => $listing->currency,
                                     'per' => $listing->per,
                                     'url' => $listing->url,

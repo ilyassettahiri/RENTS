@@ -75,6 +75,21 @@ class Listing extends Model
             : ['weekly' => null, 'monthly' => null];
     }
 
+    /**
+     * weekly_price / monthly_price for listing cards (search, home, store pages): works with a
+     * Listing or a plain row; null when not set or not usable (see longStayPrices).
+     */
+    public static function longStayAttributes($row): array
+    {
+        $l = $row instanceof self ? $row : (new self())->forceFill([
+            'price' => $row->price ?? null, 'per' => $row->per ?? null,
+            'weekly_price' => $row->weekly_price ?? null, 'monthly_price' => $row->monthly_price ?? null,
+        ]);
+        $p = $l->longStayPrices();
+
+        return ['weekly_price' => $p['weekly'], 'monthly_price' => $p['monthly']];
+    }
+
     /** Price per day for a rental of $days days: monthly from 30 days, weekly from 7, else normal. */
     public function dailyRateFor(int $days): float
     {

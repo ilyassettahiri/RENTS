@@ -1422,5 +1422,7 @@
   "Used for rentals of 7 days or more. Leave empty if you have no weekly rate.": "Appliqué aux locations de 7 jours ou plus. Laissez vide si vous n'avez pas de tarif semaine.",
   "Used for rentals of 30 days or more. Leave empty if you have no monthly rate.": "Appliqué aux locations de 30 jours ou plus. Laissez vide si vous n'avez pas de tarif mois.",
   "Enter a price per day lower than the normal price, or leave it empty.": "Entrez un prix par jour inférieur au prix normal, ou laissez vide.",
-  "Leave empty for {{total}} MAD ({{days}} days)": "Laissez vide pour {{total}} MAD ({{days}} jours)"
+  "Leave empty for {{total}} MAD ({{days}} days)": "Laissez vide pour {{total}} MAD ({{days}} jours)",
+  "Weekly or monthly rates not set": "Tarifs semaine ou mois non renseignés",
+  "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.": "Votre texte mentionne des tarifs à la semaine ou au mois. Modifiez l'annonce et renseignez-les sous le prix, pour que les réservations aient le bon total. Le prix lui-même doit être votre prix pour 1 jour."
 }

@@ -192,3 +192,13 @@
   font-size: 12px;
   opacity: 0.8;
 }
+
+/* "80 MAD / jour dès 30 jours": lower price for long rentals (weekly / monthly prices) */
+.longStay {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--mui-palette-success-dark, #118d57);
+}

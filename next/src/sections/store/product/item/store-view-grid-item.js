@@ -11,7 +11,7 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 import { useFavorite } from 'src/context/favorites';
 
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+import { unitKey, formatMad, priceUnit, longStayTeaser } from 'src/utils/price-display';
 
 import { useGuidePrice } from 'src/context/currency';
 import { useTranslate } from 'src/locales/use-locales';
@@ -132,6 +132,7 @@ export default function StoreViewGridItem({ product }) {
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
   const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(unitKey(per, category)))}`;
   const priceGuide = formatGuide(price, currentLang.value);
+  const longStay = longStayTeaser(product.attributes);
 
   // ---- Photo slider: loaded on interest ----
   const [slider, setSlider] = useState({ active: false, startAt: 0 });
@@ -243,6 +244,13 @@ export default function StoreViewGridItem({ product }) {
             <p className={styles.title}>{capitalizeFirstLetter(title)}</p>
           </RouterLink>
 
+          {/* Lower price per day for long rentals, when the company set one */}
+          {longStay && (
+            <span className={styles.longStay}>
+              {t('longStayFrom', { price: formatMad(longStay.price, currentLang.value, product.attributes.currency || 'MAD'), days: longStay.days })}
+            </span>
+          )}
+
           {/* stars only once there are reviews (every card said "0 reviews" with empty stars) */}
           {Number(totalReviews) > 0 && (
             <div className={styles.rating}>
@@ -273,6 +281,9 @@ StoreViewGridItem.propTypes = {
       per: PropTypes.string,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      weekly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      monthly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      currency: PropTypes.string,
       status: PropTypes.string,
       url: PropTypes.string,
     }),

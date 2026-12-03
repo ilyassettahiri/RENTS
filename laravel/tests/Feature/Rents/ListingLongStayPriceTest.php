@@ -134,4 +134,16 @@ class ListingLongStayPriceTest extends RentsTestCase
         $this->assertSame(2500.0, $month->rentalTotal(30));
         $this->assertSame(5000.0, $month->rentalTotal(45));
     }
+
+    public function test_city_search_cards_get_the_prices(): void
+    {
+        $l = $this->listing(['weekly_price' => null, 'monthly_price' => 180]);
+
+        $rows = collect($this->api('GET', "search/{$l->city}?page=1")->assertOk()->json('data'));
+        $card = $rows->first(fn ($r) => (string) ($r['id'] ?? '') === (string) $l->id || ($r['attributes']['url'] ?? null) === $l->url);
+
+        $this->assertNotNull($card, 'the listing is in its city search');
+        $this->assertEquals(180, $card['attributes']['monthly_price']);
+        $this->assertNull($card['attributes']['weekly_price']);
+    }
 }

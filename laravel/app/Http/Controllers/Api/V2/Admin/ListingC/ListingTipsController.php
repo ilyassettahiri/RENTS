@@ -13,13 +13,17 @@ use Illuminate\Http\Request;
  *
  * Issue codes (the dashboard translates them):
  *   no_photos, few_photos, short_description, no_address, no_price, short_title,
- *   copy_title (a duplicated listing that still has "(copy)" in its title), no_bookings_90d
+ *   copy_title (a duplicated listing that still has "(copy)" in its title), no_bookings_90d,
+ *   long_stay_in_text (weekly / monthly rates written in the text but not set as prices)
  */
 class ListingTipsController extends Controller
 {
     private const MIN_PHOTOS = 3;
     private const MIN_DESCRIPTION = 150; // characters of text, without HTML
     private const MIN_TITLE = 15;
+
+    // Words that announce weekly / monthly / long-stay rates (English and French)
+    private const LONG_STAY_WORDS = '/\\b(weekly|monthly|per week|per month|long[- ]?(term|stay)|semaine|hebdo\\w*|mensuel\\w*|par mois|au mois|longue dur[ée]e)\\b/iu';
 
     // How much each issue costs (out of 100)
     private const WEIGHTS = [
@@ -31,6 +35,7 @@ class ListingTipsController extends Controller
         'short_title' => 5,
         'copy_title' => 15,
         'no_bookings_90d' => 10,
+        'long_stay_in_text' => 10,
     ];
 
     public function index(Request $request)
@@ -46,7 +51,7 @@ class ListingTipsController extends Controller
                     ->where('created_at', '>=', now()->subDays(90))
                     ->whereNotIn('status', ['canceled', 'cancelled', 'rejected']),
             ])
-            ->get(['id', 'title', 'status', 'picture', 'price', 'description', 'address', 'city', 'created_at']);
+            ->get(['id', 'title', 'status', 'picture', 'price', 'weekly_price', 'monthly_price', 'per', 'description', 'address', 'city', 'created_at']);
 
         $out = [];
         foreach ($listings as $l) {
@@ -62,6 +67,14 @@ class ListingTipsController extends Controller
 
             if (trim((string) $l->address) === '' && trim((string) $l->city) === '') $issues[] = 'no_address';
             if ((float) $l->price <= 0) $issues[] = 'no_price';
+
+            // Weekly / monthly rates explained in the title or description, but not set in the new
+            // price fields (2026-12-03): bookings were then saved at the listed price per day.
+            $prices = $l->longStayPrices();
+            if ($l->supportsLongStayPrices() && $prices['weekly'] === null && $prices['monthly'] === null
+                && preg_match(self::LONG_STAY_WORDS, $title = trim((string) $l->title)) + preg_match(self::LONG_STAY_WORDS, $text) > 0) {
+                $issues[] = 'long_stay_in_text';
+            }
 
             $title = trim((string) $l->title);
             if (preg_match('/\(copy\)\s*$/i', $title)) {

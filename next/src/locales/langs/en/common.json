@@ -346,5 +346,8 @@
   "longStayFrom": "{{price}} / day from {{days}} days",
   "longStayWeeklyRate": "Weekly price",
   "longStayMonthlyRate": "Monthly price",
-  "longStayPerDay": "{{price}} / day"
+  "longStayPerDay": "{{price}} / day",
+  "Have an account? Log in for faster checkout.": "Have an account? Sign in to book faster.",
+  "Personal & Delivery Information": "Your details",
+  "Customer & Delivery Logistics": "Your details"
 }
