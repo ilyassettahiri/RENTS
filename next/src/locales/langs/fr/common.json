@@ -967,5 +967,9 @@
   "dayCount_one": "{{count}} jour",
   "dayCount_other": "{{count}} jours",
   "personCount_one": "{{count}} personne",
-  "personCount_other": "{{count}} personnes"
+  "personCount_other": "{{count}} personnes",
+  "Too many attempts. Please wait a minute and try again.": "Trop de tentatives. Patientez une minute puis réessayez.",
+  "No account uses this email address. Check it, or create an account.": "Aucun compte n'utilise cette adresse e-mail. Vérifiez-la, ou créez un compte.",
+  "Something went wrong on our side. Please try again in a few minutes.": "Un problème est survenu de notre côté. Réessayez dans quelques minutes.",
+  "This account is suspended. Please contact the rents.ma team.": "Ce compte est suspendu. Contactez l'équipe RENTS.ma."
 }

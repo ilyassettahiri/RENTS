@@ -33,6 +33,7 @@ import Iconify from 'src/components/iconify';
 // every page that shows a sign-in dialog or review form.
 import FormProvider from 'src/components/hook-form/form-provider';
 import RHFTextField from 'src/components/hook-form/rhf-text-field';
+import { authErrorMessage } from 'src/utils/auth-error';
 
 const SOCIAL_SIGN_IN = false;
 
@@ -142,13 +143,7 @@ export default function RegisterView() {
     } catch (err) {
       console.error('Sign up failed:', err);
 
-      let errMsg = 'Email is already taken or registration failed.';
-      if (err?.message) {
-        errMsg = err.message;
-      } else if (err?.errors?.[0]?.detail) {
-        errMsg = err.errors[0].detail;
-      }
-      setServerError(errMsg);
+      setServerError(authErrorMessage(err, 'Email is already taken or registration failed.'));
     }
   };
 

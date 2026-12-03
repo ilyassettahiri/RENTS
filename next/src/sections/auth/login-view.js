@@ -31,6 +31,7 @@ import Iconify from 'src/components/iconify';
 // every page that shows a sign-in dialog or review form.
 import FormProvider from 'src/components/hook-form/form-provider';
 import RHFTextField from 'src/components/hook-form/rhf-text-field';
+import { authErrorMessage } from 'src/utils/auth-error';
 
 const SOCIAL_SIGN_IN = false;
 
@@ -96,15 +97,7 @@ export default function LoginView() {
     } catch (err) {
       console.error('Login attempt failed:', err);
 
-      let errMsg = 'An unexpected error occurred. Please try again.';
-      if (err?.message) {
-        errMsg = err.message;
-      } else if (err?.errors?.[0]?.detail) {
-        errMsg = err.errors[0].detail;
-      } else if (typeof err === 'string') {
-        errMsg = err;
-      }
-      setServerError(errMsg);
+      setServerError(authErrorMessage(err, 'An unexpected error occurred. Please try again.'));
     }
   };
 

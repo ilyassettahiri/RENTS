@@ -357,5 +357,9 @@
   "dayCount_one": "{{count}} day",
   "dayCount_other": "{{count}} days",
   "personCount_one": "{{count}} person",
-  "personCount_other": "{{count}} people"
+  "personCount_other": "{{count}} people",
+  "Too many attempts. Please wait a minute and try again.": "Too many attempts. Please wait a minute and try again.",
+  "No account uses this email address. Check it, or create an account.": "No account uses this email address. Check it, or create an account.",
+  "Something went wrong on our side. Please try again in a few minutes.": "Something went wrong on our side. Please try again in a few minutes.",
+  "This account is suspended. Please contact the rents.ma team.": "This account is suspended. Please contact the rents.ma team."
 }

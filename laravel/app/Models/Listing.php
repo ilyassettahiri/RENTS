@@ -23,6 +23,82 @@ class Listing extends Model
     use SoftDeletes;
 
     /**
+     * rents.ma's own phone number (digits) and the address the portal's create form used to fill in
+     * (until 2026-12-03). A company that kept them published listings whose calls and WhatsApp
+     * messages went to rents.ma. A browser tab opened before that deploy still sends them, so they
+     * are replaced on save with the company's own details (see replaceRentsDefaults).
+     */
+    public const RENTS_PHONE_DIGITS = '673044836';
+    public const OLD_DEFAULT_ADDRESS = 'Agadir, Tamraght 80023';
+    public const OLD_DEFAULT_ZIP = '80023';
+
+    protected static function booted(): void
+    {
+        static::saving(function (Listing $listing) {
+            if ($changed = $listing->replaceRentsDefaults()) {
+                \Illuminate\Support\Facades\Log::info('Listing: rents.ma default details replaced with the company\'s', [
+                    'listing_id' => $listing->id, 'onlinestore_id' => $listing->onlinestore_id, 'fields' => $changed,
+                ]);
+            }
+        });
+    }
+
+    /**
+     * On a company's listing, swaps rents.ma's phone for the company's (store phone, else the
+     * owner's) and the old Tamraght default address for the store's. rents.ma's own free stores
+     * keep them: those listings are rents.ma's. Nothing changes when no replacement is known.
+     * Returns the fields replaced ("phone", "address"), without saving.
+     */
+    public function replaceRentsDefaults(): array
+    {
+        $phoneIsOurs = self::isRentsPhone($this->phone);
+        $addressIsOurs = trim((string) $this->address) === self::OLD_DEFAULT_ADDRESS;
+        if (!$phoneIsOurs && !$addressIsOurs) {
+            return [];
+        }
+
+        $store = $this->onlinestore_id
+            ? Onlinestore::withoutGlobalScopes()->find($this->onlinestore_id)
+            : null;
+        $store ??= $this->user_id ? Onlinestore::withoutGlobalScopes()->where('user_id', $this->user_id)->first() : null;
+        if (!$store || \App\Support\StoreVerification::exempt($store)) {
+            return [];
+        }
+
+        $changed = [];
+
+        if ($phoneIsOurs) {
+            $owner = $this->user_id ? User::find($this->user_id) : null;
+            $phone = collect([$store->phone, $owner?->phone_number])
+                ->map(fn ($p) => trim((string) $p))
+                ->first(fn ($p) => $p !== '' && !self::isRentsPhone($p));
+            if ($phone) {
+                $this->phone = $phone;
+                $changed[] = 'phone';
+            }
+        }
+
+        $storeAddress = trim((string) $store->address);
+        if ($addressIsOurs && $storeAddress !== '' && $storeAddress !== self::OLD_DEFAULT_ADDRESS) {
+            $this->address = $storeAddress;
+            if ($store->city && strcasecmp((string) $this->city, 'tamraght') === 0) {
+                $this->city = $store->city;
+            }
+            if ((string) $this->zip === self::OLD_DEFAULT_ZIP) {
+                $this->zip = $store->zip ?: null;
+            }
+            $changed[] = 'address';
+        }
+
+        return $changed;
+    }
+
+    public static function isRentsPhone($phone): bool
+    {
+        return str_contains(preg_replace('/\D/', '', (string) $phone), self::RENTS_PHONE_DIGITS);
+    }
+
+    /**
      * Statuses shown on the public site and open for booking. Any other status (the
      * dashboard's "Pause" sets "inactive") hides the listing from public lists and refuses
      * bookings; its own page still opens and says it's unavailable (HidePausedListings).
