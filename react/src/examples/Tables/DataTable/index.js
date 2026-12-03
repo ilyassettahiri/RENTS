@@ -193,7 +193,7 @@ function DataTable({
             {/* Search input on the left */}
             <Grid item xs={12} sm={4}>
               <SoftInput
-                placeholder="Search..."
+                placeholder={t("Search...")}
                 value={search}
                 icon={{ component: "search", direction: "left" }}
                 onChange={({ currentTarget }) => {

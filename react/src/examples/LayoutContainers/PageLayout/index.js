@@ -93,7 +93,7 @@ function PageLayout() {
       <Box sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
         <Box
           component="a"
-          href="https://rents.ma"
+          href={fr ? "https://rents.ma/fr" : "https://rents.ma"}
           // Logo: opens the public site (it linked to "/home", which isn't a page)
           sx={{ pt: { xs: 4, md: 5 }, pb: 1, display: "flex", justifyContent: "center" }}
         >

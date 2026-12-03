@@ -240,7 +240,7 @@ function ListCollection() {
 
           showInMenu
           icon={<Iconify icon="solar:eye-bold" />}
-          label="View"
+          label={t("View")}
           onClick={() => handleViewRow(params.row.listingId)}
         />,
         <GridActionsCellItem
@@ -249,7 +249,7 @@ function ListCollection() {
 
           showInMenu
           icon={<Iconify icon="solar:pen-bold" />}
-          label="Edit"
+          label={t("Edit")}
           onClick={() => handleEditRow(params.row.listingId)}
         />,
         <GridActionsCellItem
@@ -258,7 +258,7 @@ function ListCollection() {
 
           showInMenu
           icon={<Iconify icon="solar:trash-bin-trash-bold" />}
-          label="Delete"
+          label={t("Delete")}
           onClick={() => {
             handleDeleteRow(params.row.listingId);
           }}

@@ -351,7 +351,7 @@ function ListListing() {
 
           showInMenu
           icon={<Iconify icon="solar:eye-bold" />}
-          label="View"
+          label={t("View")}
           
 
           onClick={() =>
@@ -370,7 +370,7 @@ function ListListing() {
 
           showInMenu
           icon={<Iconify icon="solar:pen-bold" />}
-          label="Edit"
+          label={t("Edit")}
           onClick={() => handleEditRow(params.row.listingId)}
         />,
         ...(['active', 'rented'].includes(params.row.status) ? [
@@ -387,7 +387,7 @@ function ListListing() {
           key={`${params.row.id}-duplicate`}
           showInMenu
           icon={<Iconify icon="solar:import-bold" />}
-          label="Duplicate"
+          label={t("Duplicate")}
           onClick={() => duplicateListing(params.row.listingId)}
         />,
         // Pause hides the listing from rents.ma and stops bookings (its page says
@@ -397,7 +397,7 @@ function ListListing() {
             key={`${params.row.id}-pause`}
             showInMenu
             icon={<Iconify icon="solar:close-circle-bold" />}
-            label="Pause listing"
+            label={t("Pause listing")}
             onClick={() => setListingStatus(params.row.listingId, 'inactive')}
           />
         ) : (
@@ -405,7 +405,7 @@ function ListListing() {
             key={`${params.row.id}-activate`}
             showInMenu
             icon={<Iconify icon="solar:check-circle-bold" />}
-            label="Activate listing"
+            label={t("Activate listing")}
             onClick={() => setListingStatus(params.row.listingId, 'active')}
             sx={{ color: 'success.main' }}
           />
@@ -416,7 +416,7 @@ function ListListing() {
 
           showInMenu
           icon={<Iconify icon="solar:trash-bin-trash-bold" />}
-          label="Delete"
+          label={t("Delete")}
           onClick={() => {
             handleDeleteRow(params.row.listingId);
           }}

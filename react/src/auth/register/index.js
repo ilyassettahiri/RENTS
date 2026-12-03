@@ -256,7 +256,7 @@ function Register() {
         </SoftBox>
       </Card>
       <SoftBox mt={2} textAlign="center">
-        <SoftTypography component="a" href="https://rents.ma" variant="caption" color="text">
+        <SoftTypography component="a" href={i18n.language?.startsWith("fr") ? "https://rents.ma/fr" : "https://rents.ma"} variant="caption" color="text">
           ← {t("Back to rents.ma")}
         </SoftTypography>
       </SoftBox>

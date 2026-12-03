@@ -40,7 +40,7 @@ function Sidenav({
   ...rest 
 }) {
   const { user: authUser } = useContext(AuthContext);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const { pathname } = location;
 
@@ -297,7 +297,7 @@ function Sidenav({
             <Link href="https://wa.me/212673044836" target="_blank" rel="noopener noreferrer" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#1ebe5a" }}>
               WhatsApp +212 673-044836
             </Link>
-            <Link href="https://rents.ma" target="_blank" rel="noopener noreferrer" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#67748e" }}>
+            <Link href={i18n.language?.startsWith("fr") ? "https://rents.ma/fr" : "https://rents.ma"} target="_blank" rel="noopener noreferrer" sx={{ fontSize: "0.75rem", fontWeight: 600, color: "#67748e" }}>
               {t("Open rents.ma")} ↗
             </Link>
           </SoftBox>
