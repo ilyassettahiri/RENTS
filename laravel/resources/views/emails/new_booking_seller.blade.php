@@ -101,7 +101,8 @@
         $fr = ($lang ?? 'en') === 'fr';
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
         $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
-        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+        // "300 MAD", cents only when there are some: same as the portal and the customer emails
+        $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
         // WhatsApp to the customer, with a ready greeting from the store (companies here reach
         // customers by WhatsApp first; the phone was plain text)
         $storeId = $reservation->onlinestore_id ?: optional($reservation->listing)->onlinestore_id;

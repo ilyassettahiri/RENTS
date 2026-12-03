@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
+import { formatMAD } from 'admin/listing/all/product-price-sample';
 import { format } from 'date-fns';
 
 // @mui material components
@@ -299,8 +300,7 @@ export default function DetailCustomer() {
 
                   const startDate = formatDateSafe(resAttrs.reservationstart);
                   const endDate = formatDateSafe(resAttrs.reservationsend);
-                  const totalAmount = parseFloat(resAttrs.total || 0).toFixed(2);
-                  const currency = resAttrs.currency || "MAD";
+                  const totalAmount = formatMAD(resAttrs.total || 0, i18n.language);
 
                   return (
                     <Card
@@ -340,13 +340,13 @@ export default function DetailCustomer() {
                           </SoftTypography>
                           <SoftBox sx={{ display: { xs: "flex", sm: "none" }, flexWrap: "wrap", "& span": { whiteSpace: "nowrap" } }} columnGap={1} alignItems="baseline" mt={0.25}>
                             <SoftTypography variant="caption" fontWeight="bold" color="dark">
-                              {totalAmount} {currency}
+                              {totalAmount}
                             </SoftTypography>
                             {!["canceled", "cancelled", "rejected"].includes(resAttrs.status) &&
                               ((Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0) > 0 ? (
                                 <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#c2410c" }}>
                                   {t("{{amount}} due", {
-                                    amount: `${((Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0)).toFixed(2)} ${currency}`,
+                                    amount: formatMAD((Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0), i18n.language),
                                   })}
                                 </SoftTypography>
                               ) : (
@@ -359,14 +359,14 @@ export default function DetailCustomer() {
                         {/* Amounts: on the right on wider screens, under the dates on phones */}
                         <SoftBox textAlign="right" flexShrink={0} sx={{ display: { xs: "none", sm: "block" } }}>
                           <SoftTypography variant="button" fontWeight="bold" color="dark" display="block">
-                            {totalAmount} {currency}
+                            {totalAmount}
                           </SoftTypography>
                           {(() => {
                             const due = Math.max(0, (Number(resAttrs.total) || 0) - (Number(resAttrs.total_paid) || 0));
                             if (["canceled", "cancelled", "rejected"].includes(resAttrs.status)) return null;
                             return due > 0 ? (
                               <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#c2410c" }}>
-                                {t("{{amount}} due", { amount: `${due.toFixed(2)} ${currency}` })}
+                                {t("{{amount}} due", { amount: formatMAD(due, i18n.language) })}
                               </SoftTypography>
                             ) : (
                               <SoftTypography variant="caption" fontWeight="bold" sx={{ color: "#16a34a" }}>

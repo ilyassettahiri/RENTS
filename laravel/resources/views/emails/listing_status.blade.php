@@ -131,7 +131,8 @@
         $fr = ($lang ?? 'en') === 'fr';
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
         $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
-        $money = fn ($v) => $fr ? number_format((float) $v, 2, ',', ' ') : number_format((float) $v, 2);
+        // "300 MAD", cents only when there are some: same as the portal and the customer emails
+        $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
     @endphp
     <div class="container">
         <div class="header">

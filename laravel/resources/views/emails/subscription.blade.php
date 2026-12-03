@@ -120,7 +120,7 @@
             <p>{{ $tr('We have received your payment for', 'Nous avons bien reçu votre paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Your listings stay online on rents.ma.', 'Vos annonces restent en ligne sur rents.ma.') }}</p>
             <div class="details-box">
                 @if($payment)
-                <div class="details-row"><span class="label">{{ $tr('Amount:', 'Montant :') }}</span><span class="value">{{ $fr ? number_format((float) $payment->amount, 2, ',', ' ') : number_format((float) $payment->amount, 2) }} MAD</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Amount:', 'Montant :') }}</span><span class="value">{{ number_format((float) $payment->amount, fmod((float) $payment->amount, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',') }} MAD</span></div>
                 <div class="details-row"><span class="label">{{ $tr('Method:', 'Mode :') }}</span><span class="value">{{ $payment->payment_method === 'cash' ? $tr('Cash', 'Espèces') : $tr('Bank transfer', 'Virement bancaire') }}</span></div>
                 @if($payment->transaction_id)
                 <div class="details-row"><span class="label">{{ $tr('Reference:', 'Référence :') }}</span><span class="value">{{ $payment->transaction_id }}</span></div>

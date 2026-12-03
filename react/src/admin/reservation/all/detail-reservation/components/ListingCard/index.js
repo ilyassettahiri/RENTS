@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from "react-i18next";
+import { formatMAD } from "admin/listing/all/product-price-sample";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import SoftBox from "components/SoftBox";
@@ -8,13 +9,13 @@ import SoftBadge from "components/SoftBadge";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 
 function ListingCard({ title, picture, category, city, price, currency }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const imageSource = picture 
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picture}`
     : LISTING_PLACEHOLDER;
 
-  const formattedPrice = price ? parseFloat(price).toFixed(2) : '0.00';
-  const unitCurrency = currency || 'MAD';
+  // same amounts as the bookings list ("1 200 MAD", not "1200.00 MAD")
+  const formattedPrice = formatMAD(price || 0, i18n.language);
 
   return (
     <SoftBox bgColor="grey-100" borderRadius="xl" p={2.5}>
@@ -57,7 +58,7 @@ function ListingCard({ title, picture, category, city, price, currency }) {
               )}
 
               <SoftTypography variant="subtitle2" fontWeight="medium" >
-                {formattedPrice} {unitCurrency} / {t("day")}
+                {formattedPrice} / {t("day")}
               </SoftTypography>
             </SoftBox>
           </SoftBox>

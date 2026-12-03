@@ -117,6 +117,7 @@ function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
  * Modern Top Listings Cards Layout
  */
 function ModernTopListings({ listings: allListings, title, t }) {
+  const { i18n } = useTranslation();
   // Only listings that were booked: with no bookings this month the card used to rank 5 listings
   // at "0 bookings · 0% of top demand"
   const listings = useMemo(() => (allListings || []).filter((l) => Number(l.booking_count) > 0), [allListings]);
@@ -152,7 +153,7 @@ function ModernTopListings({ listings: allListings, title, t }) {
         {listings.map((item, index) => {
           const bookingCount = Number(item.booking_count) || 0;
           const percentageOfMax = Math.round((bookingCount / maxBookings) * 100);
-          const formattedPrice = `${parseFloat(item.price || 0).toFixed(2)} ${item.currency?.toUpperCase() || "DH"}`;
+          const formattedPrice = formatMAD(item.price || 0, i18n.language);
 
           const imageSource = item.picture
             ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${item.picture}`
