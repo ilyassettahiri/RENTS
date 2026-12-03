@@ -216,9 +216,24 @@ class DiscountController extends JsonApiController
             'data.attributes.discountvalue' => 'sometimes|required|numeric|min:0',
             'data.attributes.purchaseamount' => 'nullable|numeric|min:0',
             'data.attributes.status' => 'nullable|in:active,inactive,draft,expired,archived',
+            // What the code works on, as on creation (the edit page saved through "create", so each
+            // edit made a second code with the same name and the original stayed unchanged)
+            'data.attributes.applies_to' => 'sometimes|nullable|in:product,collection',
+            'data.attributes.requirements' => 'sometimes|nullable|string|max:50',
+            'data.attributes.collections_id' => 'sometimes|nullable|array',
+            'data.attributes.collections_id.*' => 'integer',
+            'data.attributes.listings_id' => 'sometimes|nullable|array',
+            'data.attributes.listings_id.*' => 'integer',
         ]);
 
         $discount = Discount::where('seller_id', $user->id)->findOrFail($route->resourceId());
+        $attrs = $validatedData['data']['attributes'] ?? [];
+        if (array_key_exists('applies_to', $attrs)) {
+            $discount->applies_to = $attrs['applies_to'];
+        }
+        if (array_key_exists('requirements', $attrs)) {
+            $discount->requirements = $attrs['requirements'];
+        }
 
         if (isset($validatedData['data']['attributes']['code'])) {
             $discount->code = strtoupper($validatedData['data']['attributes']['code']);
@@ -238,6 +253,20 @@ class DiscountController extends JsonApiController
 
         $discount->save();
 
+        // New targets replace the old ones (only the seller's own listings / collections)
+        if (array_key_exists('listings_id', $attrs) || array_key_exists('collections_id', $attrs)) {
+            $listingIds = $discount->applies_to === 'product' ? array_map('intval', $attrs['listings_id'] ?? []) : [];
+            $collectionIds = $discount->applies_to === 'collection' ? array_map('intval', $attrs['collections_id'] ?? []) : [];
+            Listing::where('user_id', $user->id)->where('discount_id', $discount->id)->whereNotIn('id', $listingIds ?: [0])->update(['discount_id' => null]);
+            Collection::where('user_id', $user->id)->where('discount_id', $discount->id)->whereNotIn('id', $collectionIds ?: [0])->update(['discount_id' => null]);
+            if ($listingIds) {
+                Listing::where('user_id', $user->id)->whereIn('id', $listingIds)->update(['discount_id' => $discount->id]);
+            }
+            if ($collectionIds) {
+                Collection::where('user_id', $user->id)->whereIn('id', $collectionIds)->update(['discount_id' => $discount->id]);
+            }
+        }
+
         return response()->json([
             'data' => [
                 'type' => 'discounts',
@@ -247,6 +276,8 @@ class DiscountController extends JsonApiController
                     'type' => $discount->type,
                     'discountvalue' => $discount->discountvalue,
                     'purchaseamount' => $discount->purchaseamount,
+                    'applies_to' => $discount->applies_to,
+                    'requirements' => $discount->requirements,
                     'status' => $discount->status,
                     'updated_at' => $discount->updated_at,
                 ],

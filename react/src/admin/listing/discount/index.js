@@ -208,7 +208,7 @@ function ListDiscount() {
    
     {
       field: 'status',
-      headerName: 'Status',
+      headerName: t('Status'),
       flex: 2,
       renderCell: (params) => {
         let color = 'default';
@@ -217,13 +217,13 @@ function ListDiscount() {
         // Dynamically set color and badgeContent based on status value
         if (params.value === 'active') {
           color = 'success';
-          badgeContent = 'Active';
+          badgeContent = t('Active');
         } else if (params.value === 'draft') {
           color = 'warning';
-          badgeContent = 'Draft';
+          badgeContent = t('Draft');
         } else if (params.value === 'pending') {
           color = 'success';
-          badgeContent = 'Pending';
+          badgeContent = t('Pending');
         }
     
         return (
@@ -242,14 +242,15 @@ function ListDiscount() {
 
     {
       field: 'type',
-      headerName: 'Type',
+      headerName: t('Type'),
       flex: 2,
+      renderCell: (params) => (params.value === 'percentage' ? t('Percentage') : params.value),
 
     },
 
     {
       field: 'createdAt',
-      headerName: 'Created at',
+      headerName: t('Created at'),
       flex: 2,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },
@@ -364,7 +365,7 @@ function ListDiscount() {
       {notification.value && (
         <SoftAlert color="info" my="20px">
           <SoftTypography variant="body2" color="white">
-            {notification.text}
+            {t(notification.text)}
           </SoftTypography>
         </SoftAlert>
       )}

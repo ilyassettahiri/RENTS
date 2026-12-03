@@ -2005,7 +2005,7 @@ function CreateListing() {
                       <SoftBox p={1}>
                         <FormField
                           type="text"
-                          placeholder="Eg: apartment for rent..."
+                          placeholder={t("Eg: apartment for rent...")}
                           label={t("Title")}
                           name="title"
                           value={title.text}
@@ -2205,7 +2205,7 @@ function CreateListing() {
 
                      <FormField
                           type="text"
-                          placeholder="Eg: apartment for rent..."
+                          placeholder={t("Eg: apartment for rent...")}
                           label={t("Meta Description")}
                           name="seo"
                           value={seo.text}

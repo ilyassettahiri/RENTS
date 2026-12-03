@@ -28,7 +28,7 @@ function Policy({ policy, onPolicyChange }) {
             <FormField
               type="text"
               label={t("Policy 1")}
-              placeholder="Eg: Free cancellation within 24 hours"
+              placeholder={t("Eg: Free cancellation within 24 hours")}
               name="policiea"
               value={policy.policiea.value}
               onChange={onPolicyChange}
@@ -47,7 +47,7 @@ function Policy({ policy, onPolicyChange }) {
             <FormField
               type="text"
               label={t("Policy 2")}
-              placeholder="Eg: Deposit required for booking"
+              placeholder={t("Eg: Deposit required for booking")}
               name="policieb"
               value={policy.policieb.value}
               onChange={onPolicyChange}
@@ -66,7 +66,7 @@ function Policy({ policy, onPolicyChange }) {
             <FormField
               type="text"
               label={t("Policy 3")}
-              placeholder="Eg: Identification required"
+              placeholder={t("Eg: Identification required")}
               name="policiec"
               value={policy.policiec.value}
               onChange={onPolicyChange}
@@ -85,7 +85,7 @@ function Policy({ policy, onPolicyChange }) {
             <FormField
               type="text"
               label={t("Policy 4")}
-              placeholder="Eg: No smoking allowed"
+              placeholder={t("Eg: No smoking allowed")}
               name="policied"
               value={policy.policied.value}
               onChange={onPolicyChange}

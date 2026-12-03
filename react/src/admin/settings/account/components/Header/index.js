@@ -210,7 +210,7 @@ function Header({ user, isDemo }) {
       {notification.value && (
         <SoftAlert color={notification.color} mt="20px">
           <SoftTypography variant="body2" color="white">
-            {notification.message}
+            {t(notification.message)}
           </SoftTypography>
         </SoftAlert>
       )}

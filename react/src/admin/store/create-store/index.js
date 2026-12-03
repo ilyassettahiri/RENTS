@@ -380,7 +380,7 @@ function CreateStore() {
                     <FormField
                       type="text"
                       label={t("Store Name")}
-                      placeholder="Eg: Brand name"
+                      placeholder={t("Eg: Brand name")}
                       name="name"
                       value={formValues.name}
                       onChange={handleInputChange}
@@ -422,7 +422,7 @@ function CreateStore() {
                       <FormField
                         type="tel"
                         label={t("Phone")}
-                        placeholder="Eg: +212673044836"
+                        placeholder={t("Eg: +212673044836")}
                         name="phone"
                         value={formValues.phone}
                         onChange={handleInputChange}
@@ -441,7 +441,7 @@ function CreateStore() {
                         type="text"
                         label={t("Email")}
                         name="email"
-                        placeholder="Eg: example@gmail.com"
+                        placeholder={t("Eg: example@gmail.com")}
                         value={formValues.email}
                         onChange={handleInputChange}
                         error={!!errors.email}
@@ -468,7 +468,7 @@ function CreateStore() {
                       <FormField
                         type="text"
                         label={t("ICE (Legal Document)")}
-                        placeholder="Eg: 003730262000063"
+                        placeholder={t("Eg: 003730262000063")}
                         name="legal_document"
                         value={formValues.legal_document}
                         onChange={handleInputChange}
@@ -486,7 +486,7 @@ function CreateStore() {
                       <FormField
                         type="text"
                         label={t("Patente Number")}
-                        placeholder="Eg: 12345678"
+                        placeholder={t("Eg: 12345678")}
                         name="patente_number"
                         value={formValues.patente_number}
                         onChange={handleInputChange}
@@ -504,7 +504,7 @@ function CreateStore() {
                       <FormField
                         type="text"
                         label={t("CIN / Passport Number")}
-                        placeholder="Eg: AB123456"
+                        placeholder={t("Eg: AB123456")}
                         name="cin_passport"
                         value={formValues.cin_passport}
                         onChange={handleInputChange}
@@ -542,7 +542,7 @@ function CreateStore() {
             <SoftBox p={3}>
               <FormField
                 type="text"
-                placeholder="Eg: apartment for rent..."
+                placeholder={t("Eg: apartment for rent...")}
                 label={t("Meta Description")}
                 name="seo"
                 value={formValues.seo}

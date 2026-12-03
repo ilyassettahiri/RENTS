@@ -167,7 +167,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Mercedes-Benz E-Class"
+            placeholder={t("Eg: Mercedes-Benz E-Class")}
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -193,7 +193,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="model"
-            placeholder="Eg: Mercedes-Benz E-Class"
+            placeholder={t("Eg: Mercedes-Benz E-Class")}
             value={initiallistingsData.model}
             onChange={(e) => handleSelectChange("model", e.target.value)}
           />
@@ -248,7 +248,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="driver_name"
-            placeholder="Eg: full name"
+            placeholder={t("Eg: full name")}
             value={initiallistingsData.driver_name}
             onChange={(e) => handleSelectChange("driver_name", e.target.value)}
           />
@@ -277,7 +277,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="driver_contact"
-            placeholder="Eg: phone number"
+            placeholder={t("Eg: phone number")}
             value={initiallistingsData.driver_contact}
             onChange={(e) => handleSelectChange("driver_contact", e.target.value)}
           />
@@ -314,7 +314,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="passengers"
-            placeholder="Eg: 2"
+            placeholder={t("Eg: 2")}
             value={initiallistingsData.passengers}
             onChange={(e) => handleSelectChange("passengers", e.target.value)}
           />
@@ -338,7 +338,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="luggage"
-            placeholder="Eg: 2 suitcases"
+            placeholder={t("Eg: 2 suitcases")}
             value={initiallistingsData.luggage}
             onChange={(e) => handleSelectChange("luggage", e.target.value)}
           />
@@ -363,7 +363,7 @@ function Taxiaeroports({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="storage"
-            placeholder="Eg: 15 cubic ft"
+            placeholder={t("Eg: 15 cubic ft")}
             value={initiallistingsData.storage}
             onChange={(e) => handleSelectChange("storage", e.target.value)}
           />

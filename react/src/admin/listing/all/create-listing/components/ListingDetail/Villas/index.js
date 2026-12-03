@@ -180,7 +180,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                     
                     type="text"
                     name="rooms"
-                    placeholder="Eg: 120 m²"
+                    placeholder={t("Eg: 120 m²")}
                     value={initiallistingsData.rooms}
                     onChange={(e) => handleSelectChange("rooms", e.target.value)}
                   />
@@ -203,7 +203,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                     
                     type="text"
                     name="living_rooms"
-                    placeholder="Eg: 120 m²"
+                    placeholder={t("Eg: 120 m²")}
                     value={initiallistingsData.living_rooms}
                     onChange={(e) => handleSelectChange("living_rooms", e.target.value)}
                   />
@@ -227,7 +227,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="surface"
-                placeholder="Eg: 120 m²"
+                placeholder={t("Eg: 120 m²")}
                 value={initiallistingsData.surface}
                 onChange={(e) => handleSelectChange("surface", e.target.value)}
               />
@@ -253,7 +253,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="floors"
-                placeholder="Eg: 120 m²"
+                placeholder={t("Eg: 120 m²")}
                 value={initiallistingsData.floors}
                 onChange={(e) => handleSelectChange("floors", e.target.value)}
               />
@@ -277,7 +277,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                     
                     type="text"
                     name="bedrooms"
-                    placeholder="Eg: 120 m²"
+                    placeholder={t("Eg: 120 m²")}
                     value={initiallistingsData.bedrooms}
                     onChange={(e) => handleSelectChange("bedrooms", e.target.value)}
                   />
@@ -302,7 +302,7 @@ function Villas({ onDataChange, initialState, isOpen }) {
                   
                   type="text"
                   name="bathrooms"
-                  placeholder="Eg: 120 m²"
+                  placeholder={t("Eg: 120 m²")}
                   value={initiallistingsData.bathrooms}
                   onChange={(e) => handleSelectChange("bathrooms", e.target.value)}
                 />

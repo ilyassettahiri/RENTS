@@ -26,7 +26,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("What To Expect 1 (Title)")}
-            placeholder="Eg: Atlas Mountains View"
+            placeholder={t("Eg: Atlas Mountains View")}
             name="detaila"
             value={highlight.detaila.value}
             onChange={onHighlightChange}
@@ -44,7 +44,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("Description")}
-            placeholder="Eg: Stunning panoramic scenery"
+            placeholder={t("Eg: Stunning panoramic scenery")}
             name="answerdetaila"
             value={highlight.answerdetaila.value}
             onChange={onHighlightChange}
@@ -63,7 +63,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("What To Expect 2 (Title)")}
-            placeholder="Eg: Traditional Berber Villages"
+            placeholder={t("Eg: Traditional Berber Villages")}
             name="detailb"
             value={highlight.detailb.value}
             onChange={onHighlightChange}
@@ -81,7 +81,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("Description")}
-            placeholder="Eg: Learn about Berber culture and traditions"
+            placeholder={t("Eg: Learn about Berber culture and traditions")}
             name="answerdetailb"
             value={highlight.answerdetailb.value}
             onChange={onHighlightChange}
@@ -100,7 +100,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("What To Expect 3 (Title)")}
-            placeholder="Eg: Camel Ride"
+            placeholder={t("Eg: Camel Ride")}
             name="detailc"
             value={highlight.detailc.value}
             onChange={onHighlightChange}
@@ -118,7 +118,7 @@ function HighLight({ highlight, onHighlightChange }) {
           <FormField
             type="text"
             label={t("Description")}
-            placeholder="Eg: Enjoy a peaceful camel ride through the desert"
+            placeholder={t("Eg: Enjoy a peaceful camel ride through the desert")}
             name="answerdetailc"
             value={highlight.answerdetailc.value}
             onChange={onHighlightChange}

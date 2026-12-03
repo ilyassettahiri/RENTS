@@ -184,7 +184,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: 5 passengers"
+            placeholder={t("Eg: 5 passengers")}
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -204,7 +204,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Eg: 5 passengers"
+            placeholder={t("Eg: 5 passengers")}
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -229,7 +229,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="capacity"
-            placeholder="Eg: 5 passengers"
+            placeholder={t("Eg: 5 passengers")}
             value={initiallistingsData.capacity}
             onChange={(e) => handleSelectChange("capacity", e.target.value)}
           />
@@ -256,7 +256,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cabins"
-            placeholder="Eg: 5 cabins"
+            placeholder={t("Eg: 5 cabins")}
             value={initiallistingsData.cabins}
             onChange={(e) => handleSelectChange("cabins", e.target.value)}
           />
@@ -281,7 +281,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="bathrooms"
-            placeholder="Eg: 5 bathrooms"
+            placeholder={t("Eg: 5 bathrooms")}
             value={initiallistingsData.bathrooms}
             onChange={(e) => handleSelectChange("bathrooms", e.target.value)}
           />
@@ -304,7 +304,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="cruising_time"
-            placeholder="Eg: 30min"
+            placeholder={t("Eg: 30min")}
             value={initiallistingsData.cruising_time}
             onChange={(e) => handleSelectChange("cruising_time", e.target.value)}
           />
@@ -329,7 +329,7 @@ function Boats({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="length"
-            placeholder="Eg: 10m"
+            placeholder={t("Eg: 10m")}
             value={initiallistingsData.length}
             onChange={(e) => handleSelectChange("length", e.target.value)}
           />

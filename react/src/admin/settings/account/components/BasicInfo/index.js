@@ -866,7 +866,7 @@ function BasicInfo({ user }) {
             {t("Country")} <span style={{ color: "red",}}> * </span>
             </SoftTypography>
             <SoftSelect
-              label="Country"
+              label={t("Country")}
               placeholder={t("Eg: Morocco")}
               options={[
                 { value: "USA", label: "United States" },
@@ -906,7 +906,7 @@ function BasicInfo({ user }) {
       {notification.value === true && (
         <SoftAlert color={notification.color} mt="20px">
           <SoftTypography variant="body2" color="white">
-            {notification.message}
+            {t(notification.message)}
           </SoftTypography>
         </SoftAlert>
       )}

@@ -194,7 +194,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Eg: Desert Tours"
+            placeholder={t("Eg: Desert Tours")}
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -220,7 +220,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="duration"
-            placeholder="Eg: 3 days 2 nights"
+            placeholder={t("Eg: 3 days 2 nights")}
             value={initiallistingsData.duration}
             onChange={(e) => handleSelectChange("duration", e.target.value)}
           />
@@ -247,7 +247,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="pickup"
-            placeholder="Eg: 3 days 2 nights"
+            placeholder={t("Eg: 3 days 2 nights")}
             value={initiallistingsData.pickup}
             onChange={(e) => handleSelectChange("pickup", e.target.value)}
           />
@@ -274,7 +274,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="max_persons"
-            placeholder="Eg: 3 days 2 nights"
+            placeholder={t("Eg: 3 days 2 nights")}
             value={initiallistingsData.max_persons}
             onChange={(e) => handleSelectChange("max_persons", e.target.value)}
           />
@@ -297,7 +297,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="includes"
-            placeholder="Eg: Pickup and drop-off"
+            placeholder={t("Eg: Pickup and drop-off")}
             value={initiallistingsData.includes}
             onChange={(e) => handleSelectChange("includes", e.target.value)}
           />
@@ -318,7 +318,7 @@ function Tours({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="not_included"
-            placeholder="Eg: Pickup and drop-off"
+            placeholder={t("Eg: Pickup and drop-off")}
             value={initiallistingsData.not_included}
             onChange={(e) => handleSelectChange("not_included", e.target.value)}
           />

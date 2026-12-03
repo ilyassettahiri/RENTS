@@ -991,7 +991,7 @@ function DetailStore() {
                                       type="text"
                                       label={`${t("ICE (Legal Document)")} (${t("optional")})`}
                                       required={false}
-                                      placeholder="Eg: 003730262000063"
+                                      placeholder={t("Eg: 003730262000063")}
                                       name="legal_document"
                                       value={legalDocument.text}
                                       onChange={changeLegalDocumentHandler}
@@ -1010,7 +1010,7 @@ function DetailStore() {
                                       type="text"
                                       label={`${t("Patente Number")} (${t("optional")})`}
                                       required={false}
-                                      placeholder="Eg: 12345678"
+                                      placeholder={t("Eg: 12345678")}
                                       name="patente_number"
                                       value={patenteNumber.text}
                                       onChange={changePatenteNumberHandler}
@@ -1029,7 +1029,7 @@ function DetailStore() {
                                       type="text"
                                       label={`${t("CIN / Passport Number")} (${t("optional")})`}
                                       required={false}
-                                      placeholder="Eg: AB123456"
+                                      placeholder={t("Eg: AB123456")}
                                       name="cin_passport"
                                       value={cinPassport.text}
                                       onChange={changeCinPassportHandler}
@@ -1090,7 +1090,7 @@ function DetailStore() {
 
                               <FormField
                                     type="text"
-                                    placeholder="Eg: apartment for rent..."
+                                    placeholder={t("Eg: apartment for rent...")}
                                     label={`${t("Meta Description")} (${t("optional")})`}
                                     required={false}
                                     name="seo"

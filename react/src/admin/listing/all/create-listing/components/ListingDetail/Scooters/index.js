@@ -129,7 +129,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Yamaha"
+            placeholder={t("Eg: Yamaha")}
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -152,7 +152,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="model"
-            placeholder="Eg: Nmax"
+            placeholder={t("Eg: Nmax")}
             value={initiallistingsData.model}
             onChange={(e) => handleSelectChange("model", e.target.value)}
           />
@@ -177,7 +177,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="year"
-            placeholder="Eg: 2026"
+            placeholder={t("Eg: 2026")}
             value={initiallistingsData.year}
             onChange={(e) => handleSelectChange("year", e.target.value)}
           />
@@ -203,7 +203,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
                   
                   type="text"
                   name="autonomy"
-                  placeholder="Eg: 200km per full thank"
+                  placeholder={t("Eg: 200km per full thank")}
                   value={initiallistingsData.autonomy}
                   onChange={(e) => handleSelectChange("autonomy", e.target.value)}
                 />
@@ -230,7 +230,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="charging_time"
-            placeholder="Eg: 2"
+            placeholder={t("Eg: 2")}
             value={initiallistingsData.charging_time}
             onChange={(e) => handleSelectChange("charging_time", e.target.value)}
           />
@@ -289,7 +289,7 @@ function Scooters({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="speed"
-            placeholder="Eg: 120"
+            placeholder={t("Eg: 120")}
             value={initiallistingsData.speed}
             onChange={(e) => handleSelectChange("speed", e.target.value)}
           />

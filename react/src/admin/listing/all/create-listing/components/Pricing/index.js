@@ -40,7 +40,7 @@ function Pricing({ pricing, onPricingChange }) {
               type="text"
               label={t("Phone Number")}
 
-              placeholder="Eg: +212673044836"
+              placeholder={t("Eg: +212673044836")}
               name="phone"
               value={pricing.phone.value}
               onChange={onPricingChange}
@@ -62,7 +62,7 @@ function Pricing({ pricing, onPricingChange }) {
             <FormField
               type="text"
               label={t("Price")}
-              placeholder="Eg: 99.00"
+              placeholder={t("Eg: 99.00")}
               name="price"
               value={pricing.price.value}
               onChange={onPricingChange}

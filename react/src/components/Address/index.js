@@ -26,7 +26,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
               name="address"
               value={address.address.value}
               onChange={onAddressChange}
-              placeholder="Eg. Center Ville"
+              placeholder={t("Eg. Center Ville")}
               error={address.address.error}
             />
 
@@ -103,7 +103,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
               name="country"
               value={address.country.value}
               onChange={onAddressChange}
-              placeholder="Eg. Argentina"
+              placeholder={t("Eg. Argentina")}
               error={address.country.error}
             />
 
@@ -123,7 +123,7 @@ function Address({ address, onAddressChange, zipRequired = false }) {
               name="zip"
               value={address.zip.value}
               onChange={onAddressChange}
-              placeholder="Eg. 123456"
+              placeholder={t("Eg. 123456")}
               error={address.zip.error}
             />
 

@@ -2849,7 +2849,7 @@ function EditListing() {
 
                                 <FormField
                                       type="text"
-                                      placeholder="Eg: apartment for rent..."
+                                      placeholder={t("Eg: apartment for rent...")}
                                       label={t("Meta Description")}
                                       name="seo"
                                       value={seo.text}

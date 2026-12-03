@@ -156,13 +156,15 @@ const DetailDiscount = () => {
     
           // Set fetched values to the state
           setCode({ text: discount.code, error: false, textError: "" });
-          setDiscountValue({ text: discount.percentage, error: false, textError: "" });
-          setAppliesTo({ value: discount.applies, error: false, textError: "" });
-          setPurchaseRequirement({ value: discount.type, error: false, textError: "" });
+          // (it read "percentage", "applies" and "type", which the API doesn't send: the value and
+          // "works on" came up empty and the minimum was lost)
+          setDiscountValue({ text: discount.discountvalue != null ? String(Number(discount.discountvalue)) : "", error: false, textError: "" });
+          setAppliesTo({ value: discount.applies_to || "", error: false, textError: "" });
+          setPurchaseRequirement({ value: discount.requirements || (discount.purchaseamount ? "purchaseamount" : "nominimum"), error: false, textError: "" });
           setPurchaseAmount({ value: discount.purchaseamount || "", error: false, textError: "" });
     
           // Pre-select the listings or collections based on the applies_to value
-          if (discount.applies === "product") {
+          if (discount.applies_to === "product") {
             setSelectedListings({
               value: discount.listings.map((listing) => ({
                 value: listing.id,
@@ -174,7 +176,7 @@ const DetailDiscount = () => {
               error: false,
               textError: "",
             });
-          } else if (discount.applies === "collection") {
+          } else if (discount.applies_to === "collection") {
             setSelectedCollections({
               value: discount.collections.map((collection) => ({
                 value: collection.id,
@@ -210,7 +212,7 @@ const DetailDiscount = () => {
         });
       } else {
         setSelectedCollections({
-          value: selectedOptions.map(option => option.value),
+          value: selectedOptions,
           error: false,
           textError: "",
         });
@@ -229,7 +231,7 @@ const DetailDiscount = () => {
         });
       } else {
         setSelectedListings({
-          value: selectedOptions.map(option => option.value),
+          value: selectedOptions,
           error: false,
           textError: "",
         });
@@ -470,9 +472,11 @@ const DetailDiscount = () => {
 
 
 
+    const ids = (list) => (list || []).map((o) => Number(typeof o === "object" ? o.value : o));
     const discountPayload = {
       data: {
         type: "discounts",
+        id: String(id),
         attributes: {
           code: code.text,
           discountvalue: discountValue.text,
@@ -481,8 +485,8 @@ const DetailDiscount = () => {
 
 
 
-          collections_id: appliesTo.value === "collection" ? selectedCollections.value : [],
-          listings_id: appliesTo.value === "product" ? selectedListings.value : [],
+          collections_id: appliesTo.value === "collection" ? ids(selectedCollections.value) : [],
+          listings_id: appliesTo.value === "product" ? ids(selectedListings.value) : [],
     
 
           purchaseamount: purchaseRequirement.value === "purchaseamount" ? purchaseAmount.value : null,
@@ -491,9 +495,10 @@ const DetailDiscount = () => {
     };
 
     try {
-      await CrudService.createDiscount(discountPayload);
+      // update, not create: each edit used to make a second code with the same name
+      await CrudService.updateDiscount(discountPayload, id);
       navigate("/listing/discount", {
-        state: { value: true, text: "The Discount was successfully created" },
+        state: { value: true, text: "The Discount was successfully updated" },
       });
     } catch (err) {
 
@@ -845,14 +850,14 @@ const DetailDiscount = () => {
                               })
                             }
                           >
-                            Back
+                            {t("Back")}
                           </SoftButton>
                         </SoftBox>
                         <SoftButton variant="gradient" color="info" size="small" type="submit" onClick={submitHandler}
                         
                         disabled={isSubmitting}
                         >
-                          {isSubmitting ? "Saving..." : "Save"}
+                          {isSubmitting ? t("Saving...") : t("Save")}
                         </SoftButton>
                       </SoftBox>
                     </Grid>

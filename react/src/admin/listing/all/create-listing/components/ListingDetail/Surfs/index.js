@@ -177,7 +177,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Longboard"
+            placeholder={t("Eg: Longboard")}
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -204,7 +204,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Eg: Shortboard"
+            placeholder={t("Eg: Shortboard")}
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -231,7 +231,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="board_type"
-            placeholder="Eg: 6.5 ft"
+            placeholder={t("Eg: 6.5 ft")}
             value={initiallistingsData.board_type}
             onChange={(e) => handleSelectChange("board_type", e.target.value)}
           />
@@ -257,7 +257,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="board_size"
-            placeholder="Eg: 6.5 ft"
+            placeholder={t("Eg: 6.5 ft")}
             value={initiallistingsData.board_size}
             onChange={(e) => handleSelectChange("board_size", e.target.value)}
           />
@@ -285,7 +285,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="volume"
-            placeholder="Eg: 6.5 ft"
+            placeholder={t("Eg: 6.5 ft")}
             value={initiallistingsData.volume}
             onChange={(e) => handleSelectChange("volume", e.target.value)}
           />
@@ -312,7 +312,7 @@ function Surfs({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="fin_system"
-            placeholder="Eg: 6.5 ft"
+            placeholder={t("Eg: 6.5 ft")}
             value={initiallistingsData.fin_system}
             onChange={(e) => handleSelectChange("fin_system", e.target.value)}
           />

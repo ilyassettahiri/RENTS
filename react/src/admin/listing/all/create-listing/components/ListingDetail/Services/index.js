@@ -140,7 +140,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Eg: Consulting"
+            placeholder={t("Eg: Consulting")}
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -168,7 +168,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="experience"
-            placeholder="Eg: 10 years"
+            placeholder={t("Eg: 10 years")}
             value={initiallistingsData.experience}
             onChange={(e) => handleSelectChange("experience", e.target.value)}
           />
@@ -194,7 +194,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="education"
-            placeholder="Eg: 10 years"
+            placeholder={t("Eg: 10 years")}
             value={initiallistingsData.education}
             onChange={(e) => handleSelectChange("education", e.target.value)}
           />
@@ -222,7 +222,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="package"
-            placeholder="Eg: 10 years"
+            placeholder={t("Eg: 10 years")}
             value={initiallistingsData.package}
             onChange={(e) => handleSelectChange("package", e.target.value)}
           />
@@ -248,7 +248,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="delivery_time"
-            placeholder="Eg: 3 days"
+            placeholder={t("Eg: 3 days")}
             value={initiallistingsData.delivery_time}
             onChange={(e) => handleSelectChange("delivery_time", e.target.value)}
           />
@@ -273,7 +273,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="certification"
-            placeholder="Eg: 3 days"
+            placeholder={t("Eg: 3 days")}
             value={initiallistingsData.certification}
             onChange={(e) => handleSelectChange("certification", e.target.value)}
           />
@@ -313,7 +313,7 @@ function Services({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="availability"
-            placeholder="Eg: 3 days"
+            placeholder={t("Eg: 3 days")}
             value={initiallistingsData.availability}
             onChange={(e) => handleSelectChange("availability", e.target.value)}
           />

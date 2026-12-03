@@ -218,7 +218,7 @@ function Activities({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="type"
-            placeholder="Eg: bike tours"
+            placeholder={t("Eg: bike tours")}
             value={initiallistingsData.type}
             onChange={(e) => handleSelectChange("type", e.target.value)}
           />
@@ -248,7 +248,7 @@ function Activities({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="duration"
-            placeholder="Eg: bike tours"
+            placeholder={t("Eg: bike tours")}
             value={initiallistingsData.duration}
             onChange={(e) => handleSelectChange("duration", e.target.value)}
           />
@@ -325,7 +325,7 @@ function Activities({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="age_requirement"
-            placeholder="Eg: 5 year"
+            placeholder={t("Eg: 5 year")}
             value={initiallistingsData.age_requirement}
             onChange={(e) => handleSelectChange("age_requirement", e.target.value)}
           />
@@ -403,7 +403,7 @@ function Activities({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="monitor"
-            placeholder="Eg: 30 min"
+            placeholder={t("Eg: 30 min")}
             value={initiallistingsData.monitor}
             onChange={(e) => handleSelectChange("monitor", e.target.value)}
           />

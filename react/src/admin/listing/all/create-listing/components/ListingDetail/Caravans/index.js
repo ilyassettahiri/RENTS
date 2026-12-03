@@ -190,7 +190,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="brand"
-                placeholder="Eg: Volkswagen California"
+                placeholder={t("Eg: Volkswagen California")}
                 value={initiallistingsData.brand}
                 onChange={(e) => handleSelectChange("brand", e.target.value)}
               />
@@ -215,7 +215,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="model"
-                placeholder="Eg: Volkswagen California"
+                placeholder={t("Eg: Volkswagen California")}
                 value={initiallistingsData.model}
                 onChange={(e) => handleSelectChange("model", e.target.value)}
               />
@@ -293,7 +293,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="seats"
-                placeholder="Eg: 5 seats"
+                placeholder={t("Eg: 5 seats")}
                 value={initiallistingsData.seats}
                 onChange={(e) => handleSelectChange("seats", e.target.value)}
               />
@@ -317,7 +317,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="beds"
-                placeholder="Eg: 5 Beds"
+                placeholder={t("Eg: 5 Beds")}
                 value={initiallistingsData.beds}
                 onChange={(e) => handleSelectChange("beds", e.target.value)}
               />
@@ -341,7 +341,7 @@ function Caravans({ onDataChange, initialState, isOpen }) {
                 
                 type="text"
                 name="minimum_age"
-                placeholder="Eg: Volkswagen California"
+                placeholder={t("Eg: Volkswagen California")}
                 value={initiallistingsData.minimum_age}
                 onChange={(e) => handleSelectChange("minimum_age", e.target.value)}
               />

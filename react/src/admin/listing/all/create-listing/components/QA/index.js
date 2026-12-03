@@ -27,7 +27,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Question 1")}
-              placeholder="Eg: What is included in this tour?"
+              placeholder={t("Eg: What is included in this tour?")}
               name="questiona"
               value={qa.questiona.value}
               onChange={onQaChange}
@@ -44,7 +44,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Answer 1")}
-              placeholder="Eg: Transportation, guide, lunch"
+              placeholder={t("Eg: Transportation, guide, lunch")}
               name="answera"
               value={qa.answera.value}
               onChange={onQaChange}
@@ -63,7 +63,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Question 2")}
-              placeholder="Eg: How long does the excursion take?"
+              placeholder={t("Eg: How long does the excursion take?")}
               name="questionb"
               value={qa.questionb.value}
               onChange={onQaChange}
@@ -80,7 +80,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Answer 2")}
-              placeholder="Eg: Around 4 hours"
+              placeholder={t("Eg: Around 4 hours")}
               name="answerb"
               value={qa.answerb.value}
               onChange={onQaChange}
@@ -99,7 +99,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Question 3")}
-              placeholder="Eg: Do I need to bring anything?"
+              placeholder={t("Eg: Do I need to bring anything?")}
               name="questionc"
               value={qa.questionc.value}
               onChange={onQaChange}
@@ -116,7 +116,7 @@ function QA({ qa, onQaChange }) {
             <FormField
               type="text"
               label={t("Answer 3")}
-              placeholder="Eg: Comfortable shoes, water, sunscreen"
+              placeholder={t("Eg: Comfortable shoes, water, sunscreen")}
               name="answerc"
               value={qa.answerc.value}
               onChange={onQaChange}

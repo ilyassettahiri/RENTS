@@ -154,7 +154,7 @@ function Cars({ onDataChange, initialState, isOpen }) {
               
               type="text"
               name="brand"
-              placeholder="Eg: Peugeot"
+              placeholder={t("Eg: Peugeot")}
               value={initiallistingsData.brand}
               onChange={(e) => handleSelectChange("brand", e.target.value)}
             />
@@ -180,7 +180,7 @@ function Cars({ onDataChange, initialState, isOpen }) {
               
               type="text"
               name="model"
-              placeholder="Eg: Peugeot 208"
+              placeholder={t("Eg: Peugeot 208")}
               value={initiallistingsData.model}
               onChange={(e) => handleSelectChange("model", e.target.value)}
             />
@@ -204,7 +204,7 @@ function Cars({ onDataChange, initialState, isOpen }) {
               
               type="text"
               name="year"
-              placeholder="Eg: 2026"
+              placeholder={t("Eg: 2026")}
               value={initiallistingsData.year}
               onChange={(e) => handleSelectChange("year", e.target.value)}
             />
@@ -260,7 +260,7 @@ function Cars({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="seats"
-            placeholder="Eg: 5 seats"
+            placeholder={t("Eg: 5 seats")}
             value={initiallistingsData.seats}
             onChange={(e) => handleSelectChange("seats", e.target.value)}
           />

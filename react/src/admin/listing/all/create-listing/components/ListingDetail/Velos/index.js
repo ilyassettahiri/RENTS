@@ -202,7 +202,7 @@ function Velos({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="brand"
-            placeholder="Eg: Mercedes-Benz E-Class"
+            placeholder={t("Eg: Mercedes-Benz E-Class")}
             value={initiallistingsData.brand}
             onChange={(e) => handleSelectChange("brand", e.target.value)}
           />
@@ -299,7 +299,7 @@ function Velos({ onDataChange, initialState, isOpen }) {
                   
                   type="text"
                   name="autonomy"
-                  placeholder="Eg: Mercedes-Benz E-Class"
+                  placeholder={t("Eg: Mercedes-Benz E-Class")}
                   value={initiallistingsData.autonomy}
                   onChange={(e) => handleSelectChange("autonomy", e.target.value)}
                 />
@@ -330,7 +330,7 @@ function Velos({ onDataChange, initialState, isOpen }) {
                   
                   type="text"
                   name="battery_capacity"
-                  placeholder="Eg: Mercedes-Benz E-Class"
+                  placeholder={t("Eg: Mercedes-Benz E-Class")}
                   value={initiallistingsData.battery_capacity}
                   onChange={(e) => handleSelectChange("battery_capacity", e.target.value)}
                 />
