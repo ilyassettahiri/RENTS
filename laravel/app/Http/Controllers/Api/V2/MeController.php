@@ -90,6 +90,19 @@ class MeController extends Controller
     }
 
     /**
+     * Email language chosen in the seller portal (2026-12-03): "fr" or "en". Called when the
+     * account switches language, so emails follow the portal language.
+     */
+    public function updateLocale(Request $request)
+    {
+        $data = $request->validate(['locale' => 'required|in:fr,en']);
+        $user = $request->user();
+        $user->forceFill(['locale' => $data['locale']])->save();
+
+        return response()->json(['locale' => $user->locale]);
+    }
+
+    /**
      * Parse headers to collapse internal arrays.
      *
      * @param array $headers

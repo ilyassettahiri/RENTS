@@ -96,6 +96,7 @@ function Register() {
         country: "Morocco",
         password: inputs.password,
         password_confirmation: inputs.confirmPass,
+        locale: i18n.language?.startsWith("fr") ? "fr" : "en", // emails in the language of the portal
       });
       authContext.login(response.access_token);
     } catch (err) {

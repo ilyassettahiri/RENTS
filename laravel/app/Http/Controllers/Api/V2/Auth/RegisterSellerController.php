@@ -38,6 +38,8 @@ class RegisterSellerController extends Controller
             'zip'           => $request->zip,
             'country'       => $request->country,
             'nationality'   => 'Moroccan',
+            // Language of the portal at sign-up: company emails follow it (they were always French)
+            'locale'        => in_array($request->input('locale'), ['fr', 'en'], true) ? $request->input('locale') : null,
             'password'      => $request->password, // Managed via casts/mutators in the User Model
             'profile_image' => '/logo/seller-default.jpg', // Updated fallback asset for standard seller accounts
         ]);

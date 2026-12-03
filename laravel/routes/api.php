@@ -377,6 +377,7 @@ Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
     // Session Profiles
     Route::get('me', [MeController::class, 'readProfile']);
     Route::patch('me', [MeController::class, 'updateProfile']);
+    Route::put('me/locale', [MeController::class, 'updateLocale'])->middleware('throttle:20,1');
 
     // Throttled File Upload Gateways (Protects against storage floods)
     Route::middleware('throttle:30,1')->group(function () {

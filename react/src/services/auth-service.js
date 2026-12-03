@@ -27,6 +27,9 @@ class AuthService {
     return await httpService.post(resetPassword, credentials);
   };
 
+  // Email language of the account: "fr" or "en" (follows the portal language)
+  updateLocale = async (locale) => httpService.put("me/locale", { locale });
+
   getProfile = async () => {
     const getProfile = "me";
     return await httpService.get(getProfile);

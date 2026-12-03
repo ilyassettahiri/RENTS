@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Cookies from 'js-cookie';
 import CrudService from "services/cruds-service";
 import AuthService from "services/auth-service";
+import i18n from "i18next";
 
 const SoftUI = createContext(null);
 
@@ -127,6 +128,37 @@ export const AuthContextProvider = ({ children }) => {
     setIsAuthenticated(true);
     navigate("/auth/become-seller", { replace: true });
   };
+
+  // Emails follow the portal language (2026-12-03): the account's language is saved on the server
+  // once signed in and each time it is switched. Company emails were always French before.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) return undefined;
+    const sync = (lng) => {
+      const code = String(lng || '').slice(0, 2);
+      if (code !== 'fr' && code !== 'en') return;
+      const key = `rents_locale_saved_${userId}`;
+      try {
+        if (window.localStorage.getItem(key) === code) return;
+      } catch (e) {
+        // storage blocked: save anyway
+      }
+      AuthService.updateLocale(code)
+        .then(() => {
+          try {
+            window.localStorage.setItem(key, code);
+          } catch (e) {
+            // storage blocked
+          }
+        })
+        .catch(() => {
+          // not saved: tried again on the next visit
+        });
+    };
+    sync(i18n.language);
+    i18n.on('languageChanged', sync);
+    return () => i18n.off('languageChanged', sync);
+  }, [userId]);
 
   const logout = () => {
     settledRef.current = null;
