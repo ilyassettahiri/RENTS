@@ -270,7 +270,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
                   {t('Persons')}
                 </Typography>
                 <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mt: 0.5 }}>
-                  {guests} {guests === 1 ? t('Person') : t('Persons')}
+                  {t('personCount', { count: guests })}
                 </Typography>
               </Box>
             )}

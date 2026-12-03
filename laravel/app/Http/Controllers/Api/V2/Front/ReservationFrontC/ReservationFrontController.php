@@ -146,6 +146,7 @@ class ReservationFrontController extends Controller
                         'id'        => (string) $listing->id,
                         'title'     => $listing->title ?? 'N/A',
                         'price'     => (float) ($listing->price ?? 0),
+                        ...\App\Models\Listing::longStayAttributes($listing), // rate applied to this booking's length
                         'currency'  => $listing->currency ?? 'MAD',
                         'city'      => $listing->city,
                         'category'  => $listing->category,
@@ -226,6 +227,7 @@ class ReservationFrontController extends Controller
                     'id'        => (string) $listing->id,
                     'title'     => $listing->title ?? 'N/A',
                     'price'     => (float) ($listing->price ?? 0),
+                    ...\App\Models\Listing::longStayAttributes($listing), // rate applied to this booking's length
                     'currency'  => $listing->currency ?? 'MAD',
                     'city'      => $listing->city,
                     'category'  => $listing->category,

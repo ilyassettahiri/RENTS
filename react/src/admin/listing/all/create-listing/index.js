@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useContext } from "react";
 import { toast } from "components/snackbar";
 import { useNavigate } from "react-router-dom";
 
@@ -34,6 +34,7 @@ import SoftTypography from "components/SoftTypography";
 import dayjs from 'dayjs';
 
 import CrudService from "services/cruds-service";
+import { AuthContext } from "context";
 
 // NewProduct page components
 import FormField from "admin/components/FormField";
@@ -127,6 +128,7 @@ export {
   TransportationsIcon,
   VelosIcon
 };
+
 
 
 
@@ -560,22 +562,23 @@ function CreateListing() {
 
 
   const [address, setAddress] = useState({
-    address: { value: "Agadir, Tamraght 80023", error: false, textError: "" },
-    city: { value: "Tamraght", error: false, textError: "" },
+    address: { value: "", error: false, textError: "" },
+    city: { value: "", error: false, textError: "" },
     country: { value: "Morocco", error: false, textError: "" },
-    zip: { value: "80023", error: false, textError: "" },
+    zip: { value: "", error: false, textError: "" },
   });
 
 
   const [pricing, setPricing] = useState({
-    price: { value: "100", error: false, textError: "" },
+    // empty: the company types its own price (it was pre-filled with 100 MAD, easy to leave by mistake)
+    price: { value: "", error: false, textError: "" },
     currency: { value: "MAD", error: false, textError: "" },
     per: { value: "Day", error: false, textError: "" },
     weeklyPrice: { value: "", error: false, textError: "" },
     monthlyPrice: { value: "", error: false, textError: "" },
 
     
-    phone: { value: "+212673044836", error: false, textError: "" },
+    phone: { value: "", error: false, textError: "" },
   });
   
 
@@ -660,6 +663,44 @@ function CreateListing() {
   const urlPattern = /(https?:\/\/[^\s]+)/;
   
   const [dateRange, setDateRange] = useState([dayjs(), dayjs().add(1, 'year')]);
+
+  // Phone and address come from the company's own store (2026-12-03). The form was pre-filled
+  // with rents.ma's phone number and a Tamraght address: a company that didn't notice published
+  // listings whose calls and WhatsApp messages went to rents.ma. The fields start empty and only
+  // empty ones are filled; anything already typed is kept.
+  const authUser = useContext(AuthContext)?.user?.attributes;
+  useEffect(() => {
+    let cancelled = false;
+    CrudService.getDetailOnlinestore()
+      .then((res) => {
+        if (cancelled) return;
+        const list = Array.isArray(res?.data) ? res.data : res?.data ? [res.data] : [];
+        const store = list[0]?.attributes || {};
+        const phone = String(store.phone || authUser?.phone_number || authUser?.phone || "").trim();
+        if (phone) {
+          setPricing((prev) => (!prev.phone.value.trim() ? { ...prev, phone: { ...prev.phone, value: phone } } : prev));
+        }
+        if (store.city || store.address) {
+          setAddress((prev) => {
+            const untouched = !prev.address.value.trim() && !prev.city.value && !prev.zip.value.trim();
+            if (!untouched) return prev;
+            return {
+              ...prev,
+              address: { ...prev.address, value: store.address || store.city || "" },
+              city: { ...prev.city, value: store.city || "" },
+              zip: { ...prev.zip, value: store.zip || "" },
+            };
+          });
+        }
+      })
+      .catch(() => {
+        // no store data: the company fills them in
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
 
 
@@ -1373,7 +1414,15 @@ function CreateListing() {
         return;
       }
 
-     
+      // City: required (search and the city pages filter on it); it was pre-filled with Tamraght
+      if (!address.city.value) {
+        setIsSubmitting(false);
+        setAddress((prevAddress) => ({
+          ...prevAddress,
+          city: { ...prevAddress.city, error: true, textError: "Please choose a city." },
+        }));
+        return;
+      }
 
       // Check for ZIP code
       if (

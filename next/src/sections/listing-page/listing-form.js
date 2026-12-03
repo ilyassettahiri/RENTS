@@ -333,7 +333,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                 {perBooking
                   ? fDate(startDate, 'DD/MM/YYYY', currentLang.value)
-                  : `${totalDays} ${totalDays > 1 ? t('Days') || 'Days' : t('Day') || 'Day'}`}
+                  : t('dayCount', { count: totalDays })}
               </Typography>
             </Stack>
 

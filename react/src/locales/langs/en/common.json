@@ -362,5 +362,7 @@
   "Enter a price per day lower than the normal price, or leave it empty.": "Enter a price per day lower than the normal price, or leave it empty.",
   "Leave empty for {{total}} MAD ({{days}} days)": "Leave empty for {{total}} MAD ({{days}} days)",
   "Weekly or monthly rates not set": "Weekly or monthly rates not set",
-  "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.": "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price."
+  "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.": "Your text mentions weekly or monthly rates. Edit the listing and enter them below the price, so bookings get the right total. The price itself should be your 1-day price.",
+  "Choose a city": "Choose a city",
+  "Please choose a city.": "Please choose a city."
 }

@@ -56,8 +56,10 @@ export default function DashboardReservationPage({ params }) {
       status: attrs.status || 'pending',
       canCancel: Boolean(attrs.can_cancel),
       paymentMethod: attrs.payment_method || 'Direct Payment',
-      total: attrs.total || 0,
-      totalPaid: attrs.total_paid ?? attrs.total ?? 0,
+      total: Number(attrs.total) || 0,
+      // what the company has recorded as paid so far (0 until pickup). It was used as the "Total",
+      // so every new booking showed "Total 0 MAD" (2026-12-03).
+      totalPaid: Number(attrs.total_paid) || 0,
       reservationStart: attrs.reservationstart,
       reservationEnd: attrs.reservationsend,
       createdAt: attrs.created_at,
@@ -103,7 +105,7 @@ export default function DashboardReservationPage({ params }) {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Typography variant="h5" sx={{ mb: 3 }}>
-        Reservation #{reservationData.id}
+        {t('Booking #{{id}}', { id: reservationData.id })}
       </Typography>
 
       <Grid container spacing={3}>

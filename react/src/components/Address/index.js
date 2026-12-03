@@ -52,7 +52,10 @@ function Address({ address, onAddressChange, zipRequired = false }) {
             <SoftSelect
               
 
-              value={{ value: address.city.value, label: t(address.city.value) }}
+              // empty until chosen (the forms used to start on Tamraght)
+              value={address.city.value ? { value: address.city.value, label: t(address.city.value) } : null}
+              placeholder={t("Choose a city")}
+              error={!!address.city.error}
               options={[
                 
                 { value: 'agadir', label: t('Agadir') },
@@ -82,6 +85,11 @@ function Address({ address, onAddressChange, zipRequired = false }) {
               ]}
               onChange={(option) => onAddressChange(null, "city", option.value)}
             />
+            {address.city.error && (
+              <SoftTypography variant="caption" color="error" fontWeight="light">
+                {t(address.city.textError || "Please choose a city.")}
+              </SoftTypography>
+            )}
 
             
 

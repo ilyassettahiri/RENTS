@@ -46,10 +46,7 @@ export default function FilterGuests({
     }
   };
 
-  const guestLabel =
-    totalGuests === 1
-      ? `${totalGuests} ${t('Person') || 'Person'}`
-      : `${totalGuests} ${t('Persons') || 'Persons'}`;
+  const guestLabel = t('personCount', { count: totalGuests });
 
   return (
     <Stack

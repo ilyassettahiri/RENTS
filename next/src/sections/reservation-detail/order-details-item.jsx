@@ -10,7 +10,7 @@ import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
 import { fDate } from 'src/utils/format-time';
-import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
+import { unitKey, formatMad, priceUnit, dailyRateFor, isPerBooking } from 'src/utils/price-display';
 
 import { useGuidePrice } from 'src/context/currency';
 import { useTranslate } from 'src/locales/use-locales';
@@ -34,6 +34,14 @@ export function OrderDetailsItems({
     return `${formatMad(amount, lang, currency)}${guide ? ` (${guide})` : ''}`;
   };
 
+  // Rate used for this booking's length: the weekly / monthly price per day from 7 / 30 days
+  const days = reservationStart && reservationEnd
+    ? Math.max(1, Math.ceil((new Date(reservationEnd) - new Date(reservationStart)) / 864e5))
+    : 1;
+  const rate = listing && !isPerBooking(listing.per) ? dailyRateFor(listing, days).rate : Number(listing?.price) || 0;
+  const paid = Number(totalPaid) || 0;
+  const left = Math.max(0, (Number(total) || 0) - paid);
+
   const imageSrc = listing?.picture
     ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL || ''}${listing.picture}`
     : null;
@@ -42,13 +50,27 @@ export function OrderDetailsItems({
     <Stack spacing={2} alignItems="flex-end" sx={{ p: 3, textAlign: 'right', typography: 'body2' }}>
       <Stack direction="row">
         <Box sx={{ color: 'text.secondary' }}>{t('Rate')} / {priceUnit(t(unitKey(listing?.per, listing?.category)))}</Box>
-        <Box sx={{ width: 190, typography: 'subtitle2' }}>{money(listing?.price)}</Box>
+        <Box sx={{ width: 190, typography: 'subtitle2' }}>{money(rate)}</Box>
       </Stack>
 
       <Stack direction="row">
         <Box sx={{ color: 'text.primary', fontWeight: 'bold' }}>{t('Total')}</Box>
-        <Box sx={{ width: 190, fontWeight: 'bold' }}>{money(totalPaid ?? total)}</Box>
+        <Box sx={{ width: 190, fontWeight: 'bold' }}>{money(total)}</Box>
       </Stack>
+
+      {/* Once the company records a payment: what was paid and what is left */}
+      {paid > 0 && (
+        <>
+          <Stack direction="row">
+            <Box sx={{ color: 'text.secondary' }}>{t('Already paid')}</Box>
+            <Box sx={{ width: 190 }}>{money(paid)}</Box>
+          </Stack>
+          <Stack direction="row">
+            <Box sx={{ color: 'text.secondary' }}>{t('Left to pay')}</Box>
+            <Box sx={{ width: 190, typography: 'subtitle2' }}>{money(left)}</Box>
+          </Stack>
+        </>
+      )}
 
       {/* "Total Paid" was misleading: nothing is paid online */}
       <Box sx={{ color: 'text.secondary', typography: 'caption' }}>
@@ -102,7 +124,7 @@ export function OrderDetailsItems({
             </Box>
 
             <Box sx={{ width: 130, textAlign: 'right', typography: 'subtitle2' }}>
-              {formatMad(listing.price, lang, currency)} / {priceUnit(t(unitKey(listing.per, listing.category)))}
+              {formatMad(rate, lang, currency)} / {priceUnit(t(unitKey(listing.per, listing.category)))}
             </Box>
           </Stack>
         )}

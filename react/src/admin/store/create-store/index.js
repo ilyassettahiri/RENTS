@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import Address from "components/Address";
 
 // Services
 import CrudService from "services/cruds-service";
+import { AuthContext } from "context";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
@@ -56,7 +57,7 @@ function CreateStore() {
   const [formValues, setFormValues] = useState({
     name: "",
     seo: "",
-    phone: "+212673044836",
+    phone: "", // filled from the account below (it was pre-filled with rents.ma's own number)
     email: "",
     category: "",
     description: "",
@@ -65,11 +66,18 @@ function CreateStore() {
     legal_document: "",
   });
 
+  // The phone starts with the account's own number, when it has one.
+  const authUser = useContext(AuthContext)?.user?.attributes;
+  useEffect(() => {
+    const own = String(authUser?.phone_number || authUser?.phone || "").trim();
+    if (own) setFormValues((prev) => (prev.phone ? prev : { ...prev, phone: own }));
+  }, [authUser?.phone_number, authUser?.phone]);
+
   const [address, setAddress] = useState({
-    address: { value: "Agadir, Tamraght 80023", error: false, textError: "" },
-    city: { value: "Tamraght", error: false, textError: "" },
+    address: { value: "", error: false, textError: "" },
+    city: { value: "", error: false, textError: "" },
     country: { value: "Morocco", error: false, textError: "" },
-    zip: { value: "80023", error: false, textError: "" },
+    zip: { value: "", error: false, textError: "" },
   });
 
   const [errors, setErrors] = useState({
@@ -246,7 +254,7 @@ function CreateStore() {
     setErrors(formErrors);
 
     // Validate addresses state inputs
-    const addressFields = ["address", "zip"];
+    const addressFields = ["address"]; // zip is optional (the form says so; it used to be pre-filled)
     let isAddressInvalid = false;
     const updatedAddress = { ...address };
 
@@ -269,6 +277,11 @@ function CreateStore() {
         };
       }
     });
+
+    if (!address.city.value) {
+      isAddressInvalid = true;
+      updatedAddress.city = { ...address.city, error: true, textError: t("Please choose a city.") };
+    }
 
     if (isAddressInvalid) {
       setAddress(updatedAddress);

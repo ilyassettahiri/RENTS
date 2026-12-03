@@ -961,5 +961,11 @@
   "longStayFrom": "{{price}} / jour dès {{days}} jours",
   "longStayWeeklyRate": "Tarif semaine",
   "longStayMonthlyRate": "Tarif mois",
-  "longStayPerDay": "{{price}} / jour"
+  "longStayPerDay": "{{price}} / jour",
+  "Already paid": "Déjà payé",
+  "Left to pay": "Reste à payer",
+  "dayCount_one": "{{count}} jour",
+  "dayCount_other": "{{count}} jours",
+  "personCount_one": "{{count}} personne",
+  "personCount_other": "{{count}} personnes"
 }

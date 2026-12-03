@@ -49,7 +49,8 @@ const ownOrigins = [
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Google Analytics, Google Maps, Cloudflare's visitor statistics
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://maps.googleapis.com https://static.cloudflareinsights.com",
+  // 'unsafe-eval' only under `next dev`, whose hot reload needs it (pages never hydrated locally)
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://maps.googleapis.com https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maps.gstatic.com",
   `img-src 'self' data: blob: ${ownOrigins} https://*.googleapis.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com`,
   "font-src 'self' data: https://fonts.gstatic.com",
