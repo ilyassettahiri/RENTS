@@ -692,7 +692,7 @@
   "{{count}} bookings · {{amount}} still to collect": "{{count}} réservations · {{amount}} encore à encaisser",
   "{{count}} listings · {{live}} visible on rents.ma": "{{count}} annonces · {{live}} visibles sur rents.ma",
   "{{count}} customers": "{{count}} clients",
-  "Picked up": "Véhicule récupéré",
+  "Picked up": "Pris en charge",
   "Reservation": "Réservation",
   "Vehicle returned?": "Véhicule rendu ?",
   "The rental is marked as completed and the vehicle is free for new bookings.": "La location est marquée comme terminée et le véhicule est libre pour de nouvelles réservations.",
@@ -1440,5 +1440,15 @@
   "7+ days": "7 j et +",
   "30+ days": "30 j et +",
   "Enter a weekly or a monthly discount.": "Saisissez une remise à la semaine ou au mois.",
-  "/day": "/j"
+  "/day": "/j",
+  "dayCount_one": "{{count}} jour",
+  "dayCount_other": "{{count}} jours",
+  "Eg: first name": "Ex. : prénom",
+  "Eg: last name": "Ex. : nom de famille",
+  "Eg: example@email.com": "Ex. : exemple@email.com",
+  "Eg: your address": "Ex. : votre adresse",
+  "Eg: 0611111111": "Ex. : 0611111111",
+  "Eg: Marrakech": "Ex. : Marrakech",
+  "Eg: 40000": "Ex. : 40000",
+  "Eg: Morocco": "Ex. : Maroc"
 }

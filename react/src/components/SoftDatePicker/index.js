@@ -8,13 +8,17 @@ import "flatpickr/dist/flatpickr.css";
 
 // 2. Import your custom input component
 import SoftInput from "components/SoftInput";
+import { French } from "flatpickr/dist/l10n/fr";
+import i18n from "i18next";
 
 function SoftDatePicker({ input = {}, ...rest }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
     // 3. Create a new flatpickr instance on the referenced DOM element
+    // Month and weekday names in the portal language, weeks from Monday (they were English, from Sunday)
     const fpInstance = Flatpickr(inputRef.current, {
+      ...(String(i18n.language || "").startsWith("fr") ? { locale: French } : { locale: { firstDayOfWeek: 1 } }),
       ...rest,
     });
 

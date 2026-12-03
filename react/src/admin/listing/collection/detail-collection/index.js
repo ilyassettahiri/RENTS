@@ -159,7 +159,7 @@ const DetailCollection = () => {
       },
       price: listing.price,
       status: listing.status,
-      created_at: format(new Date(listing.created_at), 'd MMM, h:mm a'),
+      created_at: format(new Date(listing.created_at), 'd MMM, HH:mm'),
       id: listing.id,
       category: listing.category,
       url: listing.url,

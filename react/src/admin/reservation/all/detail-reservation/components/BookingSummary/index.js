@@ -38,7 +38,7 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
           {t('Duration')}:
         </SoftTypography>
         <SoftTypography variant="button" fontWeight="medium" >
-          {rentalDays} {rentalDays === 1 ? t('Day') : t('Days')}
+          {t('dayCount', { count: rentalDays })}
         </SoftTypography>
       </SoftBox>
 

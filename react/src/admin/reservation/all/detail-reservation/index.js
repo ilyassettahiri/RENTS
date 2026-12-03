@@ -283,7 +283,7 @@ function DetailReservation() {
                 {t('Duration')}
               </SoftTypography>
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
-                {rentalDays} {rentalDays === 1 ? t('Day') : t('Days')}
+                {t('dayCount', { count: rentalDays })}
               </SoftTypography>
             </SoftBox>
           </Grid>

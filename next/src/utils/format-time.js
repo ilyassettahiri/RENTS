@@ -22,12 +22,12 @@ export function fDate(date, newFormat, locale) {
 }
 
 export function fTime(date, newFormat) {
-  const formatStr = newFormat || 'h:mm A';
+  const formatStr = newFormat || 'HH:mm'; // 24-hour, as in Morocco and France
   return date ? dayjs(date).format(formatStr) : '';
 }
 
 export function fDateTime(date, newFormat) {
-  const formatStr = newFormat || 'DD MMM YYYY h:mm A';
+  const formatStr = newFormat || 'DD MMM YYYY HH:mm';
   return date ? dayjs(date).format(formatStr) : '';
 }
 

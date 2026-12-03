@@ -68,7 +68,7 @@ function ReservationListCard({ reservations = [] }) {
   const formatDateStr = (dateVal) => {
     if (!dateVal) return "N/A";
     const parsed = typeof dateVal === "string" ? new Date(dateVal) : dateVal;
-    return isValid(parsed) ? format(parsed, "MMM d, yyyy") : "N/A";
+    return isValid(parsed) ? format(parsed, "d MMM yyyy") : "N/A";
   };
 
   return (

@@ -15,7 +15,9 @@ const SoftTypography = forwardRef(
     <SoftTypographyRoot
       {...rest}
       ref={ref}
-      ownerState={{ color, textTransform, verticalAlign, fontWeight, opacity, textGradient }}
+      // Form labels: only the first letter is capitalised. "capitalize" title-cased every word,
+      // wrong in French ("Nom De Famille", "Date De Naissance"). Names and other text keep it.
+      ownerState={{ color, textTransform, verticalAlign, fontWeight, opacity, textGradient, firstLetterOnly: textTransform === "capitalize" && rest.component === "label" }}
     >
       {children}
     </SoftTypographyRoot>

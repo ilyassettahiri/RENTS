@@ -66,7 +66,7 @@ function ListTeam() {
         name: user.attributes.name,
         email: user.attributes.email,
         role: roleName,
-        created_at: format(new Date(user.attributes.created_at), 'd MMM, h:mm a'),  // Format the creation date
+        created_at: format(new Date(user.attributes.created_at), 'd MMM, HH:mm'),  // Format the creation date
       };
     });
   };

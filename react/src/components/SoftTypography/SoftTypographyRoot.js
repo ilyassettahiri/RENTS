@@ -6,7 +6,7 @@ import { styled } from "@mui/material/styles";
 
 export default styled(Typography)(({ theme, ownerState }) => {
   const { palette, typography, functions } = theme;
-  const { color, textTransform, verticalAlign, fontWeight, opacity, textGradient } = ownerState;
+  const { color, textTransform, verticalAlign, fontWeight, opacity, textGradient, firstLetterOnly } = ownerState;
 
   const { gradients, transparent } = palette;
   const { fontWeightLight, fontWeightRegular, fontWeightMedium, fontWeightBold } = typography;
@@ -35,7 +35,9 @@ export default styled(Typography)(({ theme, ownerState }) => {
 
   return {
     opacity,
-    textTransform,
+    textTransform: firstLetterOnly ? "none" : textTransform,
+    // ::first-letter needs a block box; labels were inline
+    ...(firstLetterOnly && { display: "inline-block", "&::first-letter": { textTransform: "uppercase" } }),
     verticalAlign,
     textDecoration: "none",
     color: color === "inherit" || !palette[color] ? "inherit" : palette[color].main,

@@ -663,7 +663,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("First Name")}
-              placeholder="Eg: first name"
+              placeholder={t("Eg: first name")}
               name="firstName"
               value={firstName.text}
               onChange={changeFirstNameHandler}
@@ -681,7 +681,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Last Name")}
-              placeholder="Eg: last name"
+              placeholder={t("Eg: last name")}
               inputProps={{ type: "lastName" }}
               name="lastName"
               value={lastName.text}
@@ -736,10 +736,14 @@ function BasicInfo({ user }) {
                     </SoftTypography>
                   </SoftBox>
                   <SoftDatePicker
+                      // day/month/year, as in Morocco and France (it showed month/day/year, so
+                      // 03/04 read as 3 April or 4 March depending on the reader)
                       input={{
-                        placeholder: "Select a date",
-                        value: birthday.text ? format(new Date(birthday.text), "MM/dd/yyyy") : "",
+                        placeholder: t("Select a date"),
+                        value: birthday.text ? format(new Date(birthday.text), "dd/MM/yyyy") : "",
                       }}
+                      dateFormat="d/m/Y"
+                      maxDate="today"
                       onChange={(date) => setBirthday({ ...birthday, text: date[0] })}
                       error={birthday.error}                  
 
@@ -758,7 +762,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Email")}
-              placeholder="Eg: example@email.com"
+              placeholder={t("Eg: example@email.com")}
               inputProps={{ type: "email" }}
               name="email"
               value={email.text}
@@ -779,7 +783,7 @@ function BasicInfo({ user }) {
             <FormField
               label={t("Address")}
               required={false}
-              placeholder="Eg: your address"
+              placeholder={t("Eg: your address")}
     
               name="streetAddress"
               value={streetAddress.text}
@@ -799,7 +803,7 @@ function BasicInfo({ user }) {
           <Grid item xs={12} sm={6}>
             <FormField
               label={t("Phone")}
-              placeholder="Eg: 0611111111"
+              placeholder={t("Eg: 0611111111")}
               inputProps={{ type: "tel" }}
               name="phoneNumber"
               value={phoneNumber.text}
@@ -821,7 +825,7 @@ function BasicInfo({ user }) {
             <FormField
               label={t("City")}
               required={false}
-              placeholder="Eg: Marrakech"
+              placeholder={t("Eg: Marrakech")}
               name="city"
               value={city.text}
               onChange={changeCityHandler}
@@ -841,7 +845,7 @@ function BasicInfo({ user }) {
             <FormField
               label={t("Zip")}
               required={false}
-              placeholder="Eg: 40000"
+              placeholder={t("Eg: 40000")}
               name="zipCode"
               value={zipCode.text}
               onChange={changeZipCodeHandler}
@@ -863,7 +867,7 @@ function BasicInfo({ user }) {
             </SoftTypography>
             <SoftSelect
               label="Country"
-              placeholder="Eg: Morocco"
+              placeholder={t("Eg: Morocco")}
               options={[
                 { value: "USA", label: "United States" },
                 { value: "CAN", label: "Canada" },

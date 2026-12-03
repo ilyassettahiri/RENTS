@@ -379,5 +379,15 @@
   "7+ days": "7+ days",
   "30+ days": "30+ days",
   "Enter a weekly or a monthly discount.": "Enter a weekly or a monthly discount.",
-  "/day": "/day"
+  "/day": "/day",
+  "dayCount_one": "{{count}} day",
+  "dayCount_other": "{{count}} days",
+  "Eg: first name": "Eg: first name",
+  "Eg: last name": "Eg: last name",
+  "Eg: example@email.com": "Eg: example@email.com",
+  "Eg: your address": "Eg: your address",
+  "Eg: 0611111111": "Eg: 0611111111",
+  "Eg: Marrakech": "Eg: Marrakech",
+  "Eg: 40000": "Eg: 40000",
+  "Eg: Morocco": "Eg: Morocco"
 }

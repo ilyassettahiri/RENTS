@@ -134,6 +134,7 @@ function Pricing({ pricing, onPricingChange }) {
                 type="text"
                 inputMode="decimal"
                 label={key === "weeklyPrice" ? t("Weekly price (per day)") : t("Monthly price (per day)")}
+                required={false}
                 placeholder={t("Optional")}
                 name={key}
                 value={pricing[key]?.value ?? ""}

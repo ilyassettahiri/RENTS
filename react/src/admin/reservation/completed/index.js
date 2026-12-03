@@ -160,7 +160,7 @@ function ListCompleted() {
       width: 130,
       renderCell: (params) => (
         <Typography variant="caption" fontWeight="medium">
-          {params.value ? format(parseISO(params.value), 'MMM dd, yyyy') : 'N/A'}
+          {params.value ? format(parseISO(params.value), 'dd MMM yyyy') : 'N/A'}
         </Typography>
       ),
     },
@@ -170,7 +170,7 @@ function ListCompleted() {
       width: 130,
       renderCell: (params) => (
         <Typography variant="caption" fontWeight="medium">
-          {params.value ? format(parseISO(params.value), 'MMM dd, yyyy') : 'N/A'}
+          {params.value ? format(parseISO(params.value), 'dd MMM yyyy') : 'N/A'}
         </Typography>
       ),
     },

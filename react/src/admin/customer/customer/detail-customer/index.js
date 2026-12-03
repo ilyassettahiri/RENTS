@@ -294,7 +294,7 @@ export default function DetailCustomer() {
                   const formatDateSafe = (dateString) => {
                     if (!dateString) return "-";
                     const parsedDate = new Date(dateString);
-                    return isNaN(parsedDate.getTime()) ? "-" : format(parsedDate, "MMM dd, yyyy");
+                    return isNaN(parsedDate.getTime()) ? "-" : format(parsedDate, "dd MMM yyyy");
                   };
 
                   const startDate = formatDateSafe(resAttrs.reservationstart);

@@ -100,7 +100,7 @@ export function OrderDetailsToolbar({
     if (!createdAt) return '';
     try {
       const dateObj = typeof createdAt === 'string' ? parseISO(createdAt) : createdAt;
-      return format(dateObj, 'd MMM yyyy, h:mm a');
+      return format(dateObj, 'd MMM yyyy, HH:mm');
     } catch (e) {
       return String(createdAt);
     }

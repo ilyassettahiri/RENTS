@@ -14,7 +14,7 @@ function Header({ orderNumber, orderDate }) {
   const formattedDate = useMemo(() => {
     if (!orderDate) return "";
     const dateObj = new Date(orderDate);
-    return isValid(dateObj) ? format(dateObj, "d MMM yyyy, h:mm a") : "";
+    return isValid(dateObj) ? format(dateObj, "d MMM yyyy, HH:mm") : "";
   }, [orderDate]);
 
   return (
