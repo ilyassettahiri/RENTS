@@ -2157,6 +2157,10 @@ class ListingController extends JsonApiController
 
 
 
+        if (isset($listing)) {
+            $this->saveLongStayPrices($listing, $request, 'data.attributes');
+        }
+
         // Return a JSON:API compliant response
         return response()->json([
             'data' => [
@@ -2436,6 +2440,7 @@ class ListingController extends JsonApiController
             $listing->policied    = $policied;
 
             $listing->save();
+            $this->saveLongStayPrices($listing, $request, 'attributes');
 
             $thumb = $imagePathssmall[0];
 
@@ -3215,6 +3220,31 @@ class ListingController extends JsonApiController
         ], 201); // 201 Created status code
     }
 
+
+    /**
+     * Weekly and monthly prices per day from the listing form (2026-12-03), both optional. Kept
+     * only when positive and not above the normal price; anything else (empty, 0, higher) clears it.
+     * Older portal versions don't send them: the stored values are then left as they are.
+     */
+    private function saveLongStayPrices(Listing $listing, Request $request, string $prefix): void
+    {
+        $changed = false;
+        foreach (['weekly_price' => 'weeklyPrice', 'monthly_price' => 'monthlyPrice'] as $column => $camel) {
+            $key = $request->has("{$prefix}.{$column}") ? "{$prefix}.{$column}"
+                : ($request->has("{$prefix}.{$camel}") ? "{$prefix}.{$camel}" : null);
+            if ($key === null) {
+                continue;
+            }
+            $value = str_replace(',', '.', trim((string) $request->input($key)));
+            $value = is_numeric($value) ? round((float) $value, 2) : 0.0;
+            $base = (float) $listing->price;
+            $listing->{$column} = $value > 0 && ($base <= 0 || $value <= $base) ? $value : null;
+            $changed = true;
+        }
+        if ($changed) {
+            $listing->save();
+        }
+    }
 
     public function deleteListing(Request $request, $id)
     {

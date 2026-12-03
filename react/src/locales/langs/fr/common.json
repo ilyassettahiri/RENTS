@@ -1414,5 +1414,12 @@
   "I'm a traveller: see my bookings on rents.ma": "Je suis voyageur : voir mes réservations sur rents.ma",
   "Use another account": "Utiliser un autre compte",
   "Travellers' replies to their booking emails come to this address.": "Les réponses des voyageurs à leurs e-mails de réservation arrivent à cette adresse.",
-  "Your file could not be saved right now. Please try again in a few minutes.": "Votre fichier n'a pas pu être enregistré pour le moment. Réessayez dans quelques minutes."
+  "Your file could not be saved right now. Please try again in a few minutes.": "Votre fichier n'a pas pu être enregistré pour le moment. Réessayez dans quelques minutes.",
+  "Price for 1 day. Put cheaper weekly or monthly rates below, not here.": "Prix pour 1 jour. Mettez vos tarifs semaine ou mois plus bas, pas ici.",
+  "Weekly price (per day)": "Prix semaine (par jour)",
+  "Monthly price (per day)": "Prix mois (par jour)",
+  "Optional": "Facultatif",
+  "Used for rentals of 7 days or more. Leave empty if you have no weekly rate.": "Appliqué aux locations de 7 jours ou plus. Laissez vide si vous n'avez pas de tarif semaine.",
+  "Used for rentals of 30 days or more. Leave empty if you have no monthly rate.": "Appliqué aux locations de 30 jours ou plus. Laissez vide si vous n'avez pas de tarif mois.",
+  "Enter a price per day lower than the normal price, or leave it empty.": "Entrez un prix par jour inférieur au prix normal, ou laissez vide."
 }

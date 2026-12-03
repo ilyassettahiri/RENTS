@@ -43,6 +43,60 @@ class Listing extends Model
      */
     public const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
 
+    /**
+     * Weekly and monthly prices (2026-12-03): optional lower prices per day, used from 7 and from
+     * 30 days. Only for prices per day or per night. Same rule on the site:
+     * src/utils/price-display.js (dailyRateFor). Empty = the normal price whatever the length.
+     */
+    public const WEEKLY_FROM_DAYS = 7;
+    public const MONTHLY_FROM_DAYS = 30;
+    public const LONG_STAY_UNITS = ['day', 'night', ''];
+
+    /** Weekly / monthly prices apply to this listing's unit (per day or per night). */
+    public function supportsLongStayPrices(): bool
+    {
+        return in_array(strtolower(trim((string) $this->per)), self::LONG_STAY_UNITS, true);
+    }
+
+    /** ['weekly' => ?float, 'monthly' => ?float]: only positive prices not above the normal one. */
+    public function longStayPrices(): array
+    {
+        $base = (float) $this->price;
+        $clean = function ($value) use ($base) {
+            $value = $value === null || $value === '' ? 0.0 : (float) $value;
+            return $value > 0 && ($base <= 0 || $value <= $base) ? round($value, 2) : null;
+        };
+
+        return $this->supportsLongStayPrices()
+            ? ['weekly' => $clean($this->weekly_price), 'monthly' => $clean($this->monthly_price)]
+            : ['weekly' => null, 'monthly' => null];
+    }
+
+    /** Price per day for a rental of $days days: monthly from 30 days, weekly from 7, else normal. */
+    public function dailyRateFor(int $days): float
+    {
+        ['weekly' => $weekly, 'monthly' => $monthly] = $this->longStayPrices();
+        if ($monthly !== null && $days >= self::MONTHLY_FROM_DAYS) {
+            return $monthly;
+        }
+        if ($weekly !== null && $days >= self::WEEKLY_FROM_DAYS) {
+            return $weekly;
+        }
+
+        return (float) $this->price;
+    }
+
+    /** Price of a rental before any discount code: once for per-booking units, else days x rate. */
+    public function rentalTotal(int $days): float
+    {
+        if ($this->isPerBooking()) {
+            return (float) $this->price;
+        }
+        $days = max(1, $days);
+
+        return round($days * $this->dailyRateFor($days), 2);
+    }
+
     /** Booking statuses that still need the listing: it can't be deleted while one exists. */
     public const OPEN_BOOKING_STATUSES = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
 

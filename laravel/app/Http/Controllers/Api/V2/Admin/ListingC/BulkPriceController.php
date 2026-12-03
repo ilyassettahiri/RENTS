@@ -41,7 +41,7 @@ class BulkPriceController extends Controller
 
         $listings = Listing::where('user_id', $request->user()->id)
             ->whereIn('id', array_unique($data['ids']))
-            ->get(['id', 'title', 'price', 'adults_price', 'children_price']);
+            ->get(['id', 'title', 'price', 'weekly_price', 'monthly_price', 'adults_price', 'children_price']);
 
         $scale = fn ($p) => $p === null || $p === '' ? $p : max(1, round((float) $p * (1 + $value / 100)));
 
@@ -53,6 +53,16 @@ class BulkPriceController extends Controller
                 if ($data['mode'] === 'percent') {
                     $l->adults_price = $scale($l->adults_price);
                     $l->children_price = $scale($l->children_price);
+                    // weekly / monthly prices follow the same % change
+                    $l->weekly_price = $scale($l->weekly_price);
+                    $l->monthly_price = $scale($l->monthly_price);
+                } else {
+                    // A new normal price: weekly / monthly prices above it no longer make sense
+                    foreach (['weekly_price', 'monthly_price'] as $col) {
+                        if ($l->{$col} !== null && (float) $l->{$col} > (float) $l->price) {
+                            $l->{$col} = null;
+                        }
+                    }
                 }
                 $l->save();
                 $changed[] = ['id' => (string) $l->id, 'title' => $l->title, 'old' => $old, 'new' => (float) $l->price];

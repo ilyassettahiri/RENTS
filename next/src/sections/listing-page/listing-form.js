@@ -15,7 +15,7 @@ import { alpha } from '@mui/material/styles';
 import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { fDate } from 'src/utils/format-time';
-import { isPerBooking } from 'src/utils/price-display';
+import { formatMad, rentalTotal, dailyRateFor, isPerBooking, longStayPrices, WEEKLY_FROM_DAYS, MONTHLY_FROM_DAYS } from 'src/utils/price-display';
 import { LISTING_DATES_KEY } from 'src/utils/whatsapp';
 import { trackEvent } from 'src/utils/analytics';
 
@@ -172,9 +172,13 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     return Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   }, [startDate, endDate]);
 
+  // Weekly / monthly price per day from 7 / 30 days when the company set one (same rule as the API)
+  const longStay = longStayPrices(attributes);
+  const appliedRate = dailyRateFor(attributes, totalDays);
   const totalPrice = useMemo(
-    () => (perBooking ? price : totalDays * price),
-    [perBooking, totalDays, price]
+    () => (perBooking ? price : rentalTotal(attributes, totalDays)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [perBooking, totalDays, price, attributes.weekly_price, attributes.monthly_price, per]
   );
 
   // The seller paused this listing (API "bookable": false): say so instead of the booking form.
@@ -213,6 +217,22 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         <Box sx={{ mt: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ProductPrice price={price} per={per} category={category} sx={{ typography: 'h2', fontWeight: 800 }} />
         </Box>
+
+        {/* Cheaper price per day for long rentals, when the company set one */}
+        {(longStay.weekly !== null || longStay.monthly !== null) && (
+          <Stack spacing={0.25} sx={{ mt: 1, px: 2, textAlign: 'center' }}>
+            {longStay.weekly !== null && (
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {t('longStayFrom', { price: formatMad(longStay.weekly, currentLang.value, attributes.currency), days: WEEKLY_FROM_DAYS })}
+              </Typography>
+            )}
+            {longStay.monthly !== null && (
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {t('longStayFrom', { price: formatMad(longStay.monthly, currentLang.value, attributes.currency), days: MONTHLY_FROM_DAYS })}
+              </Typography>
+            )}
+          </Stack>
+        )}
 
 
 
@@ -317,6 +337,17 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               </Typography>
             </Stack>
 
+            {!perBooking && appliedRate.tier && (
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
+                  {appliedRate.tier === 'monthly' ? t('longStayMonthlyRate') : t('longStayWeeklyRate')}
+                </Typography>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'success.main' }}>
+                  {t('longStayPerDay', { price: formatMad(appliedRate.rate, currentLang.value, attributes.currency) })}
+                </Typography>
+              </Stack>
+            )}
+
             <Divider sx={{ borderStyle: 'dashed', my: 0.5 }} />
 
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
@@ -394,6 +425,9 @@ ListingForm.propTypes = {
       // false when the seller paused the listing
       bookable: PropTypes.bool,
       price: PropTypes.number.isRequired,
+      weekly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      monthly_price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      currency: PropTypes.string,
       phone: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       city: PropTypes.string.isRequired,

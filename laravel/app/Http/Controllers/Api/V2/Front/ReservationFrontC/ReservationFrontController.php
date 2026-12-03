@@ -425,7 +425,8 @@ class ReservationFrontController extends Controller
             $rentalDays = 1;
         }
 
-        $totalPrice = $rentalDays * (float) $listing->price;
+        // Weekly / monthly price per day from 7 / 30 days when the company set one (Listing::rentalTotal)
+        $totalPrice = $listing->rentalTotal($rentalDays);
 
         // Code applied at checkout: same rule as "Apply", so the saved total is the one shown.
         $discountId = null;

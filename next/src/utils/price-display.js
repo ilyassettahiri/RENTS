@@ -64,3 +64,35 @@ export function unitKey(per = 'Day', category = '') {
   }
   return per || 'Day';
 }
+
+// Weekly and monthly prices (2026-12-03): optional lower prices per day from 7 and from 30 days,
+// for prices per day or per night. Same rule as the API (Listing::dailyRateFor), so the total shown
+// is the total saved. Without them: the normal price whatever the length (as before).
+export const WEEKLY_FROM_DAYS = 7;
+export const MONTHLY_FROM_DAYS = 30;
+
+export function longStayPrices({ price, per, weekly_price: weekly, monthly_price: monthly } = {}) {
+  const unit = String(per || '').trim().toLowerCase();
+  if (!['day', 'night', ''].includes(unit)) return { weekly: null, monthly: null };
+  const base = Number(price) || 0;
+  const clean = (value) => {
+    const n = Number(value);
+    return n > 0 && (base <= 0 || n <= base) ? n : null;
+  };
+  return { weekly: clean(weekly), monthly: clean(monthly) };
+}
+
+// { rate, tier: 'monthly' | 'weekly' | null } for a rental of `days` days
+export function dailyRateFor(attributes = {}, days = 1) {
+  const { weekly, monthly } = longStayPrices(attributes);
+  if (monthly !== null && days >= MONTHLY_FROM_DAYS) return { rate: monthly, tier: 'monthly' };
+  if (weekly !== null && days >= WEEKLY_FROM_DAYS) return { rate: weekly, tier: 'weekly' };
+  return { rate: Number(attributes.price) || 0, tier: null };
+}
+
+// Total before any discount code: once for per-booking units, else days x rate for that length
+export function rentalTotal(attributes = {}, days = 1) {
+  if (isPerBooking(attributes.per)) return Number(attributes.price) || 0;
+  const d = Math.max(1, days);
+  return Math.round(d * dailyRateFor(attributes, d).rate * 100) / 100;
+}

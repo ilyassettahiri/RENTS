@@ -656,6 +656,8 @@ function EditListing() {
     price: { value: "", error: false, textError: "" },
     currency: { value: "MAD", error: false, textError: "" },
     per: { value: "Day", error: false, textError: "" },
+    weeklyPrice: { value: "", error: false, textError: "" },
+    monthlyPrice: { value: "", error: false, textError: "" },
 
     phone: { value: "", error: false, textError: "" },
   });
@@ -757,6 +759,20 @@ function EditListing() {
   const handlePricingChange = (e, nameOverride, valueOverride) => {
     const name = nameOverride || e.target.name;
     const value = valueOverride || e.target.value;
+
+    // Weekly / monthly prices (2026-12-03): optional, a lower price per day from 7 / 30 days
+    if (name === "weeklyPrice" || name === "monthlyPrice") {
+      const v = String(value ?? "").trim().replace(",", ".");
+      setPricing((prev) => {
+        const base = Number(String(prev.price.value).replace(",", "."));
+        const bad = v !== "" && (isNaN(v) || Number(v) <= 0 || (base > 0 && Number(v) > base));
+        return {
+          ...prev,
+          [name]: { value: v, error: bad, textError: bad ? "Enter a price per day lower than the normal price, or leave it empty." : "" },
+        };
+      });
+      return;
+    }
 
     // Phone validation helpers: allows leading '+', spaces, dashes
     const phoneRegex = /^\+?[0-9\s\-]+$/;
@@ -1157,6 +1173,8 @@ function EditListing() {
 
 
           phone  ,
+          weekly_price: weeklyPrice,
+          monthly_price: monthlyPrice,
           
           images = [],
         } = fetchedData;
@@ -1192,6 +1210,8 @@ function EditListing() {
         setPricing({
           price: { value: price, error: false, textError: "" },
           per: { value: per, error: false, textError: "" },
+          weeklyPrice: { value: weeklyPrice != null ? String(Number(weeklyPrice)) : "", error: false, textError: "" },
+          monthlyPrice: { value: monthlyPrice != null ? String(Number(monthlyPrice)) : "", error: false, textError: "" },
           currency: { value: currency, error: false, textError: "" },
 
           phone: { value: phone, error: false, textError: "" },
@@ -2172,6 +2192,24 @@ function EditListing() {
 
 
     
+    // Weekly / monthly prices: optional, but lower than the normal price per day when set
+    const longStayBad = ["weeklyPrice", "monthlyPrice"].filter((k) => {
+      const v = String(pricing[k]?.value ?? "").trim();
+      const base = Number(String(pricing.price.value).replace(",", "."));
+      return v !== "" && (isNaN(v) || Number(v) <= 0 || (base > 0 && Number(v) > base));
+    });
+    if (longStayBad.length) {
+      setIsSubmitting(false);
+      setPricing((prev) => {
+        const next = { ...prev };
+        longStayBad.forEach((k) => {
+          next[k] = { ...prev[k], error: true, textError: "Enter a price per day lower than the normal price, or leave it empty." };
+        });
+        return next;
+      });
+      return;
+    }
+
     if (safeTrim(pricing.price.value).length < 1 || isNaN(pricing.price.value) || Number(pricing.price.value) <= 0) {
       setIsSubmitting(false);
     
@@ -2281,6 +2319,8 @@ function EditListing() {
               zip: address.zip.value,
               price: pricing.price.value,
               per: pricing.per.value,
+              weekly_price: pricing.weeklyPrice.value,
+              monthly_price: pricing.monthlyPrice.value,
 
               currency: pricing.currency.value,
               phone: pricing.phone.value,

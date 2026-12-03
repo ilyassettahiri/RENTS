@@ -23,7 +23,7 @@ import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, isPerBooking } from 'src/utils/price-display';
+import { formatMad, isPerBooking, rentalTotal } from 'src/utils/price-display';
 
 export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting, datesValid = true }) {
   const { t, currentLang } = useTranslate();
@@ -63,14 +63,16 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
     const timeDiff = departureDay[1].getTime() - departureDay[0].getTime();
     const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) || 1;
 
-    const calculatedSubtotal = perBooking ? price : price * days;
+    // weekly / monthly price per day from 7 / 30 days, like the booking saved by the API
+    const calculatedSubtotal = perBooking ? price : rentalTotal(attributes, days);
     setSubtotal(calculatedSubtotal);
     // Same rule as the server: a percentage (max 100) or a fixed amount, never below 0
     const discounted = discountType === 'fixed'
       ? calculatedSubtotal - discountValue
       : calculatedSubtotal * (1 - Math.min(Math.max(discountValue, 0), 100) / 100);
     setDiscountedPrice(Math.max(0, Math.round(discounted * 100) / 100));
-  }, [departureDay, discountValue, discountType, price, perBooking]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [departureDay, discountValue, discountType, price, perBooking, attributes?.weekly_price, attributes?.monthly_price]);
 
   const applyDiscount = useCallback(async () => {
     const formData = new FormData();

@@ -180,6 +180,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -279,6 +281,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -399,6 +403,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -494,6 +500,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -588,6 +596,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -682,6 +692,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -799,6 +811,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -890,6 +904,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -978,6 +994,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1070,6 +1088,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1167,6 +1187,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1260,6 +1282,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1355,6 +1379,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1447,6 +1473,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields
@@ -1541,6 +1569,8 @@ class EditListingController extends Controller
                                             'phone' => $this->listing->phone,
                                             'currency' => $this->listing->currency,
                                             'per' => $this->listing->per,
+                                            'weekly_price' => $this->listing->weekly_price,
+                                            'monthly_price' => $this->listing->monthly_price,
 
 
                                                             // QA fields

@@ -74,7 +74,7 @@ class SellerReservationController extends Controller
         }
 
         $days = max(1, (int) ceil(max(1, $start->diffInHours($end)) / 24));
-        $total = isset($data['total']) ? (float) $data['total'] : $days * (float) $listing->price;
+        $total = isset($data['total']) ? (float) $data['total'] : $listing->rentalTotal((int) $days); // weekly / monthly prices too
         $paid = min((float) ($data['total_paid'] ?? 0), $total);
         $paymentStatus = $paid <= 0 ? 'unpaid' : ($paid >= $total ? 'paid' : 'deposit_paid');
         $status = $start->isToday() || $start->isPast() ? 'active' : 'upcoming';

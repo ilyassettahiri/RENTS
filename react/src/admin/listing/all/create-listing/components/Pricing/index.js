@@ -15,6 +15,8 @@ import FormField from "admin/components/FormField";
 function Pricing({ pricing, onPricingChange }) {
 
   const { t } = useTranslation();
+  // Weekly / monthly prices only make sense for prices per day or per night
+  const longStay = ["day", "night", ""].includes(String(pricing.per?.value || "").toLowerCase());
 
 
   return (
@@ -67,9 +69,13 @@ function Pricing({ pricing, onPricingChange }) {
               error={pricing.price.error}
             />
 
-            {pricing.price.error && (
+            {pricing.price.error ? (
               <SoftTypography variant="caption" color="error" fontWeight="light">
                 {pricing.price.textError || "Valid price is required"}
+              </SoftTypography>
+            ) : longStay && (
+              <SoftTypography variant="caption" color="text" fontWeight="regular" display="block" lineHeight={1.3}>
+                {t("Price for 1 day. Put cheaper weekly or monthly rates below, not here.")}
               </SoftTypography>
             )}
           </Grid>
@@ -119,6 +125,30 @@ function Pricing({ pricing, onPricingChange }) {
               onChange={(option) => onPricingChange(null, "currency", option.value)}
             />
           </Grid>
+
+          {/* Weekly / monthly prices (2026-12-03): optional lower prices per day for long rentals,
+              used in the booking total from 7 / 30 days. Only for prices per day or per night. */}
+          {longStay && ["weeklyPrice", "monthlyPrice"].map((key) => (
+            <Grid item xs={12} sm={6} key={key}>
+              <FormField
+                type="text"
+                inputMode="decimal"
+                label={key === "weeklyPrice" ? t("Weekly price (per day)") : t("Monthly price (per day)")}
+                placeholder={t("Optional")}
+                name={key}
+                value={pricing[key]?.value ?? ""}
+                onChange={onPricingChange}
+                error={Boolean(pricing[key]?.error)}
+              />
+              <SoftTypography variant="caption" color={pricing[key]?.error ? "error" : "text"} fontWeight="regular" display="block" lineHeight={1.3}>
+                {pricing[key]?.error
+                  ? t(pricing[key].textError)
+                  : key === "weeklyPrice"
+                  ? t("Used for rentals of 7 days or more. Leave empty if you have no weekly rate.")
+                  : t("Used for rentals of 30 days or more. Leave empty if you have no monthly rate.")}
+              </SoftTypography>
+            </Grid>
+          ))}
 
           
         </Grid>

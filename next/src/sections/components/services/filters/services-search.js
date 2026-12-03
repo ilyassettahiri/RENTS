@@ -314,7 +314,6 @@ export default function ServiceSearch({
           variant="contained"
           startIcon={<SearchIcon width={20} height={20} color={theme.palette.text.secondary} />}
           onClick={mobileOpen.onTrue}
-          aria-label="Searchphone"
           sx={{
             py: 4,
             px: 2.5,

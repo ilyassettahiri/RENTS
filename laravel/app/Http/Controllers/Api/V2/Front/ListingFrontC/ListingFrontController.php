@@ -770,6 +770,9 @@ class ListingFrontController extends JsonApiController
                 // false when the seller paused the listing: the page says it's unavailable, no booking form
                 'bookable'    => $listingcategory->isPubliclyVisible(),
                 'price'       => $listingcategory->price,
+                // Lower prices per day from 7 / 30 days, or null (Listing::longStayPrices)
+                'weekly_price'  => $listingcategory->longStayPrices()['weekly'],
+                'monthly_price' => $listingcategory->longStayPrices()['monthly'],
                 'description' => $listingcategory->description,
                 'startdate'   => $listingcategory->startdate,
                 'enddate'     => $listingcategory->enddate,
