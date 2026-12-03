@@ -20,6 +20,8 @@ import Address from "components/Address";
 
 // Services
 import CrudService from "services/cruds-service";
+import showFirstError from "utils/show-first-error";
+import { toast } from "components/snackbar";
 import { AuthContext } from "context";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
@@ -231,6 +233,7 @@ function CreateStore() {
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
 
     const formErrors = {
@@ -291,12 +294,14 @@ function CreateStore() {
     if (isAddressInvalid) {
       setAddress(updatedAddress);
       setIsSubmitting(false);
+      showFirstError(form);
       return;
     }
 
     const hasFormErrors = Object.values(formErrors).some((err) => err !== "");
     if (hasFormErrors) {
       setIsSubmitting(false);
+      showFirstError(form);
       return;
     }
 
@@ -342,8 +347,11 @@ function CreateStore() {
 
         if (errcode === "409") {
           setErrors((prev) => ({ ...prev, name: errorMessage || t("Store name already exists.") }));
+          showFirstError(form);
         } else {
+          // Was only written to the console: the button came back and nothing else happened.
           console.error("Store creation failed:", err);
+          toast.error(errorMessage ? t(errorMessage) : err?.message ? t(err.message) : t("Your store could not be saved. Please try again."));
         }
       }
     }

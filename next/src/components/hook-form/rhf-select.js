@@ -30,9 +30,13 @@ export function RHFSelect({
     <Controller
       name={name}
       control={control}
-      render={({ field, fieldState: { error } }) => (
+      render={({ field: { ref, ...field }, fieldState: { error } }) => (
         <TextField
           {...field}
+          // The input itself, not the outer box: the form focuses the first field with an error
+          // on submit, and focusing the box did nothing (2026-12-03: on phones, "Confirm booking"
+          // with a missing field seemed broken, the error messages were off screen).
+          inputRef={ref}
           select
           fullWidth
           SelectProps={{

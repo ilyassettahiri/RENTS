@@ -43,6 +43,8 @@ export default function AccountLayout({ children }) {
 
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
+  const pathname = usePathname() || '';
+  const onReservations = pathname.startsWith(paths.eCommerce.reservations);
 
   const [imageUrl, setImageUrl] = useState(null);
   const [fileState, setFileState] = useState(null);
@@ -262,33 +264,34 @@ export default function AccountLayout({ children }) {
 
   return (
     <AuthContextProvider>
-      {/* Welcome banner (2026-12-01): same dark style as the rest of the site */}
+      {/* Welcome banner (2026-12-01): same dark style as the rest of the site. Compact on phones
+          (2026-12-03): with the section tabs below it, it filled half the screen on every tab and
+          the form or list started below the fold. */}
       <Box
         sx={{
           px: { xs: '16px', lg: '50px' },
-          pt: { xs: 4, md: 5 },
-          pb: { xs: 9, md: 10 },
+          pt: { xs: 2.5, md: 5 },
+          pb: { xs: 8, md: 10 },
           color: 'common.white',
           bgcolor: '#0b0d10',
           backgroundImage: 'radial-gradient(ellipse at top right, rgba(30,144,255,0.28) 0%, transparent 55%)',
         }}
       >
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'center' }} justifyContent="space-between">
-          <Stack direction="row" spacing={2} alignItems="center" sx={{ minWidth: 0 }}>
-            <Box sx={{ minWidth: 0 }}>
-              <Typography component="p" noWrap sx={{ fontWeight: 800, fontSize: { xs: 22, md: 28 }, lineHeight: 1.2 }}>
-                {user?.firstName ? t('accountHello', { name: user.firstName }) : t('accountHelloNoName')}
-              </Typography>
-              <Typography variant="body2" sx={{ color: 'grey.400', lineHeight: 1.5 }}>
-                {t('accountIntro')}
-              </Typography>
-            </Box>
-          </Stack>
+        <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+          <Box sx={{ minWidth: 0 }}>
+            <Typography component="p" noWrap sx={{ fontWeight: 800, fontSize: { xs: 20, md: 28 }, lineHeight: 1.2 }}>
+              {user?.firstName ? t('accountHello', { name: user.firstName }) : t('accountHelloNoName')}
+            </Typography>
+            <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: 'grey.400', lineHeight: 1.5 }}>
+              {t('accountIntro')}
+            </Typography>
+          </Box>
           <Button
             component={RouterLink}
             href={`${paths.home}/morocco/motorcycle-rentals`}
             variant="contained"
-            sx={{ flexShrink: 0, alignSelf: { xs: 'flex-start', sm: 'center' }, textTransform: 'none', fontWeight: 700, bgcolor: 'common.white', color: '#0b0d10', '&:hover': { bgcolor: 'grey.200' } }}
+            size={mdUp ? 'medium' : 'small'}
+            sx={{ flexShrink: 0, textTransform: 'none', fontWeight: 700, bgcolor: 'common.white', color: '#0b0d10', '&:hover': { bgcolor: 'grey.200' } }}
           >
             {t('accountBrowse')}
           </Button>
@@ -296,14 +299,15 @@ export default function AccountLayout({ children }) {
 
         {/* A company signed in here: "My reservations" lists only trips it booked as a traveller
             (its customers' bookings are excluded on purpose), so it looked empty. Point to the
-            seller dashboard, where the store's bookings are. */}
-        {(authContext?.userRole === 'seller' || (authContext?.user?.attributes?.has_store ?? authContext?.user?.has_store)) && (
+            seller dashboard, where the store's bookings are. Only on that page: its text is about
+            it, and on the other tabs it pushed the content down. */}
+        {onReservations && (authContext?.userRole === 'seller' || (authContext?.user?.attributes?.has_store ?? authContext?.user?.has_store)) && (
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={1.5}
             alignItems={{ sm: 'center' }}
             justifyContent="space-between"
-            sx={{ mt: 3, p: 2, borderRadius: 2, bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}
+            sx={{ mt: { xs: 2, md: 3 }, p: 2, borderRadius: 2, bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}
           >
             <Typography variant="body2" sx={{ color: 'grey.300', lineHeight: 1.5 }}>
               {t('accountSellerNote')}

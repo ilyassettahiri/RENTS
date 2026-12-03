@@ -1528,5 +1528,17 @@
   "Normal text": "Texte normal",
   "Large heading": "Grand titre",
   "Heading": "Titre",
-  "Subheading": "Sous-titre"
+  "Subheading": "Sous-titre",
+  "The Store Name is required.": "Le nom de la boutique est obligatoire.",
+  "The Phone cannot contain a URL.": "Le téléphone ne peut pas contenir de lien.",
+  "The Email cannot contain a URL.": "L'e-mail ne peut pas contenir de lien.",
+  "The Patente Number is required.": "Le numéro de patente est obligatoire.",
+  "The Patente Number cannot contain a URL.": "Le numéro de patente ne peut pas contenir de lien.",
+  "The Patente Number cannot exceed 255 characters.": "Le numéro de patente ne peut pas dépasser 255 caractères.",
+  "The CIN/Passport is required.": "Le numéro de CIN / passeport est obligatoire.",
+  "The CIN/Passport cannot contain a URL.": "Le numéro de CIN / passeport ne peut pas contenir de lien.",
+  "The CIN/Passport cannot exceed 255 characters.": "Le numéro de CIN / passeport ne peut pas dépasser 255 caractères.",
+  "The ICE / Legal Document is required.": "Le numéro ICE est obligatoire.",
+  "The ICE / Legal Document cannot contain a URL.": "Le numéro ICE ne peut pas contenir de lien.",
+  "The ICE / Legal Document cannot exceed 255 characters.": "Le numéro ICE ne peut pas dépasser 255 caractères."
 }

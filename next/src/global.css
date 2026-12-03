@@ -6,3 +6,11 @@
 @import 'yet-another-react-lightbox/styles.css';
 @import 'yet-another-react-lightbox/plugins/captions.css';
 @import 'yet-another-react-lightbox/plugins/thumbnails.css';
+
+/* A field focused by the form (first error on submit) lands below the sticky header with its
+   label in view, not hidden under the header. */
+input,
+textarea,
+select {
+  scroll-margin-top: 120px;
+}

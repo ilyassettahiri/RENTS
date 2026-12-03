@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useContext, Suspense, Component } from "react";
-import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate, useLocation, matchPath } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { setupAxiosInterceptors } from "services/interceptor";
 
@@ -106,6 +107,55 @@ class PageLoadError extends Component {
   }
 }
 
+// Browser tab title for each page ("Réservations · Toutes | RENTS.ma"). Every tab of the
+// portal said "Rents.ma", so a seller with several open couldn't tell them apart (2026-12-03).
+const AUTH_TITLES = {
+  "/auth/login": "Sign in",
+  "/auth/register": "Create your seller account",
+  "/auth/forgot-password": "Forgot your password?",
+  "/auth/reset-password": "Choose a new password",
+  "/auth/become-seller": "Become a seller",
+};
+// Internal page names that read badly in a tab: show the page they are a version of.
+const TITLE_ALIASES = {
+  "Edit Boosted": "Edit Listing",
+  "Edit Completed": "Edit Listing",
+  "Detail Boosted": "Detail Listing",
+  "Detail Checking Out": "Detail Reservation",
+  "Detail Currently Hosting": "Detail Reservation",
+  "Detail Upcoming": "Detail Reservation",
+};
+// Sidebar names that only make sense under their section ("All" -> "Reservations · All").
+const NEEDS_SECTION = new Set(["All", "Calendar", "Active", "Upcoming", "Ending Today", "Completed", "Overview"]);
+
+const flattenTitles = (list, section) =>
+  list.flatMap((r) => {
+    if (r.collapse) return flattenTitles(r.collapse, r.name);
+    if (!r.route || r.route === "/") return [];
+    return [{ path: r.route, name: TITLE_ALIASES[r.name] || r.name, section: NEEDS_SECTION.has(r.name) ? section : null }];
+  });
+const PAGE_TITLES = flattenTitles(listroutes);
+// The bookings list keeps its filter in ?status= (the menu's Active, Upcoming... open it that way):
+// name the tab after the filter, worded like the filter's button on that page.
+const statusTitle = (st) => (st && st !== "all" ? st.replace("_", " ").replace(/^\w/, (c) => c.toUpperCase()) : null);
+
+function PageTitle() {
+  const { pathname, search } = useLocation();
+  const { t, i18n: i18nInstance } = useTranslation();
+  useEffect(() => {
+    const authTitle = AUTH_TITLES[pathname.replace(/\/+$/, "")];
+    let title = authTitle ? t(authTitle) : null;
+    if (!title) {
+      const page = PAGE_TITLES.find((r) => matchPath(r.path, pathname));
+      const status = statusTitle(new URLSearchParams(search).get("status"));
+      const name = status && page?.path === "/reservation/all" ? status : page?.name;
+      if (page) title = page.section ? `${t(page.section)} · ${t(name)}` : t(name);
+    }
+    document.title = title ? `${title} | RENTS.ma` : "RENTS.ma";
+  }, [pathname, search, t, i18nInstance.language]);
+  return null;
+}
+
 export default function App() {
   const navigate = useNavigate();
   const authContext = useContext(AuthContext);
@@ -200,6 +250,7 @@ export default function App() {
             sonner). No toaster was mounted, so none ever showed. sonner's own styling is used:
             the template's styled toaster expects a different theme and crashed here. */}
         <Toaster position="top-right" richColors closeButton />
+        <PageTitle />
         {renderAppRoutes()}
       </ThemeProvider>
     </QueryClientProvider>

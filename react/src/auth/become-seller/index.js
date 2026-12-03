@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import CrudService from "services/cruds-service";
 import AuthService from "services/auth-service";
 import { AuthContext } from "context";
+import showFirstError from "utils/show-first-error";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || "";
 const curved6 = `${imagePath}/curved-images/curved9.jpg`;
@@ -97,7 +98,10 @@ function BecomeSeller() {
     }
     if (!inputs.agree) found.agree = t("Please accept the terms to continue.");
     setErrors(found);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) {
+      showFirstError(e.currentTarget);
+      return;
+    }
 
     let phone = inputs.phone.replace(/[^+0-9]/g, "");
     if (phone.startsWith("00")) phone = `+${phone.slice(2)}`;

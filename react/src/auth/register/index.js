@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
+import showFirstError from "utils/show-first-error";
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || "";
 const curved6 = `${imagePath}/curved-images/curved9.jpg`;
@@ -74,9 +75,13 @@ function Register() {
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     const found = validate();
     setErrors(found);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) {
+      showFirstError(form);
+      return;
+    }
 
     // Moroccan local number 06... -> +2126...
     let phone = inputs.phone.replace(/[^+0-9]/g, "");
@@ -104,8 +109,10 @@ function Register() {
       const fieldErrors = err?.errors || {};
       if (fieldErrors.email) {
         setErrors((prev) => ({ ...prev, email: t("An account already exists with this email. Sign in instead, or reset your password.") }));
+        showFirstError(form, { message: null });
       } else if (fieldErrors.password) {
         setErrors((prev) => ({ ...prev, password: t([].concat(fieldErrors.password)[0]) }));
+        showFirstError(form, { message: null });
       } else {
         setServerError(err?.message ? t(err.message) : t("The account could not be created. Please try again."));
       }
