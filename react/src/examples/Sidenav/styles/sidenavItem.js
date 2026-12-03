@@ -18,11 +18,17 @@ function itemContent(theme, ownerState) {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    width: "100%",
+    // minus the side margins below: at 100% a long name pushed its count, e.g.
+    // "Se termine aujourd'hui (2)", past the menu's edge
+    width: `calc(100% - ${pxToRem(37.6)})`,
     padding: `${pxToRem(7.2)} ${pxToRem(16)}`,
     margin: `${pxToRem(5)} ${pxToRem(16)} 0 ${pxToRem(21.6)}`,
     userSelect: "none",
     position: "relative",
+
+    // a long name wraps instead of running under its count
+    "& .MuiListItemText-root": { minWidth: 0 },
+    "& .MuiListItemText-root span": { whiteSpace: "normal" },
 
     "& span": {
       color: active ? dark.main : rgba(gradients.dark.state, 0.7),

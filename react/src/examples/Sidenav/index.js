@@ -77,6 +77,12 @@ function Sidenav({
     return () => window.removeEventListener("resize", handleMiniSidenav);
   }, [dispatch]);
 
+  // Phones and tablets: the open menu covers the page and its own toggle button, so it closes
+  // once a page is chosen (it stayed open over the new page, with no way to close it)
+  useEffect(() => {
+    if (window.innerWidth < 1200) setMiniSidenav(dispatch, true);
+  }, [pathname, location.search, dispatch]);
+
   // Expand parent collapses dynamically when route changes
   useEffect(() => {
     if (collapseName) setOpenCollapse(collapseName);
@@ -268,6 +274,21 @@ function Sidenav({
   );
 
   return (
+    <>
+    {/* Phones and tablets: tapping beside the open menu closes it */}
+    {!miniSidenav && (
+      <SoftBox
+        onClick={() => setMiniSidenav(dispatch, true)}
+        aria-hidden="true"
+        sx={(theme) => ({
+          display: { xs: "block", xl: "none" },
+          position: "fixed",
+          inset: 0,
+          zIndex: theme.zIndex.drawer - 1,
+          backgroundColor: "rgba(52, 71, 103, 0.25)",
+        })}
+      />
+    )}
     <SidenavRoot {...rest} variant="permanent" ownerState={{ miniSidenav }}>
       <SoftBox pt={3} pb={1} px={4} textAlign="center" component={NavLink} to="/dashboard" display="flex" flexDirection="column" alignItems="center" justifyContent="center" sx={{ textDecoration: "none" }}>
         <SoftBox component="img" src={brand} alt="Rents.ma" width="6rem" sx={{ cursor: "pointer" }} />
@@ -304,6 +325,7 @@ function Sidenav({
         </SoftBox>
       )}
     </SidenavRoot>
+    </>
   );
 }
 

@@ -3,5 +3,7 @@
   "All rights reserved.": "Tous droits réservés.",
   "Regards": "Cordialement",
   "Whoops!": "Oups !",
-  "Hello!": "Bonjour !"
+  "Hello!": "Bonjour !",
+  "(and :count more error)": "(et :count autre erreur)",
+  "(and :count more errors)": "(et :count autres erreurs)"
 }

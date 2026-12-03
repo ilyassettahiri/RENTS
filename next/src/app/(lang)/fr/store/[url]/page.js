@@ -204,7 +204,7 @@ export default async function StorePage({ params }) {
         '@id': `${pageUrl}/#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
-          { '@type': 'ListItem', position: 2, name: 'Boutiques', item: `${SITE_URL}/fr/stores` },
+          { '@type': 'ListItem', position: 2, name: 'Sociétés', item: `${SITE_URL}/fr/stores` },
           { '@type': 'ListItem', position: 3, name: storeName, item: pageUrl },
         ],
       },

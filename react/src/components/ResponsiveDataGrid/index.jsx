@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DataGrid } from "@mui/x-data-grid";
+import { frFR } from "@mui/x-data-grid/locales";
 import Card from "@mui/material/Card";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -29,9 +30,18 @@ import { Iconify } from "components/iconify";
 
 const PAGE_SIZE = 20;
 
+// The table's own texts (search, columns, filters, "Rows per page", "No rows"...) in French on
+// the French portal: they were English.
+const FR_GRID_TEXT = {
+  ...frFR.components.MuiDataGrid.defaultProps.localeText,
+  // missing from the library's French texts
+  columnMenuAriaLabel: (columnName) => `Menu de la colonne ${columnName}`,
+};
+
 export default function ResponsiveDataGrid(props) {
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isFrench = String(i18n.language || "").startsWith("fr");
   const isSmall = useMediaQuery(theme.breakpoints.down("lg"), { noSsr: true });
 
   // Column titles are written in English in each page; translate them here (French pages
@@ -87,7 +97,8 @@ export default function ResponsiveDataGrid(props) {
       },
       ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
     ].filter(Boolean);
-    return <DataGrid {...props} columns={columns} sx={sx} />;
+    const localeText = isFrench ? { ...FR_GRID_TEXT, ...props.localeText } : props.localeText;
+    return <DataGrid {...props} columns={columns} sx={sx} localeText={localeText} />;
   }
   return <CardList {...props} />;
 }

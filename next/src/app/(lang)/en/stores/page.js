@@ -14,7 +14,7 @@ import BusinessListView from 'src/sections/business-list/business-list-view';
 // ----------------------------------------------------------------------
 
 const PAGE_URL = `${SITE_URL}/en/stores`;
-const TITLE = 'Rental Partners in Morocco: Verified Local Stores | RENTS.ma';
+const TITLE = 'Rental Partners in Morocco: Verified Local Companies | RENTS.ma';
 const DESCRIPTION =
   'Browse the verified local partners on RENTS.ma: scooter and car rental shops, surf stores and tour operators in Tamraght, Taghazout, Agadir and beyond.';
 // Section's own cover (it shared the scooter photo for every section)
@@ -79,7 +79,7 @@ export default async function BusinessListPage() {
         '@id': `${PAGE_URL}/#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
-          { '@type': 'ListItem', position: 2, name: 'Stores', item: PAGE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Companies', item: PAGE_URL },
         ],
       },
       // Real store pages (the old list pointed to /en/stores/cars, /properties and /equipment,
@@ -126,14 +126,14 @@ export default async function BusinessListPage() {
           Our rental partners
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
-          Every store on RENTS.ma is a verified local partner: scooter and car rental shops, surf stores, tour
-          operators and service providers. Visit a store to see all its rentals, prices in MAD and reviews.
+          Every company on RENTS.ma is a verified local partner: scooter and car rental shops, surf stores, tour
+          operators and service providers. Visit a company to see all its rentals, prices in MAD and reviews.
         </Typography>
 
         {stores.length > 0 && (
           <>
             <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
-              All stores
+              All companies
             </Typography>
             <Box
               component="ul"

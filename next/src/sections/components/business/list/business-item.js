@@ -138,7 +138,7 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
         <Box sx={{ position: 'relative', flexShrink: { sm: 0 } }}>
           <Link href={`${paths.eCommerce.stores}/${url}`} component={RouterLink}>
             <Image
-              alt={`${name} - store on RENTS.ma`}
+              alt={name}
               src={
                 picture
                   ? `${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}${picture}`

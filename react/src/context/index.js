@@ -201,7 +201,9 @@ function reducer(state, action) {
 
 export function SoftUIControllerProvider({ children }) {
   const initialState = {
-    miniSidenav: false,
+    // Closed from the start on phones and tablets (the Sidenav sets it on resize): starting open,
+    // the full menu covered the page and slid away on every load
+    miniSidenav: typeof window !== "undefined" && window.innerWidth < 1200,
     transparentSidenav: true,
   };
 

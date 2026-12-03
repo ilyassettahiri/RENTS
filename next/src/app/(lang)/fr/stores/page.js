@@ -79,7 +79,7 @@ export default async function BusinessListPage() {
         '@id': `${PAGE_URL}/#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr` },
-          { '@type': 'ListItem', position: 2, name: 'Boutiques', item: PAGE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Sociétés', item: PAGE_URL },
         ],
       },
       // Real store pages (the old list pointed to /fr/stores/cars, /properties and /equipment).
@@ -125,15 +125,15 @@ export default async function BusinessListPage() {
           Nos partenaires de location
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 820, mb: stores.length ? 4 : 0 }}>
-          Chaque boutique sur RENTS.ma est un partenaire local vérifié : loueurs de scooters et de voitures, surf
-          shops, organisateurs d&apos;excursions et prestataires de services. Consultez une boutique pour voir toutes ses
+          Chaque société sur RENTS.ma est un partenaire local vérifié : loueurs de scooters et de voitures, surf
+          shops, organisateurs d&apos;excursions et prestataires de services. Consultez une société pour voir toutes ses
           locations, ses prix en MAD et ses avis.
         </Typography>
 
         {stores.length > 0 && (
           <>
             <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
-              Toutes les boutiques
+              Toutes les sociétés
             </Typography>
             <Box
               component="ul"

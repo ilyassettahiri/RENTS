@@ -39,7 +39,9 @@ function SidenavItem({ name, active, nested, children, count, open, ...rest }) {
               
               padding: '2px 8px', // Add padding for better appearance
               borderRadius: '4px', // Round the corners
-              display: 'inline-block' // Ensure it displays correctly
+              display: 'inline-block', // Ensure it displays correctly
+              flexShrink: 0,
+              whiteSpace: 'nowrap',
             }}
             >
              ({count})

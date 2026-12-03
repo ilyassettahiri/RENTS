@@ -73,7 +73,7 @@ export default function StoreItemBestSellers({ product, ...other }) {
           <Image
             className="product-img"
             src={`${BASE_URL}${product.picture}`}
-            alt={`${productTitle} - ${categoryName} for rent in ${product.city} - RENTS.ma`}
+            alt={productTitle}
             sx={{
               width: '100%',
               height: '100%',

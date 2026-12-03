@@ -18,6 +18,7 @@ import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 
 import CrudService from 'src/services/cruds-service';
+import { authErrorMessage } from 'src/utils/auth-error';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
@@ -268,6 +269,10 @@ export default function CheckoutView({ params }) {
         message = t(error.message || 'These dates are no longer available for this listing. Please choose other dates.');
       } else if (error?.code === 'discount_invalid') {
         message = t(error.message || 'This code could not be applied.');
+      } else if (error?.httpStatus === 422 || error?.httpStatus === 429 || error?.httpStatus >= 500) {
+        // The server's own reason (a field it refused, already in the visitor's language), "too many
+        // attempts" or "our side": all were shown as "check your details"
+        message = t(authErrorMessage(error, 'Your booking could not be completed. Please check your details and try again.'));
       }
       setSubmitError(message);
       window.scrollTo({ top: 0, behavior: 'smooth' });
