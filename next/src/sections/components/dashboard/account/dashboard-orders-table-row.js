@@ -4,21 +4,15 @@
 
 
 import PropTypes from 'prop-types';
-import { useState, useCallback, useMemo } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { useTranslate } from 'src/locales/use-locales';
 import { formatMad } from 'src/utils/price-display';
 
-import Divider from '@mui/material/Divider';
-import Popover from '@mui/material/Popover';
-import MenuItem from '@mui/material/MenuItem';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import Chip from '@mui/material/Chip';
-import  { inputBaseClasses } from '@mui/material/InputBase';
 
 //  utils
 import { fDate } from 'src/utils/format-time';
@@ -42,31 +36,13 @@ const STATUS_COLOR = {
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selected }) {
-  const [open, setOpen] = useState(null);
-
+export default function EcommerceAccountOrdersTableRow({ row }) {
   const router = useRouter();
 
 
   const { t, currentLang } = useTranslate();
 
   const paths = getPaths(currentLang.value);
-
-  const handleOpen = useCallback((event) => {
-    setOpen(event.currentTarget);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setOpen(null);
-  }, []);
-
-  const inputStyles = {
-    pl: 1,
-    [`&.${inputBaseClasses.focused}`]: {
-      bgcolor: 'action.selected',
-    },
-  };
-
 
   const handleRowClick = () => {
 
@@ -75,8 +51,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
   };
 
   return (
-    <>
-      <TableRow hover selected={selected}
+      <TableRow hover
 
 
         sx={{
@@ -88,11 +63,7 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
 
 
       >
-        <TableCell padding="checkbox">
-          <Checkbox color="primary" checked={selected} onClick={onSelectRow} />
-        </TableCell>
-
-        <TableCell>{row.id}</TableCell>
+        <TableCell onClick={handleRowClick}>{row.id}</TableCell>
         <TableCell onClick={handleRowClick}>{row.title}</TableCell>
         {/* The header has a Total and a Status column; the row had no status cell and showed
             row.price (undefined), so every column after the title was shifted */}
@@ -102,8 +73,8 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
             size="small"
             variant="soft"
             color={STATUS_COLOR[(row.status || '').toLowerCase()] || 'default'}
-            label={t((row.status || 'pending').replace(/_/g, ' '))}
-            sx={{ textTransform: 'capitalize' }}
+            // "upcoming" -> "Upcoming": the translations are keyed with a capital
+            label={t(((row.status || 'pending').replace(/_/g, ' ')).replace(/^\w/, (c) => c.toUpperCase()))}
           />
         </TableCell>
         <TableCell onClick={handleRowClick}>{fDate(row.reservationstart, undefined, currentLang.value)}</TableCell>
@@ -111,44 +82,15 @@ export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selec
         <TableCell onClick={handleRowClick}>{fDate(row.created_at, undefined, currentLang.value)}</TableCell>
 
         <TableCell align="right" padding="none">
-          <IconButton onClick={handleOpen} aria-label="Open overflow-menu-vertical">
-            <Iconify icon="carbon:overflow-menu-vertical" />
+          {/* Was a "⋮" menu with View / Edit / Delete (in English) that did nothing */}
+          <IconButton onClick={handleRowClick} aria-label={t('Open booking')}>
+            <Iconify icon="eva:arrow-ios-forward-fill" />
           </IconButton>
         </TableCell>
       </TableRow>
-
-      <Popover
-        open={Boolean(open)}
-        anchorEl={open}
-        onClose={handleClose}
-        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{
-          paper: {
-            sx: { width: 160 },
-          },
-        }}
-      >
-        <MenuItem onClick={handleClose}>
-          <Iconify icon="carbon:view" sx={{ mr: 1 }} /> View
-        </MenuItem>
-
-        <MenuItem onClick={handleClose}>
-          <Iconify icon="carbon:edit" sx={{ mr: 1 }} /> Edit
-        </MenuItem>
-
-        <Divider sx={{  mt: 0.5 }} />
-
-        <MenuItem onClick={handleClose} sx={{ color: 'error.main' }}>
-          <Iconify icon="carbon:trash-can" sx={{ mr: 1 }} /> Delete
-        </MenuItem>
-      </Popover>
-    </>
   );
 }
 
 EcommerceAccountOrdersTableRow.propTypes = {
-  onSelectRow: PropTypes.func,
   row: PropTypes.object,
-  selected: PropTypes.bool,
 };

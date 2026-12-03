@@ -92,6 +92,52 @@ export function matchesSuggestion(label, typed) {
   );
 }
 
+// Filler words in typed searches ("location de voiture", "rent a car", "planches de surf").
+const FILLER = new Set([
+  'location', 'locations', 'louer', 'loue', 'rent', 'rental', 'rentals', 'renting', 'hire', 'hiring',
+  'a', 'an', 'the', 'for', 'to', 'in', 'with', 'and', 'cheap', 'best',
+  'de', 'des', 'du', 'd', 'la', 'le', 'les', 'l', 'un', 'une', 'en', 'au', 'aux', 'et', 'avec', 'pas', 'cher',
+]);
+// Tour aliases that are places: typed alone they are a place, not "excursions".
+const PLACES = new Set(['marrakech', 'essaouira', 'sahara', 'desert', 'paradise valley', 'vallee du paradis']);
+
+const singular = (word) => (word.length > 3 ? word.replace(/(s|x)$/, '') : word);
+
+// The suggestion a typed search clearly means, or null. "voiture", "location de voiture",
+// "planches de surf" -> the car / surf suggestion: typed without picking a suggestion they were
+// looked up word for word in the (mostly English) listing texts, so "voiture" found 2 scooters
+// and no car, and "planche de surf" found nothing. Every word has to point to the same single
+// suggestion ("scooter 125cc" or "voiture agadir" stay a word search).
+export function suggestionForTypedText(typed, labels) {
+  const query = normalizeSearch(typed);
+  if (!query) return null;
+
+  const exact = labels.find((label) => normalizeSearch(label) === query);
+  if (exact) return exact;
+
+  const words = query.split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).map(singular);
+  if (!words.length) return null;
+  const phrase = words.join(' ');
+
+  const matches = (withOwnWords) => labels.filter((label) => {
+    const aliases = aliasesFor(label).filter((alias) => !PLACES.has(alias));
+    const ownWords = withOwnWords
+      ? normalizeSearch(label).split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).map(singular)
+      : [];
+    const single = new Set([...aliases.filter((alias) => !alias.includes(' ')).map(singular), ...ownWords]);
+    if (aliases.some((alias) => alias.includes(' ') && normalizeSearch(alias) === phrase)) return true;
+    return words.every((w) => single.has(w));
+  });
+
+  // The alias lists first: label words are shared ("car" is in "Camping-car", "surfboard" in
+  // "Luggage & surfboard storage")
+  const byAlias = matches(false);
+  if (byAlias.length === 1) return byAlias[0];
+  const found = byAlias.length ? byAlias : matches(true);
+
+  return found.length === 1 ? found[0] : null;
+}
+
 export function rentalSuggestions(lang) {
   return lang === 'fr' ? FR : EN;
 }

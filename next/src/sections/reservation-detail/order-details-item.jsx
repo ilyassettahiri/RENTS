@@ -17,6 +17,9 @@ import { useTranslate } from 'src/locales/use-locales';
 
 import Scrollbar from 'src/components/scrollbar';
 
+
+const cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export function OrderDetailsItems({
   listing,
   total,
@@ -104,7 +107,11 @@ export function OrderDetailsItems({
 
             <ListItemText
               primary={listing.title}
-              secondary={`${listing.category ? `${listing.category} • ` : ''}${listing.city || ''}`}
+              // Saved as keys ("motorcycles", "airport-taxis", "tamraght"): "Motos • Tamraght"
+              secondary={[
+                listing.category && t(cap(listing.category.replace(/-/g, ' '))),
+                listing.city && cap(listing.city),
+              ].filter(Boolean).join(' • ')}
               primaryTypographyProps={{ typography: 'subtitle2' }}
               secondaryTypographyProps={{
                 component: 'span',

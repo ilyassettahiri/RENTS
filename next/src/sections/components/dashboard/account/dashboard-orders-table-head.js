@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types';
+
 import Box from '@mui/material/Box';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import TableHead from '@mui/material/TableHead';
 import TableCell from '@mui/material/TableCell';
 import TableSortLabel from '@mui/material/TableSortLabel';
+
+import { useTranslate } from 'src/locales/use-locales';
 
 import { visuallyHidden } from './utils';
 
@@ -14,22 +16,13 @@ export default function EcommerceAccountOrdersTableHead({
   order,
   onSort,
   orderBy,
-  rowCount,
   headCells,
-  numSelected,
-  onSelectAllRows,
 }) {
+  const { t } = useTranslate();
+
   return (
     <TableHead>
       <TableRow>
-        <TableCell padding="checkbox">
-          <Checkbox
-            indeterminate={numSelected > 0 && numSelected < rowCount}
-            checked={rowCount > 0 && numSelected === rowCount}
-            onChange={onSelectAllRows}
-          />
-        </TableCell>
-
         {headCells.map((headCell) => (
           <TableCell
             key={headCell.id}
@@ -46,7 +39,7 @@ export default function EcommerceAccountOrdersTableHead({
               {headCell.label}
               {orderBy === headCell.id ? (
                 <Box component="span" sx={visuallyHidden}>
-                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                  {order === 'desc' ? t('sorted descending') : t('sorted ascending')}
                 </Box>
               ) : null}
             </TableSortLabel>
@@ -59,10 +52,7 @@ export default function EcommerceAccountOrdersTableHead({
 
 EcommerceAccountOrdersTableHead.propTypes = {
   headCells: PropTypes.array,
-  numSelected: PropTypes.number,
-  onSelectAllRows: PropTypes.func,
   onSort: PropTypes.func,
   order: PropTypes.string,
   orderBy: PropTypes.string,
-  rowCount: PropTypes.number,
 };

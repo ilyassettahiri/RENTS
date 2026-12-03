@@ -83,7 +83,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
               {t('City')}
             </Box>
-            {customer.city}
+            {customer.city.charAt(0).toUpperCase() + customer.city.slice(1)}
           </Stack>
         )}
       </Stack>
@@ -173,7 +173,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
             color={chipColor}
             size="small"
             variant="soft"
-            sx={{ textTransform: 'capitalize', fontWeight: 'bold' }}
+            sx={{ fontWeight: 'bold' }}
           />
         }
       />

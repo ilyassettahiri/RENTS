@@ -15,6 +15,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { trackEvent } from 'src/utils/analytics';
+import { suggestionForTypedText } from 'src/utils/search-suggestions';
 import SearchIcon from 'src/assets/icons/SearchIcon';
 import Iconify from 'src/components/iconify';
 
@@ -71,9 +72,18 @@ export default function ServiceSearch({
   }, []);
 
   const onSubmit = () => {
-    const nonEmptySearchs = Object.keys(searchs).reduce((acc, key) => {
-      if (searchs[key]) {
-        acc[key] = searchs[key];
+    // Typed words that clearly mean one suggestion ("voiture", "planche de surf") search like
+    // picking it, instead of looking the words up in the mostly English listing texts.
+    const meant = !searchs.searchCategories
+      ? suggestionForTypedText(searchs.searchKeyword, Object.keys(keywordCategoryMap || {}))
+      : null;
+    const toSearch = meant
+      ? { ...searchs, searchKeyword: meant, searchCategories: keywordCategoryMap[meant] }
+      : searchs;
+
+    const nonEmptySearchs = Object.keys(toSearch).reduce((acc, key) => {
+      if (toSearch[key]) {
+        acc[key] = toSearch[key];
       }
       return acc;
     }, {});

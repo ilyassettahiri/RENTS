@@ -38,7 +38,6 @@ import { RouterLink } from 'src/routes/components';
 import { stableSort, getComparator } from '../components/dashboard/account/utils';
 import EcommerceAccountOrdersTableRow from '../components/dashboard/account/dashboard-orders-table-row';
 import EcommerceAccountOrdersTableHead from '../components/dashboard/account/dashboard-orders-table-head';
-import EcommerceAccountOrdersTableToolbar from '../components/dashboard/account/dashboard-orders-table-toolbar';
 
 // ⚡ Reservation statuses
 // Tabs group the real booking statuses. There was no tab for upcoming bookings (most of a
@@ -71,7 +70,6 @@ export default function DashboardReservationsPage() {
   const [tab, setTab] = useState('All');
   const [order, setOrder] = useState('desc');
   const [orderBy, setOrderBy] = useState('created_at');
-  const [selected, setSelected] = useState([]);
   const [page, setPage] = useState(0);
   const [dense, setDense] = useState(false);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -182,41 +180,6 @@ export default function DashboardReservationsPage() {
     [order, orderBy]
   );
 
-  const handleSelectAllRows = useCallback(
-    (event) => {
-      if (event.target.checked) {
-        const newSelected = filteredReservations.map((n) => n.id);
-        setSelected(newSelected);
-        return;
-      }
-      setSelected([]);
-    },
-    [filteredReservations]
-  );
-
-  const handleSelectRow = useCallback(
-    (id) => {
-      const selectedIndex = selected.indexOf(id);
-      let newSelected = [];
-
-      if (selectedIndex === -1) {
-        newSelected = newSelected.concat(selected, id);
-      } else if (selectedIndex === 0) {
-        newSelected = newSelected.concat(selected.slice(1));
-      } else if (selectedIndex === selected.length - 1) {
-        newSelected = newSelected.concat(selected.slice(0, -1));
-      } else if (selectedIndex > 0) {
-        newSelected = newSelected.concat(
-          selected.slice(0, selectedIndex),
-          selected.slice(selectedIndex + 1)
-        );
-      }
-
-      setSelected(newSelected);
-    },
-    [selected]
-  );
-
   const handleChangePage = useCallback((_, newPage) => {
     setPage(newPage);
   }, []);
@@ -278,8 +241,6 @@ export default function DashboardReservationsPage() {
         <EcommerceAccountOrdersTableRow
           key={row.id}
           row={row}
-          selected={selected.includes(row.id)}
-          onSelectRow={() => handleSelectRow(row.id)}
         />
       ));
   };
@@ -441,15 +402,6 @@ export default function DashboardReservationsPage() {
 
           <Divider />
 
-          {/* Selection Toolbar */}
-          {selected.length > 0 && (
-            <EcommerceAccountOrdersTableToolbar
-              rowCount={filteredReservations.length}
-              numSelected={selected.length}
-              onSelectAllRows={handleSelectAllRows}
-            />
-          )}
-
           {/* Reservations Table */}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <Scrollbar>
@@ -460,9 +412,6 @@ export default function DashboardReservationsPage() {
                   onSort={handleSort}
                   // column titles in the visitor's language (they were English on the French site)
                   headCells={TABLE_HEAD.map((head) => ({ ...head, label: t(head.label) }))}
-                  rowCount={filteredReservations.length}
-                  numSelected={selected.length}
-                  onSelectAllRows={handleSelectAllRows}
                 />
 
                 <TableBody>
@@ -509,6 +458,8 @@ export default function DashboardReservationsPage() {
               onPageChange={handleChangePage}
               rowsPerPageOptions={[5, 10, 25]}
               onRowsPerPageChange={handleChangeRowsPerPage}
+              labelRowsPerPage={t('Rows per page:')}
+              labelDisplayedRows={({ from, to, count }) => `${from}–${to} ${t('of')} ${count}`}
               sx={{ borderBottom: 'none' }}
             />
           </Box>
