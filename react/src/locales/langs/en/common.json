@@ -359,5 +359,6 @@
   "Optional": "Optional",
   "Used for rentals of 7 days or more. Leave empty if you have no weekly rate.": "Used for rentals of 7 days or more. Leave empty if you have no weekly rate.",
   "Used for rentals of 30 days or more. Leave empty if you have no monthly rate.": "Used for rentals of 30 days or more. Leave empty if you have no monthly rate.",
-  "Enter a price per day lower than the normal price, or leave it empty.": "Enter a price per day lower than the normal price, or leave it empty."
+  "Enter a price per day lower than the normal price, or leave it empty.": "Enter a price per day lower than the normal price, or leave it empty.",
+  "Leave empty for {{total}} MAD ({{days}} days)": "Leave empty for {{total}} MAD ({{days}} days)"
 }

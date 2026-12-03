@@ -19,6 +19,7 @@ import FormField from "admin/components/FormField";
 import { toast } from "components/snackbar";
 import CrudService from "services/cruds-service";
 import { withBookingTime } from "utils/booking-time";
+import { rentalQuote } from "utils/rental-total";
 
 // "New Reservation": the seller records a booking themselves (walk-in, phone, WhatsApp).
 // This page used to be empty. It posts to seller-reservations, which applies the same
@@ -67,7 +68,15 @@ function CreateReservation() {
   const listings = useMemo(
     () =>
       (listingsData?.data || [])
-        .map((l) => ({ id: l.id, title: l.attributes?.title, price: Number(l.attributes?.price) || 0, status: l.attributes?.status }))
+        .map((l) => ({
+          id: l.id,
+          title: l.attributes?.title,
+          price: Number(l.attributes?.price) || 0,
+          per: l.attributes?.per,
+          weekly_price: l.attributes?.weekly_price,
+          monthly_price: l.attributes?.monthly_price,
+          status: l.attributes?.status,
+        }))
         .filter((l) => l.status !== "inactive"),
     [listingsData]
   );
@@ -156,7 +165,9 @@ function CreateReservation() {
   }, [bookingsData, form.listing_id, form.reservationstart, form.reservationsend, listings]); // eslint-disable-line react-hooks/exhaustive-deps
   const fmtDate = (iso) =>
     new Date(iso).toLocaleString(undefined, withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
-  const suggestedTotal = listing && nbDays ? listing.price * nbDays : 0;
+  // Same total the server saves when "Total" is left empty (weekly / monthly prices, per week...)
+  const quote = listing && nbDays ? rentalQuote(listing, nbDays) : null;
+  const suggestedTotal = quote ? quote.total : 0;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -380,7 +391,9 @@ function CreateReservation() {
               />
               <SoftTypography variant="caption" color="text">
                 {suggestedTotal
-                  ? t("Leave empty for {{days}} days × {{price}} MAD = {{total}} MAD", { days: nbDays, price: listing.price, total: suggestedTotal })
+                  ? quote && quote.total !== Math.round(nbDays * listing.price * 100) / 100
+                    ? t("Leave empty for {{total}} MAD ({{days}} days)", { days: nbDays, total: suggestedTotal })
+                    : t("Leave empty for {{days}} days × {{price}} MAD = {{total}} MAD", { days: nbDays, price: listing.price, total: suggestedTotal })
                   : t("Leave empty to use the listing's daily price")}
               </SoftTypography>
               {fieldError("total")}

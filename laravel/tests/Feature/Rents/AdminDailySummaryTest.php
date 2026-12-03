@@ -66,8 +66,8 @@ class AdminDailySummaryTest extends RentsTestCase
 
         $this->artisan('admin:daily-summary')->assertSuccessful();
 
-        Mail::assertQueued(AdminDailySummaryMail::class, fn ($m) => $m->hasTo('summary-admin@test.local') && str_contains($m->render(), 'Summary Waiting Store'));
-        Mail::assertNotQueued(AdminDailySummaryMail::class, fn ($m) => $m->hasTo('summary-seller@test.local'));
+        Mail::assertSent(AdminDailySummaryMail::class, fn ($m) => $m->hasTo('summary-admin@test.local') && str_contains($m->render(), 'Summary Waiting Store'));
+        Mail::assertNotSent(AdminDailySummaryMail::class, fn ($m) => $m->hasTo('summary-seller@test.local'));
     }
 
     public function test_nothing_is_sent_when_switched_off(): void
@@ -79,6 +79,7 @@ class AdminDailySummaryTest extends RentsTestCase
 
         $this->artisan('admin:daily-summary')->assertSuccessful();
         Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_a_quiet_day_has_no_content(): void
@@ -106,5 +107,23 @@ class AdminDailySummaryTest extends RentsTestCase
         $row = collect($s['action']['documents'])->firstWhere('id', $store->id);
         $this->assertSame(1, $row['documents']);
         $this->assertTrue($s['has_content']);
+    }
+
+    public function test_failed_emails_are_reported(): void
+    {
+        $day = $this->quietDay()->subMonths(2);
+        foreach (['App\\Mail\\ReservationConfirmationMail', 'App\\Mail\\ReservationConfirmationMail', 'App\\Mail\\NewBookingSellerMail'] as $i => $job) {
+            DB::table('failed_jobs')->insert(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'connection' => 'redis', 'queue' => 'default',
+                'payload' => json_encode(['displayName' => $job]), 'exception' => 'Mailgun 401', 'failed_at' => $day->copy()->setTime(9, $i)]);
+        }
+
+        $s = AdminDailySummary::build($day);
+
+        $this->assertSame(3, $s['system']['failed_total']);
+        $this->assertSame(['job' => 'ReservationConfirmationMail', 'count' => 2], $s['system']['failed_jobs'][0]);
+        $this->assertTrue($s['has_content']);
+        $html = (new AdminDailySummaryMail($s, 'fr'))->render();
+        $this->assertStringContainsString('ReservationConfirmationMail × 2', $html);
+        $this->assertStringContainsString('queue:retry all', $html);
     }
 }

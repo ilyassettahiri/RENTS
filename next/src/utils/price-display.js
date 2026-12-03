@@ -91,8 +91,14 @@ export function dailyRateFor(attributes = {}, days = 1) {
 }
 
 // Total before any discount code: once for per-booking units, else days x rate for that length
+// Prices per week / month / year: started weeks, months, years (same rule as the API). They were
+// multiplied by the number of days, so a 3,000 MAD-per-week villa for 7 days showed 21,000 MAD.
+const DAYS_PER_UNIT = { week: 7, month: 30, year: 365 };
+
 export function rentalTotal(attributes = {}, days = 1) {
   if (isPerBooking(attributes.per)) return Number(attributes.price) || 0;
   const d = Math.max(1, days);
+  const unitDays = DAYS_PER_UNIT[String(attributes.per || '').trim().toLowerCase()];
+  if (unitDays) return Math.ceil(d / unitDays) * (Number(attributes.price) || 0);
   return Math.round(d * dailyRateFor(attributes, d).rate * 100) / 100;
 }

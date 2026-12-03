@@ -161,6 +161,11 @@ class ListingController extends JsonApiController
                         'city' => $listing->city,
 
                         'price' => $listing->price,
+                        // price unit and weekly / monthly prices: the manual booking form shows the
+                        // same total the server will save (Listing::rentalTotal)
+                        'per' => $listing->per,
+                        'weekly_price' => $listing->weekly_price,
+                        'monthly_price' => $listing->monthly_price,
                         'status' => $listing->status,
                         'picture' => $listing->picture,
                         'user_id' => $listing->user_id,

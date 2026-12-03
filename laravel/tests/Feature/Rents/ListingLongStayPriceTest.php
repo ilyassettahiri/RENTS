@@ -122,4 +122,16 @@ class ListingLongStayPriceTest extends RentsTestCase
         $this->assertNull($row->weekly_price, 'above the new price: cleared');
         $this->assertEquals(165, (float) $row->monthly_price);
     }
+
+    public function test_prices_per_week_or_month_count_started_weeks_and_months(): void
+    {
+        $week = $this->listing(['per' => 'Week', 'price' => 3000, 'weekly_price' => null, 'monthly_price' => null]);
+        $this->assertSame(3000.0, $week->rentalTotal(7));
+        $this->assertSame(6000.0, $week->rentalTotal(8));
+        $this->assertSame(3000.0, $week->rentalTotal(2), 'one started week');
+
+        $month = $this->listing(['per' => 'Month', 'price' => 2500, 'weekly_price' => null, 'monthly_price' => null]);
+        $this->assertSame(2500.0, $month->rentalTotal(30));
+        $this->assertSame(5000.0, $month->rentalTotal(45));
+    }
 }

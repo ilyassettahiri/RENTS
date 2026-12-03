@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 
 /**
  * Morning email to the rents.ma team (super-admins): what needs action now, what happened
@@ -21,6 +22,9 @@ class AdminDailySummary extends Command
     protected $signature = 'admin:daily-summary {--date= : the day to summarise (YYYY-MM-DD), yesterday by default} {--dry-run : show the numbers, send nothing}';
 
     protected $description = 'Email the daily summary of rents.ma to super-admins';
+
+    /** Emails / tasks still waiting in the queue at summary time from which it looks stuck */
+    public const QUEUE_STUCK_AT = 20;
 
     public function handle(): int
     {
@@ -43,7 +47,8 @@ class AdminDailySummary extends Command
 
         $admins = User::role('super-admin')->whereNotNull('email')->get();
         foreach ($admins as $admin) {
-            Mail::to($admin->email)->send(new AdminDailySummaryMail($summary, $admin->sellerLocale() === 'en' ? 'en' : 'fr'));
+            // Sent now, not through the queue: it must arrive even when the queue worker is down
+            Mail::to($admin->email)->sendNow(new AdminDailySummaryMail($summary, $admin->sellerLocale() === 'en' ? 'en' : 'fr'));
         }
         $this->info("Sent to {$admins->count()} super-admin(s).");
         return self::SUCCESS;
@@ -121,15 +126,42 @@ class AdminDailySummary extends Command
             'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),
             'ending' => $ending, 'overdue' => $overdue, 'hidden' => $hidden, 'low_reviews' => $lowReviews,
         ];
+        // Emails and background tasks that failed (2026-12-03): booking confirmations, reminders...
+        // are sent by the queue; when Mailgun or the worker failed, nobody knew.
+        $failedJobs = collect();
+        try {
+            $failedJobs = DB::table('failed_jobs')->whereBetween('failed_at', [$from, $to])->get(['payload'])
+                ->map(fn ($j) => class_basename((string) (json_decode($j->payload, true)['displayName'] ?? 'Unknown')))
+                ->countBy()->sortDesc();
+        } catch (\Throwable $e) {
+            // no failed_jobs table: nothing to report
+        }
+        $waiting = 0;
+        try {
+            $waiting = (int) Queue::size();
+        } catch (\Throwable $e) {
+            // queue not reachable: reported as unknown (-1)
+            $waiting = -1;
+        }
+        $system = [
+            'failed_jobs' => $failedJobs->map(fn ($n, $name) => ['job' => $name, 'count' => (int) $n])->values()->all(),
+            'failed_total' => (int) $failedJobs->sum(),
+            // still waiting in the queue at summary time: a high number means the worker is stuck
+            'queue_waiting' => $waiting,
+            'queue_stuck' => $waiting < 0 || $waiting >= self::QUEUE_STUCK_AT,
+        ];
+
         $hasContent = collect($action)->contains(fn ($v) => count($v) > 0)
             || collect($yesterday)->contains(fn ($v) => $v > 0)
-            || $failed || $blocked > 0;
+            || $failed || $blocked > 0
+            || $system['failed_total'] > 0 || $system['queue_stuck'];
 
         return [
             'day' => $from->toDateString(),
             'action' => $action,
             'yesterday' => $yesterday,
             'security' => ['failed' => $failed, 'blocked' => $blocked],
+            'system' => $system,
             'has_content' => $hasContent,
         ];
     }

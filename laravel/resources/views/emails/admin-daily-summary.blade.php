@@ -167,6 +167,22 @@
             <p class="muted"><a href="{{ $admin }}/activity/">{{ $tr('See the activity', "Voir l'activité") }}</a></p>
             @endif
 
+            @php($sys = $summary['system'] ?? ['failed_jobs' => [], 'failed_total' => 0, 'queue_waiting' => 0, 'queue_stuck' => false])
+            @if($sys['failed_total'] || $sys['queue_stuck'])
+            <div class="section">{{ $tr('Emails and background tasks', 'E-mails et tâches automatiques') }}</div>
+            @if($sys['failed_total'])
+                <div class="item">{{ $sys['failed_total'] }} {{ $tr('failed (not sent):', 'en échec (non envoyés) :') }}
+                    @foreach($sys['failed_jobs'] as $j){{ $loop->first ? '' : ', ' }}{{ $j['job'] }} × {{ $j['count'] }}@endforeach
+                </div>
+            @endif
+            @if($sys['queue_stuck'])
+                <div class="item">{{ $sys['queue_waiting'] < 0
+                    ? $tr('The queue could not be reached: emails may not be going out.', "La file d'attente est injoignable : les e-mails ne partent peut-être pas.")
+                    : $sys['queue_waiting'] . ' ' . $tr('emails or tasks still waiting: the queue worker may be stopped.', "e-mails ou tâches encore en attente : le traitement de la file est peut-être arrêté.") }}</div>
+            @endif
+            <p class="muted">{{ $tr('On the server: php artisan queue:failed to see them, php artisan queue:retry all to send them again.', 'Sur le serveur : php artisan queue:failed pour les voir, php artisan queue:retry all pour les renvoyer.') }}</p>
+            @endif
+
             <div class="btn-wrapper"><a href="{{ $admin }}/" class="btn">{{ $tr('Open the dashboard', 'Ouvrir le tableau de bord') }}</a></div>
         </div>
         <div class="footer">

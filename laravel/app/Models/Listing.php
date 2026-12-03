@@ -52,6 +52,9 @@ class Listing extends Model
     public const MONTHLY_FROM_DAYS = 30;
     public const LONG_STAY_UNITS = ['day', 'night', ''];
 
+    /** Prices per week / month / year are counted in started weeks, months, years (rentalTotal). */
+    public const DAYS_PER_UNIT = ['week' => 7, 'month' => 30, 'year' => 365];
+
     /** Weekly / monthly prices apply to this listing's unit (per day or per night). */
     public function supportsLongStayPrices(): bool
     {
@@ -93,6 +96,13 @@ class Listing extends Model
             return (float) $this->price;
         }
         $days = max(1, $days);
+
+        // Prices per week / month / year: started weeks / months / years. They were multiplied by
+        // the number of days, so a 3,000 MAD-per-week villa booked for 7 days came to 21,000 MAD.
+        $per = strtolower(trim((string) $this->per));
+        if (isset(self::DAYS_PER_UNIT[$per])) {
+            return round((int) ceil($days / self::DAYS_PER_UNIT[$per]) * (float) $this->price, 2);
+        }
 
         return round($days * $this->dailyRateFor($days), 2);
     }
