@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Models\Listing;
+use App\Models\Onlinestore;
+use App\Support\StoreVerification;
 use Illuminate\Console\Command;
 
 /**
@@ -20,18 +22,25 @@ class FixRentsDefaultsOnListings extends Command
     {
         $fix = (bool) $this->option('fix');
         $rows = [];
-        $skipped = 0;
+        $own = 0;        // rents.ma's own free stores: their listings rightly use rents.ma's details
+        $stuck = [];     // company listings with no phone/address of their own to use, per store
 
         Listing::withoutGlobalScopes()
             ->where(fn ($q) => $q->where('phone', 'like', '%' . Listing::RENTS_PHONE_DIGITS . '%')
                 ->orWhere('phone', 'like', '%673 044 836%')
                 ->orWhere('address', Listing::OLD_DEFAULT_ADDRESS))
             ->orderBy('id')
-            ->each(function (Listing $listing) use ($fix, &$rows, &$skipped) {
+            ->each(function (Listing $listing) use ($fix, &$rows, &$own, &$stuck) {
                 $before = ['phone' => $listing->phone, 'address' => $listing->address];
                 $changed = $listing->replaceRentsDefaults();
                 if (!$changed) {
-                    $skipped++; // rents.ma's own store, or no company details to use
+                    $store = $listing->onlinestore_id ? Onlinestore::withoutGlobalScopes()->find($listing->onlinestore_id) : null;
+                    if ($store && StoreVerification::exempt($store)) {
+                        $own++;
+                    } else {
+                        $key = $store ? "#{$store->id} {$store->name}" : "no store (user #{$listing->user_id})";
+                        $stuck[$key] = ($stuck[$key] ?? 0) + 1;
+                    }
 
                     return;
                 }
@@ -48,7 +57,12 @@ class FixRentsDefaultsOnListings extends Command
         if ($rows) {
             $this->table(['listing', 'store', 'fields', 'phone', 'address'], $rows);
         }
-        $this->info(($fix ? 'Corrected' : 'Would correct') . ': ' . count($rows) . " listing(s). Left as they are (rents.ma's own stores or nothing to use): {$skipped}.");
+        $this->info(($fix ? 'Corrected' : 'Would correct') . ': ' . count($rows) . ' listing(s).');
+        $this->line("rents.ma's own stores (left as they are, correctly): {$own} listing(s).");
+        if ($stuck) {
+            $this->warn('Company listings still showing rents.ma\'s details, because the company has no phone or address of its own on file: ' . array_sum($stuck) . '. Add them to the store, then run this again:');
+            $this->table(['store', 'listings'], collect($stuck)->map(fn ($n, $k) => [$k, $n])->values()->all());
+        }
         if (!$fix && $rows) {
             $this->line('Run again with --fix to save these changes.');
         }

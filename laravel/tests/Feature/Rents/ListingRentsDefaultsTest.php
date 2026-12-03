@@ -103,4 +103,14 @@ class ListingRentsDefaultsTest extends RentsTestCase
         $this->assertSame('105 Av. Hassan II, Agadir', $company->fresh()->address);
         $this->assertSame('+212673044836', $own->fresh()->phone);
     }
+
+    public function test_command_names_companies_with_nothing_to_use(): void
+    {
+        $l = $this->companyListing(['phone' => null, 'address' => null, 'name' => 'Empty Phone Co']);
+        \Illuminate\Support\Facades\DB::table('listings')->where('id', $l->id)->update(['phone' => '+212673044836']);
+
+        $this->artisan('listings:fix-rents-defaults')
+            ->expectsOutputToContain('no phone or address of its own')
+            ->assertSuccessful();
+    }
 }
