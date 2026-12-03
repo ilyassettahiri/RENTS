@@ -14,6 +14,10 @@ export function i18nOptions(lng = fallbackLng, ns = defaultNS) {
     defaultNS,
     fallbackNS: defaultNS,
     supportedLngs: languages,
+    // The keys are the English sentences themselves: "Price:" was read as namespace "Price" with an
+    // empty key and showed nothing (filter chips "Price:", "Rating:"). No page uses "ns:key".
+    nsSeparator: false,
+    keySeparator: false,
   };
 }
 

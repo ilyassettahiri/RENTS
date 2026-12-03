@@ -112,7 +112,7 @@ function Header({ profileImage, backgroundImage, onProfileImageChange, onBackgro
             >
               <img
                 src={profilePreview}
-                alt="profile-image"
+                alt=""
                 style={{
                   width: 70,
                   height: 70,

@@ -52,6 +52,9 @@ export default function GettingStarted() {
   if (dismissed || !storeOk || !listingsOk || !bookingsOk) return null;
 
   const store = (Array.isArray(storeData?.data) ? storeData.data[0] : storeData?.data)?.attributes || {};
+  // A new company has no store yet: the first step creates it (it opened the store page, which
+  // failed with "This page could not be loaded"). The verification step appears once it exists.
+  const hasStore = Boolean((Array.isArray(storeData?.data) ? storeData.data[0] : storeData?.data)?.id);
   const listings = listingsData?.data || [];
   const bookings = bookingsData?.data || [];
   // listings that still need photos (from the tips); without tips data, this step is skipped
@@ -66,11 +69,13 @@ export default function GettingStarted() {
   const steps = [
     {
       key: "store",
-      done: Boolean(store.phone && (store.address || store.city)),
-      title: t("Complete your store details"),
-      hint: t("Phone and address appear on your store page, rental slips and WhatsApp messages."),
-      action: t("Open my store"),
-      to: "/store/detail-store",
+      done: hasStore && Boolean(store.phone && (store.address || store.city)),
+      title: hasStore ? t("Complete your store details") : t("Create your store"),
+      hint: hasStore
+        ? t("Phone and address appear on your store page, rental slips and WhatsApp messages.")
+        : t("Your company name, phone and address. Then you send your company documents for verification."),
+      action: hasStore ? t("Open my store") : t("Create my store"),
+      to: hasStore ? "/store/detail-store" : "/store/create-store",
     },
     ...(verification
       ? [

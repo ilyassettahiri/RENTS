@@ -42,6 +42,8 @@ class Kernel extends HttpKernel
             // \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            // French or English messages, as the site / portal asks (X-Locale)
+            \App\Http\Middleware\SetRequestLocale::class,
         ],
     ];
 

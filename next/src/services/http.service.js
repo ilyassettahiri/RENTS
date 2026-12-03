@@ -22,6 +22,11 @@ export class HttpService {
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
+        // The API's messages (form errors) in the page language: they were always English.
+        // Pages live under /fr/... and /en/...; on the server there is no page, so English.
+        if (typeof window !== 'undefined') {
+          config.headers['X-Locale'] = window.location.pathname.startsWith('/fr') ? 'fr' : 'en';
+        }
         return config;
       },
       (error) => Promise.reject(error)

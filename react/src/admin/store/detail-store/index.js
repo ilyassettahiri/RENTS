@@ -84,6 +84,10 @@ export {
 };
 
 
+// Short summary for Google from the description, when the company leaves the field empty
+const summaryFrom = (html) =>
+  String(html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 155);
+
 function DetailStore() {
 
 
@@ -181,6 +185,12 @@ function DetailStore() {
 
   // Use useEffect to set store details when storeData is fetched
   useEffect(() => {
+    // No store yet (a new company): this page edits one, so create it first. It crashed with
+    // "This page could not be loaded".
+    if (storeData && !storeData.data?.[0]) {
+      navigate("/store/create-store", { replace: true });
+      return;
+    }
     if (storeData) {
       const storeAttributes = storeData.data[0].attributes;
       const storeId = storeData.data[0].id;
@@ -232,7 +242,7 @@ function DetailStore() {
 
       setStoreId(storeId);
     }
-  }, [storeData]);
+  }, [storeData, navigate]);
 
   // Memoize the fetched data to prevent unnecessary re-renders
   const memoizedStoreData = useMemo(() => storeData, [storeData]);
@@ -661,7 +671,7 @@ function DetailStore() {
           type: 'stores',
           attributes: {
             name: name.text,
-            seo: seo.text,
+            seo: String(seo.text || "").trim() || summaryFrom(description.text),
             category: selectedCategory.value,
             phone: phone.text,
             email: email.text,
@@ -1090,8 +1100,8 @@ function DetailStore() {
 
                               <FormField
                                     type="text"
-                                    placeholder={t("Eg: apartment for rent...")}
-                                    label={`${t("Meta Description")} (${t("optional")})`}
+                                    placeholder={t("Eg: Scooter and surf car rental in Tamraght, with surf racks and delivery.")}
+                                    label={t("Short summary for Google (optional)")}
                                     required={false}
                                     name="seo"
                                     value={seo.text}

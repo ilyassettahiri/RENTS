@@ -50,6 +50,11 @@ i18n
     },
     lng: savedLang,
     fallbackLng: 'en', // Fallback language
+    // The keys are the English sentences themselves. By default i18next reads "a: b" as namespace
+    // "a" + key "b" (and "a.b" as nested keys), so the 116 sentences with a colon showed in English,
+    // cut at the colon ("we check them, then approve your store..."), in both languages.
+    nsSeparator: false,
+    keySeparator: false,
     debug: process.env.NODE_ENV === 'development', // logs only while developing (not for sellers)
     interpolation: {
       escapeValue: false, // React already does escaping

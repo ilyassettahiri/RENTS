@@ -10,9 +10,11 @@ import MDEditorRoot from "components/MDEditor/MDEditorRoot";
 
 
 import { useSoftUIController } from "context";
+import { useTranslation } from "react-i18next";
 
 function MDEditor(props) {
   const quillRef = useRef(null);
+  const { t } = useTranslation();
 
   const [controller] = useSoftUIController();
   const { darkMode } = controller;
@@ -30,7 +32,7 @@ function MDEditor(props) {
 
   return (
     <MDEditorRoot ownerState={{ darkMode }}>
-      <ReactQuill theme="snow" placeholder="Write something..."  {...props} 
+      <ReactQuill theme="snow" placeholder={t("Write something...")}  {...props} 
 
       ref={quillRef}
       

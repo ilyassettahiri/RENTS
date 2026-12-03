@@ -1,6 +1,7 @@
 /* eslint-disable import/no-named-as-default, class-methods-use-this */
 import Axios from 'axios';
 import Cookies from 'js-cookie';
+import i18next from 'i18next';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
@@ -17,6 +18,8 @@ export class HttpService {
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
+        // The API's messages (form errors) in the portal language: they were always English
+        config.headers['X-Locale'] = String(i18next.language || '').startsWith('fr') ? 'fr' : 'en';
         return config;
       },
       (error) => Promise.reject(error)

@@ -44,6 +44,10 @@ export const VelosIcon = `${imagePath}/categories/Velos.svg`;
 const URL_PATTERN = /(https?:\/\/[^\s]+)/i;
 const IMG_PATTERN = /<img\b[^>]*>/i;
 
+// Short summary for Google from the description, when the company leaves the field empty
+const summaryFrom = (html) =>
+  String(html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 155);
+
 function CreateStore() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -231,7 +235,8 @@ function CreateStore() {
 
     const formErrors = {
       name: validateField("Store Name", formValues.name),
-      seo: validateField("Seo", formValues.seo),
+      // optional ("Meta Description" was required, a word most companies do not know)
+      seo: String(formValues.seo || "").trim() ? validateField("Seo", formValues.seo) : "",
       category: formValues.category ? "" : t("A category must be selected."),
       phone: validateField("Phone", formValues.phone),
       email: validateField("Email", formValues.email),
@@ -301,7 +306,7 @@ function CreateStore() {
     const formData = new FormData();
     formData.append("data[attributes][name]", formValues.name);
     formData.append("data[attributes][category]", formValues.category);
-    formData.append("data[attributes][seo]", formValues.seo);
+    formData.append("data[attributes][seo]", String(formValues.seo || "").trim() || summaryFrom(formValues.description));
     formData.append("data[attributes][phone]", cleanPhone);
     formData.append("data[attributes][email]", formValues.email);
     formData.append("data[attributes][description]", formValues.description);
@@ -542,8 +547,9 @@ function CreateStore() {
             <SoftBox p={3}>
               <FormField
                 type="text"
-                placeholder={t("Eg: apartment for rent...")}
-                label={t("Meta Description")}
+                placeholder={t("Eg: Scooter and surf car rental in Tamraght, with surf racks and delivery.")}
+                label={t("Short summary for Google (optional)")}
+                required={false}
                 name="seo"
                 value={formValues.seo}
                 onChange={handleInputChange}
