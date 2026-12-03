@@ -52,7 +52,8 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
   };
 
   // Combine full address string
-  const formattedAddress = [renter.address, renter.city, renter.zip, renter.country]
+  const city = renter.city ? renter.city.charAt(0).toUpperCase() + renter.city.slice(1) : "";
+  const formattedAddress = [renter.address, city, renter.zip, renter.country]
     .filter(Boolean)
     .join(', ');
 
@@ -173,7 +174,8 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
             {t('Gender')}
           </SoftTypography>
           <SoftTypography variant="body2" fontWeight="medium" textTransform="capitalize">
-            {renter.gender ? t(renter.gender) : t('N/A')}
+            {/* stored as "male" / "female"; the translations are keyed "Male" / "Female" */}
+            {renter.gender ? t(renter.gender.charAt(0).toUpperCase() + renter.gender.slice(1)) : t('N/A')}
           </SoftTypography>
       </SoftBox>
 

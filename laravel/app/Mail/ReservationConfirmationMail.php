@@ -29,7 +29,7 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
         // Automatically load the associated listing if not explicitly provided
         $this->listing = $listing ?? $reservation->listing;
         // French for Moroccan, French, Belgian... customers (same rule as the review request)
-        $this->lang = ReviewRequestMail::languageFor($reservation->nationality);
+        $this->lang = ReviewRequestMail::languageForReservation($reservation);
     }
 
     /**

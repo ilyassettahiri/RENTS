@@ -23,8 +23,8 @@ class WelcomeMail extends Mailable implements ShouldQueue
     public function __construct(User $user)
     {
         $this->user = $user;
-        // French for Moroccan, French, Belgian... customers (same rule as the other customer emails)
-        $this->lang = ReviewRequestMail::languageFor($user->nationality);
+        // The language the account chose, else French for Moroccan, French, Belgian... customers
+        $this->lang = $user->preferredLocale();
     }
 
     /**

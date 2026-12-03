@@ -26,7 +26,15 @@ export default function CurrencyPopover({ sx }) {
         onClick={(e) => setAnchorEl(e.currentTarget)}
         aria-label={t('currencyChoice')}
         title={t('currencyChoice')}
-        sx={{ minWidth: 0, px: 1, fontWeight: 700, ...sx }}
+        sx={{
+          minWidth: 0,
+          px: 1,
+          fontWeight: 700,
+          // 44px tap area on phones without changing the look (the button is about 26x30px),
+          // like the language and account buttons next to it
+          '&::after': { content: '""', position: 'absolute', inset: '-7px -8px' },
+          ...sx,
+        }}
       >
         {CURRENCIES[currency].symbol}
       </Button>

@@ -24,7 +24,7 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
     public function __construct(Reservation $reservation)
     {
         $this->reservation = $reservation;
-        $this->lang = self::languageFor($reservation->nationality);
+        $this->lang = self::languageForReservation($reservation);
         // One-tap link: a review page for this booking that needs no sign-in (guests' accounts have a
         // password they never saw, so the listing page's sign-in-first form got no reviews)
         $this->reviewUrl = \App\Support\ReviewInvite::url($reservation, $this->lang);
@@ -32,6 +32,15 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
 
     // French for Moroccan, French, Belgian... customers; English otherwise (same rule as the
     // dashboard's WhatsApp messages)
+    // Language of a customer's booking emails: the site language they booked in (fr / en, saved
+    // since 2026-12-06), else the nationality rule below for older bookings.
+    public static function languageForReservation(Reservation $reservation): string
+    {
+        $locale = strtolower(trim((string) ($reservation->locale ?? '')));
+
+        return in_array($locale, ['fr', 'en'], true) ? $locale : self::languageFor($reservation->nationality);
+    }
+
     public static function languageFor(?string $nationality): string
     {
         return preg_match('/^(ma|fr|be|lu|mc|sn|ci|tn|dz|morocc|maroc|france|belg)/i', trim((string) $nationality)) ? 'fr' : 'en';

@@ -248,6 +248,8 @@ export default function CheckoutView({ params }) {
       if (formData.discountCode) {
         payload.append('discount_code', formData.discountCode);
       }
+      // The customer's emails are sent in the language of the site they booked on
+      payload.append('locale', currentLang.value === 'fr' ? 'fr' : 'en');
 
       const response = await CrudService.createReservationFront(payload, category, url);
       const checkout_id = response.data.attributes.checkout_id;

@@ -348,6 +348,8 @@ class ReservationFrontController extends Controller
             'reservationstart' => 'required|date',
             'reservationsend'  => 'required|date|after:reservationstart',
             'discount_code'    => 'nullable|string|max:50',
+            // Language of the site the customer booked on: their emails are sent in it
+            'locale'           => 'nullable|string|in:fr,en',
         ]);
 
         // Found even when paused, so the customer gets a clear "unavailable" answer.
@@ -501,6 +503,7 @@ class ReservationFrontController extends Controller
             'gender'           => $validatedData['gender'] ?? null,
             'age'              => $validatedData['age'],
             'nationality'      => $validatedData['nationality'],
+            'locale'           => $validatedData['locale'] ?? null,
 
             'persons'          => $validatedData['guests'],
 

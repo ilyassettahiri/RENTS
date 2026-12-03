@@ -470,7 +470,7 @@ export default function DetailCustomer() {
                         {t("Gender")}
                       </SoftTypography>
                       <SoftTypography variant="body2" fontWeight="medium" textTransform="capitalize">
-                        {attrs.gender}
+                        {t(attrs.gender.charAt(0).toUpperCase() + attrs.gender.slice(1))}
                       </SoftTypography>
                     </Grid>
                   )}

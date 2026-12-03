@@ -27,7 +27,7 @@ class ReservationCancelledMail extends Mailable implements ShouldQueue
         $this->reservation = $reservation;
         $this->reason = $reason;
         // French for Moroccan, French, Belgian... customers (same rule as the other customer emails)
-        $this->lang = ReviewRequestMail::languageFor($reservation->nationality);
+        $this->lang = ReviewRequestMail::languageForReservation($reservation);
     }
 
     /**

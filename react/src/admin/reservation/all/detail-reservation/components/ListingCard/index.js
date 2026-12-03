@@ -52,7 +52,7 @@ function ListingCard({ title, picture, category, city, price, currency }) {
             <SoftBox display="flex" alignItems="center" gap={2}>
               {city && (
                 <SoftTypography variant="button" color="text" fontWeight="medium">
-                  📍 {city}
+                  📍 {/* stored lowercase ("marrakech") */}{city.charAt(0).toUpperCase() + city.slice(1)}
                 </SoftTypography>
               )}
 
