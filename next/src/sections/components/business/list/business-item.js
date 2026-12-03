@@ -22,12 +22,12 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useFavorite } from 'src/context/favorites';
 
-import { waLink } from 'src/utils/whatsapp';
+import { waLink, hasPhone } from 'src/utils/whatsapp';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
+import { useFavorite } from 'src/context/favorites';
 import { useTranslate } from 'src/locales/use-locales';
 
 import Image from 'src/components/image';
@@ -315,31 +315,35 @@ export default function BusinessItem({ business, vertical, favorites = [], onFav
 
             {/* Direct Contact Buttons */}
             <Stack direction="row" alignItems="center" spacing={1} flexShrink={0}>
-              <StyledIconButton aria-label={t('Call store')} onClick={handleOpenCall}>
-                <Iconify
-                  icon="solar:phone-calling-bold-duotone"
-                  width={20}
-                  sx={{ color: opencall ? 'primary.main' : 'text.primary' }}
-                />
-              </StyledIconButton>
+              {hasPhone(phone) && (
+                <StyledIconButton aria-label={t('Call store')} onClick={handleOpenCall}>
+                  <Iconify
+                    icon="solar:phone-calling-bold-duotone"
+                    width={20}
+                    sx={{ color: opencall ? 'primary.main' : 'text.primary' }}
+                  />
+                </StyledIconButton>
+              )}
 
               {/* Shared WhatsApp helper: international digits-only number and the message in the
                   visitor's language (it used the raw phone and an English message), as a real link */}
-              <StyledIconButton
-                aria-label={t('WhatsApp store')}
-                component="a"
-                href={waLink({
-                  phone,
-                  lang: currentLang.value,
-                  kind: 'store',
-                  name,
-                  url: `https://rents.ma${paths.eCommerce.stores}/${url}`,
-                })}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Iconify icon="logos:whatsapp-icon" width={18} />
-              </StyledIconButton>
+              {hasPhone(phone) && (
+                <StyledIconButton
+                  aria-label={t('WhatsApp store')}
+                  component="a"
+                  href={waLink({
+                    phone,
+                    lang: currentLang.value,
+                    kind: 'store',
+                    name,
+                    url: `https://rents.ma${paths.eCommerce.stores}/${url}`,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Iconify icon="logos:whatsapp-icon" width={18} />
+                </StyledIconButton>
+              )}
             </Stack>
           </Stack>
         </Stack>

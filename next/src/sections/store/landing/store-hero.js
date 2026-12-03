@@ -8,12 +8,12 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useFavorite } from 'src/context/favorites';
 
-import { waLink } from 'src/utils/whatsapp';
+import { waLink, hasPhone } from 'src/utils/whatsapp';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 
+import { useFavorite } from 'src/context/favorites';
 import { useTranslate } from 'src/locales/use-locales';
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import StarFilledIcon from 'src/assets/icons/StarFilledIcon';
@@ -184,27 +184,31 @@ export default function StoreHero({ StoreData }) {
 
               {/* Actions */}
               <div className={styles.toolbar} ref={toolbarRef}>
-                <button
-                  type="button"
-                  className={`${styles.action} ${panel === 'call' ? styles.actionActive : ''}`}
-                  onClick={() => toggle('call')}
-                  aria-label={t('Call Seller')}
-                  title={t('Call Seller')}
-                  aria-expanded={panel === 'call'}
-                >
-                  <BundleIcon icon="solar:phone-calling-bold-duotone" size={22} />
-                </button>
+                {hasPhone(phone) && (
+                  <button
+                    type="button"
+                    className={`${styles.action} ${panel === 'call' ? styles.actionActive : ''}`}
+                    onClick={() => toggle('call')}
+                    aria-label={t('Call Seller')}
+                    title={t('Call Seller')}
+                    aria-expanded={panel === 'call'}
+                  >
+                    <BundleIcon icon="solar:phone-calling-bold-duotone" size={22} />
+                  </button>
+                )}
 
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.action} ${styles.whatsapp}`}
-                  aria-label={t('WhatsApp store')}
-                  title="WhatsApp"
-                >
-                  <BundleIcon icon="ic:baseline-whatsapp" size={22} />
-                </a>
+                {whatsappHref && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${styles.action} ${styles.whatsapp}`}
+                    aria-label={t('WhatsApp store')}
+                    title="WhatsApp"
+                  >
+                    <BundleIcon icon="ic:baseline-whatsapp" size={22} />
+                  </a>
+                )}
 
                 <button
                   type="button"

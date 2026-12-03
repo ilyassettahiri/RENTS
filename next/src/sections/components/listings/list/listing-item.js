@@ -8,14 +8,14 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useFavorite } from 'src/context/favorites';
 
-import { waLink } from 'src/utils/whatsapp';
 import { trackEvent } from 'src/utils/analytics';
+import { waLink, hasPhone } from 'src/utils/whatsapp';
+import { localizeAltText } from 'src/utils/listing-seo';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { unitKey, formatMad, priceUnit, longStayTeaser } from 'src/utils/price-display';
-import { inCityFr, CATEGORIES, PLURAL_TO_SINGULAR } from 'src/utils/listing-seo';
 
+import { useFavorite } from 'src/context/favorites';
 import { useGuidePrice } from 'src/context/currency';
 import { useTranslate } from 'src/locales/use-locales';
 
@@ -95,10 +95,8 @@ export default function ListingsItem({ tour }) {
   const listingHref = getListingHref(category, city, url, paths);
 
   // Photo alt text in the page language (was always English, also on French pages).
-  const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
-  const photoAlt = isFr
-    ? `${title} - location de ${categoryFr} ${inCityFr(city)} - RENTS.ma`
-    : `${title} - ${category} for rent in ${city} - RENTS.ma`;
+  // (same wording as the listing pages' photos, activities and tours included)
+  const photoAlt = localizeAltText(`${title} - ${category} for rent in ${city} - RENTS.ma`, isFr ? 'fr' : 'en');
 
   // MAD first (paid at pickup), visitor's currency as a guide: "100 MAD / day ≈ $10".
   const priceLabel = `${formatMad(price, currentLang.value)} / ${priceUnit(t(unitKey(per, category)))}`;
@@ -278,26 +276,30 @@ export default function ListingsItem({ tour }) {
           </div>
 
           <div className={styles.actions} ref={actionsRef}>
-            <button
-              type="button"
-              className={`${styles.iconButton} ${callOpen ? styles.iconButtonActive : ''}`}
-              aria-label={t('Call seller')}
-              aria-expanded={callOpen}
-              onClick={() => setCallOpen((open) => !open)}
-            >
-              <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={20} />
-            </button>
+            {hasPhone(phone) && (
+              <button
+                type="button"
+                className={`${styles.iconButton} ${callOpen ? styles.iconButtonActive : ''}`}
+                aria-label={t('Call seller')}
+                aria-expanded={callOpen}
+                onClick={() => setCallOpen((open) => !open)}
+              >
+                <BundleIcon sprite icon="solar:phone-calling-bold-duotone" size={20} />
+              </button>
+            )}
 
-            <a
-              href={whatsappHref}
-              onClick={() => trackEvent('contact_whatsapp', { place: 'card', page_path: window.location.pathname })}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.iconButton}
-              aria-label={t('WhatsApp seller')}
-            >
-              <BundleIcon sprite icon="logos:whatsapp-icon" size={18} />
-            </a>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                onClick={() => trackEvent('contact_whatsapp', { place: 'card', page_path: window.location.pathname })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.iconButton}
+                aria-label={t('WhatsApp seller')}
+              >
+                <BundleIcon sprite icon="logos:whatsapp-icon" size={18} />
+              </a>
+            )}
 
             {callOpen && (
               <div className={styles.callBox} role="dialog" aria-label={t('Call seller')}>

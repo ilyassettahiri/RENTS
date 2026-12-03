@@ -375,12 +375,23 @@ export function slimListingsForCards(items = []) {
 // The API writes photo alt texts in English: "<title> - <category> for rent in <city> - RENTS.ma".
 // On French pages, rewrite that pattern in French; anything else is returned unchanged.
 export function localizeAltText(alt = '', lang = 'en') {
-  if (lang !== 'fr' || !alt) return alt;
+  if (!alt) return alt;
   const match = alt.match(/^(.*) - ([a-z-]+) for rent in (.+) - RENTS\.ma$/);
   if (!match) return alt;
   const [, title, category, city] = match;
+  if (lang !== 'fr') {
+    // "activities for rent in tamraght" read oddly: activities and excursions are not rentals
+    const SECTION_EN = { activities: 'activity', tours: 'excursion', services: 'service' };
+    if (!SECTION_EN[category]) return alt;
+    const cityName = city.charAt(0).toUpperCase() + city.slice(1);
+    return `${title} - ${SECTION_EN[category]} in ${cityName} - RENTS.ma`;
+  }
+  const where = inCityFr(citySlug(city));
+  // Activities, excursions and services are not rentals ("location de activities" before)
+  const SECTION_FR = { activities: 'activité', tours: 'excursion', services: 'service' };
+  if (SECTION_FR[category]) return `${title} - ${SECTION_FR[category]} ${where} - RENTS.ma`;
   const categoryFr = CATEGORIES[PLURAL_TO_SINGULAR[category]]?.fr || category;
-  return `${title} - location de ${categoryFr} ${inCityFr(citySlug(city))} - RENTS.ma`;
+  return `${title} - location de ${categoryFr} ${where} - RENTS.ma`;
 }
 
 // Offer.priceValidUntil for listing JSON-LD: Google flags offers without it (all 270 product

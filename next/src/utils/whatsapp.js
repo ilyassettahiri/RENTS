@@ -42,7 +42,16 @@ export function waMessage({ lang = 'en', kind = 'listing', name = '', url = '', 
     : `Hello, I'm contacting you about this listing on RENTS.ma: "${name}" - ${url}${when}`;
 }
 
+// A number that can be called or written to (Call and WhatsApp buttons are hidden without one:
+// Call opened an empty panel with a blank "tel:" link)
+export function hasPhone(phone = '') {
+  return waNumber(phone).length >= 8;
+}
+
+// null without a usable number: "wa.me/?text=" opened WhatsApp's "send to anyone" screen, so the
+// visitor could send the message to a friend thinking it reached the company. Callers hide the button.
 export function waLink({ phone, lang, kind, name, url, dates }) {
+  if (!hasPhone(phone)) return null;
   return `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(waMessage({ lang, kind, name, url, dates }))}`;
 }
 

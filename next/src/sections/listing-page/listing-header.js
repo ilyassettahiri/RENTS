@@ -5,8 +5,8 @@ import 'dayjs/locale/fr';
 import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import relativeTime from 'dayjs/plugin/relativeTime';
 import { useState, useCallback } from 'react';
+import relativeTime from 'dayjs/plugin/relativeTime';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -26,15 +26,15 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import useAuthDialog from 'src/hooks/use-authdialog';
-import { useFavorite } from 'src/context/favorites';
 
+import { trackEvent } from 'src/utils/analytics';
 import { fShortenNumber } from 'src/utils/format-number';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
-import { waLink, chosenListingDates } from 'src/utils/whatsapp';
-import { trackEvent } from 'src/utils/analytics';
+import { waLink, hasPhone, chosenListingDates } from 'src/utils/whatsapp';
 
 import StoreIcon from 'src/assets/icons/StoreIcon';
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
+import { useFavorite } from 'src/context/favorites';
 import { useTranslate } from 'src/locales/use-locales';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 import WhatsappIcon from 'src/assets/icons/WhatsappIcon';
@@ -410,65 +410,69 @@ export default function ListingHeader({ tour, seller }) {
           </StyledActionButton>
 
           {/* Call Button */}
-          <StyledActionButton
-            onClick={handleOpenCall}
-            aria-label={t('Call') || 'Call'}
-            sx={{
-              // icon only on phones, so Book / Call / WhatsApp fit on one line
-              flex: { xs: '0 0 56px', sm: 'initial' },
-              minWidth: { xs: 56, sm: 120 },
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
-              color: 'primary.main',
-              border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
-              '&:hover': {
-                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
-              },
-            }}
-          >
-            <PhoneIcon width={20} />
-            <Typography variant="button" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('Call') || 'Call'}</Typography>
-          </StyledActionButton>
+          {hasPhone(phone) && (
+            <StyledActionButton
+              onClick={handleOpenCall}
+              aria-label={t('Call') || 'Call'}
+              sx={{
+                // icon only on phones, so Book / Call / WhatsApp fit on one line
+                flex: { xs: '0 0 56px', sm: 'initial' },
+                minWidth: { xs: 56, sm: 120 },
+                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.03),
+                color: 'primary.main',
+                border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
+                '&:hover': {
+                  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
+                },
+              }}
+            >
+              <PhoneIcon width={20} />
+              <Typography variant="button" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('Call') || 'Call'}</Typography>
+            </StyledActionButton>
+          )}
 
           {/* WhatsApp Button */}
           {/* A real link (was window.open in a click handler): long-press / open in new tab work,
               and mobile browsers don't block it as a popup. Labelled "WhatsApp" (was "Live Chat" /
               "Discuter", which read like an on-site chat). */}
-          <StyledActionButton
-            component="a"
-            href={waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` })}
-            // Adds the dates chosen in the booking box at the moment of the tap
-            onClick={(event) => {
-              trackEvent('contact_whatsapp', { place: 'listing', page_path: window.location.pathname });
-              const dates = chosenListingDates(window.location.pathname);
-              if (dates) {
-                event.currentTarget.href = waLink({
-                  phone,
-                  lang: currentLang.value,
-                  kind: 'listing',
-                  name: title,
-                  url: `https://rents.ma${getHref()}`,
-                  dates,
-                });
-              }
-            }}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t('Contact the company on WhatsApp')}
-            sx={{
-              flex: { xs: 1, sm: 'initial' },
-              minWidth: { sm: 140 },
-              bgcolor: '#25D366',
-              color: '#FFFFFF',
-              boxShadow: '0 4px 12px rgba(37, 211, 102, 0.28)',
-              '&:hover': {
-                bgcolor: '#20BA5A',
-                boxShadow: '0 6px 16px rgba(37, 211, 102, 0.38)',
-              },
-            }}
-          >
-            <WhatsappIcon width={22} color="#FFFFFF" />
-            <Typography variant="button">WhatsApp</Typography>
-          </StyledActionButton>
+          {hasPhone(phone) && (
+            <StyledActionButton
+              component="a"
+              href={waLink({ phone, lang: currentLang.value, kind: 'listing', name: title, url: `https://rents.ma${getHref()}` })}
+              // Adds the dates chosen in the booking box at the moment of the tap
+              onClick={(event) => {
+                trackEvent('contact_whatsapp', { place: 'listing', page_path: window.location.pathname });
+                const dates = chosenListingDates(window.location.pathname);
+                if (dates) {
+                  event.currentTarget.href = waLink({
+                    phone,
+                    lang: currentLang.value,
+                    kind: 'listing',
+                    name: title,
+                    url: `https://rents.ma${getHref()}`,
+                    dates,
+                  });
+                }
+              }}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('Contact the company on WhatsApp')}
+              sx={{
+                flex: { xs: 1, sm: 'initial' },
+                minWidth: { sm: 140 },
+                bgcolor: '#25D366',
+                color: '#FFFFFF',
+                boxShadow: '0 4px 12px rgba(37, 211, 102, 0.28)',
+                '&:hover': {
+                  bgcolor: '#20BA5A',
+                  boxShadow: '0 6px 16px rgba(37, 211, 102, 0.38)',
+                },
+              }}
+            >
+              <WhatsappIcon width={22} color="#FFFFFF" />
+              <Typography variant="button">WhatsApp</Typography>
+            </StyledActionButton>
+          )}
         </Stack>
       </Stack>
 

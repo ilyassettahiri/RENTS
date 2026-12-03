@@ -147,6 +147,21 @@ const nextConfig = {
     });
     redirects.push({ source: '/en/post/:url', destination: '/post/:url', permanent: true });
 
+    // Addresses people type to sign in or sign up (rents.ma/login, /fr/connexion...): all 404'd,
+    // the pages are under /auth. Temporary redirects, in case these paths get pages one day.
+    const typedAuth = {
+      en: { login: ['login', 'signin', 'sign-in'], register: ['register', 'signup', 'sign-up'], dashboard: ['account', 'my-account'] },
+      fr: { login: ['login', 'connexion', 'se-connecter'], register: ['register', 'inscription', 'signup'], dashboard: ['compte', 'mon-compte', 'account'] },
+    };
+    Object.entries(typedAuth).forEach(([lang, pages]) => {
+      pages.login.forEach((p) => redirects.push({ source: `/${lang}/${p}`, destination: `/${lang}/auth/login`, permanent: false }));
+      pages.register.forEach((p) => redirects.push({ source: `/${lang}/${p}`, destination: `/${lang}/auth/register`, permanent: false }));
+      pages.dashboard.forEach((p) => redirects.push({ source: `/${lang}/${p}`, destination: `/${lang}/dashboard`, permanent: false }));
+    });
+    ['login', 'signin', 'sign-in'].forEach((p) => redirects.push({ source: `/${p}`, destination: '/en/auth/login', permanent: false }));
+    ['register', 'signup', 'sign-up'].forEach((p) => redirects.push({ source: `/${p}`, destination: '/en/auth/register', permanent: false }));
+    ['dashboard', 'account'].forEach((p) => redirects.push({ source: `/${p}`, destination: '/en/dashboard', permanent: false }));
+
     return redirects;
   },
 
