@@ -234,11 +234,11 @@ function Register() {
 
             <SoftTypography variant="caption" color="text" display="block" textAlign="center" mt={1.5}>
               {t("By creating an account, you accept the")}{" "}
-              <a href="https://rents.ma/terms-of-service" target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
+              <a href={i18n.language === "fr" ? "https://rents.ma/fr/terms-of-service" : "https://rents.ma/terms-of-service"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
                 {t("terms of service")}
               </a>{" "}
               {t("and the")}{" "}
-              <a href="https://rents.ma/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
+              <a href={i18n.language === "fr" ? "https://rents.ma/fr/privacy-policy" : "https://rents.ma/privacy-policy"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
                 {t("privacy policy")}
               </a>
               .

@@ -27,7 +27,7 @@ function linkify(text = '', lang = 'en') {
       let href = null;
       if (part === 'contact@rents.ma') href = 'mailto:contact@rents.ma';
       else if (part === '+212 673-044836') href = 'tel:+212673044836';
-      else if (part === 'accounts.rents.ma') href = 'https://accounts.rents.ma/auth/register';
+      else if (part === 'accounts.rents.ma') href = `https://accounts.rents.ma/auth/register?lang=${lang === 'fr' ? 'fr' : 'en'}`;
       else if (part === 'Contact page' || part === 'page Contact') href = lang === 'fr' ? '/fr/contact-us' : '/contact-us';
       return href ? (
         // eslint-disable-next-line react/no-array-index-key

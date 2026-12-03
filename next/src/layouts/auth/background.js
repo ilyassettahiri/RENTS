@@ -14,6 +14,7 @@ import Iconify from 'src/components/iconify';
 
 import Header from 'src/layouts/main/header';
 import { HEADER } from 'src/layouts/config-layout';
+import { portalUrl } from 'src/utils/portal-url';
 
 // ----------------------------------------------------------------------
 
@@ -123,7 +124,7 @@ export default function AuthBackgroundLayout({ children }) {
             <TrustList points={s.points} dark />
             <Typography variant="body2" sx={{ color: 'grey.500', mt: 5 }}>
               {s.partner}{' '}
-              <Link href="https://accounts.rents.ma/auth/login" sx={{ color: 'common.white', fontWeight: 600 }} underline="hover">
+              <Link href={portalUrl('/auth/login', currentLang?.value)} sx={{ color: 'common.white', fontWeight: 600 }} underline="hover">
                 {s.partnerLink}
               </Link>
             </Typography>

@@ -45,7 +45,7 @@ function Field({ id, label, hint, error, children }) {
 }
 
 function BecomeSeller() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const authContext = useContext(AuthContext);
   const [userId, setUserId] = useState(null);
@@ -183,11 +183,11 @@ function BecomeSeller() {
               <Checkbox id="agree" name="agree" checked={inputs.agree} onChange={changeHandler} />
               <SoftTypography component="label" htmlFor="agree" variant="button" color="text" fontWeight="regular" sx={{ cursor: "pointer", userSelect: "none", pt: 0.9 }}>
                 {t("I accept the")}{" "}
-                <a href="https://rents.ma/terms-of-service" target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
+                <a href={i18n.language === "fr" ? "https://rents.ma/fr/terms-of-service" : "https://rents.ma/terms-of-service"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
                   {t("terms of service")}
                 </a>{" "}
                 {t("and the")}{" "}
-                <a href="https://rents.ma/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
+                <a href={i18n.language === "fr" ? "https://rents.ma/fr/privacy-policy" : "https://rents.ma/privacy-policy"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
                   {t("privacy policy")}
                 </a>
                 .

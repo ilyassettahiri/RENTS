@@ -2,6 +2,7 @@
 
 
 import { useRef, useEffect, useContext } from 'react';
+import { portalUrl } from 'src/utils/portal-url';
 import Typography from '@mui/material/Typography';
 import Iconify from 'src/components/iconify';
 import { AuthContext } from 'src/context/AuthContextProvider';
@@ -176,7 +177,7 @@ export default function NavMobile({ data, open, onClose }) {
                 fullWidth
                 variant="outlined"
                 color="primary"
-                href="https://accounts.rents.ma/dashboard"
+                href={portalUrl('/dashboard', isFr ? 'fr' : 'en')}
                 onClick={mobileOpen.onFalse}
                 startIcon={<Iconify icon="solar:shop-bold-duotone" />}
                 sx={{ textTransform: 'none', fontWeight: 700, py: 1.1 }}
@@ -245,7 +246,7 @@ export default function NavMobile({ data, open, onClose }) {
                 variant="contained"
                 rel="noopener"
                 target="_blank"
-                href="https://accounts.rents.ma/dashboard"
+                href={portalUrl('/dashboard', isFr ? 'fr' : 'en')}
               >
                 {t('createListing')}
               </Button>

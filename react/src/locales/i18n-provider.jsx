@@ -17,7 +17,18 @@ import frTranslation from 'locales/langs/fr/common.json';
 // Language kept between visits (it went back to English on every reload, so French-speaking
 // companies had to switch each time). First visit: the browser's language when it is French.
 const LANG_KEY = 'rents_portal_lang';
+// A link from the public site carries ?lang=fr or ?lang=en (2026-12-03): a company coming from the
+// French "Devenir partenaire" page landed on an English sign-up form.
 const savedLang = (() => {
+  try {
+    const fromLink = new URLSearchParams(window.location.search).get('lang');
+    if (fromLink === 'fr' || fromLink === 'en') {
+      window.localStorage.setItem(LANG_KEY, fromLink);
+      return fromLink;
+    }
+  } catch (e) {
+    // no address or storage: go on below
+  }
   try {
     const v = window.localStorage.getItem(LANG_KEY);
     if (v === 'fr' || v === 'en') return v;

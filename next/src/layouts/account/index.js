@@ -33,6 +33,7 @@ import { AuthContext, AuthContextProvider } from 'src/context/AuthContextProvide
 
 import FavoriteIcon from 'src/assets/icons/FavoriteIcon';
 import UserIcon from 'src/assets/icons/UserIcon';
+import { portalUrl } from 'src/utils/portal-url';
 
 export default function AccountLayout({ children }) {
   const mdUp = useResponsive('up', 'md');
@@ -308,7 +309,7 @@ export default function AccountLayout({ children }) {
               {t('accountSellerNote')}
             </Typography>
             <Button
-              href="https://accounts.rents.ma/dashboard"
+              href={portalUrl('/dashboard', currentLang.value)}
               variant="outlined"
               size="small"
               sx={{ flexShrink: 0, alignSelf: { xs: 'flex-start', sm: 'center' }, textTransform: 'none', fontWeight: 700, color: 'common.white', borderColor: 'rgba(255,255,255,0.5)', '&:hover': { borderColor: 'common.white' } }}

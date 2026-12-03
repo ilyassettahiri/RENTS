@@ -182,7 +182,7 @@ export default async function BusinessListPage() {
           </Typography>
           <Box
             component="a"
-            href="https://accounts.rents.ma/auth/register"
+            href="https://accounts.rents.ma/auth/register?lang=en"
             sx={{
               display: 'inline-block',
               px: 2.5,

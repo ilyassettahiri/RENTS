@@ -72,6 +72,7 @@ export default function PartnersView({ lang = 'en', terms }) {
   const theme = useTheme();
   const s = partnersStrings(lang, terms);
   const fr = lang === 'fr';
+  const registerUrl = `${REGISTER_URL}?lang=${fr ? 'fr' : 'en'}`;
   const border = `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`;
 
   return (
@@ -121,7 +122,7 @@ export default function PartnersView({ lang = 'en', terms }) {
                 ))}
               </Stack>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-                <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'hero' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
+                <Button href={registerUrl} onClick={() => trackEvent('partner_signup_click', { place: 'hero' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
                   {s.heroCta}
                 </Button>
                 <Button
@@ -312,7 +313,7 @@ export default function PartnersView({ lang = 'en', terms }) {
                   </Stack>
                 ))}
               </Stack>
-              <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'pricing' })} variant="contained" size="large" fullWidth sx={WHITE_BUTTON}>
+              <Button href={registerUrl} onClick={() => trackEvent('partner_signup_click', { place: 'pricing' })} variant="contained" size="large" fullWidth sx={WHITE_BUTTON}>
                 {s.pricingCta}
               </Button>
               {/* The terms companies accept at verification, readable before signing up */}
@@ -402,7 +403,7 @@ export default function PartnersView({ lang = 'en', terms }) {
               {s.finalTitle}
             </Typography>
             <Typography sx={{ color: 'grey.400', mb: 4 }}>{s.finalText}</Typography>
-            <Button href={REGISTER_URL} onClick={() => trackEvent('partner_signup_click', { place: 'final' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
+            <Button href={registerUrl} onClick={() => trackEvent('partner_signup_click', { place: 'final' })} variant="contained" size="large" endIcon={<Iconify icon="eva:arrow-forward-fill" />} sx={{ px: 4, ...WHITE_BUTTON }}>
               {s.heroCta}
             </Button>
           </Box>
