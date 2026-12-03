@@ -155,7 +155,7 @@
             </p>
             <div class="details-box">
                 <div class="details-row"><span class="label">{{ $tr('Subscription:', 'Abonnement :') }}</span><span class="value">{{ $price }} {{ $tr('DH / month', 'DH / mois') }}</span></div>
-                <div class="details-row"><span class="label">{{ $tr('How to pay:', 'Comment payer :') }}</span><span class="value">{{ $howToPay }}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('How to pay:', 'Comment payer :') }}</span><span class="value">{!! nl2br(e($howToPay)) !!}</span></div>
             </div>
         @endif
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/listing/all" class="btn">{{ $tr('Open my store', 'Ouvrir ma boutique') }}</a></div>

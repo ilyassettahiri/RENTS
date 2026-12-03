@@ -165,7 +165,7 @@ function DashboardLayout() {
               {text}
             </SoftTypography>
             {a.subscription_payment_instructions && (
-              <SoftTypography variant="caption" color="dark" display="block" mt={0.5}>
+              <SoftTypography variant="caption" color="dark" display="block" mt={0.5} sx={{ whiteSpace: "pre-line" }}>
                 {t("How to pay:")} {a.subscription_payment_instructions}
               </SoftTypography>
             )}
