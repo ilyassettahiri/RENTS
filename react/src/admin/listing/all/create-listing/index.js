@@ -2001,8 +2001,9 @@ function CreateListing() {
                           )}
                       </SoftBox>
                     </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <SoftBox p={1}>
+                    <Grid item xs={12} sm={6} mt={1}>
+                      {/* same spacing as Category beside it: p={1} pushed it inwards */}
+                      <SoftBox mb={3}>
                         <FormField
                           type="text"
                           placeholder={t("Eg: apartment for rent...")}

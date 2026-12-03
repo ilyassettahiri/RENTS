@@ -137,6 +137,7 @@ const BoatsKitchenEquipment = [
 ];
 
 function Boats({ onDataChange, initialState, isOpen }) {
+  const { t } = useTranslation();
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   

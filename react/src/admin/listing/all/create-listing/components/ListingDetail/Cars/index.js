@@ -99,6 +99,7 @@ const CarInsurance = [
 
 
 function Cars({ onDataChange, initialState, isOpen }) {
+  const { t } = useTranslation();
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   

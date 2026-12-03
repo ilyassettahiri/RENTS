@@ -113,6 +113,7 @@ const AirportTaxiLanguage = [
 ];
 
 function Taxiaeroports({ onDataChange, initialState, isOpen }) {
+  const { t } = useTranslation();
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   

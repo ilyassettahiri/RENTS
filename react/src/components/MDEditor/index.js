@@ -31,7 +31,13 @@ function MDEditor(props) {
 
 
   return (
-    <MDEditorRoot ownerState={{ darkMode }}>
+    <MDEditorRoot
+      ownerState={{
+        darkMode,
+        // the text-style menu (Quill writes "Normal", "Heading 3"... in English with CSS)
+        headerLabels: { normal: t("Normal text"), 3: t("Large heading"), 4: t("Heading"), 5: t("Subheading") },
+      }}
+    >
       <ReactQuill theme="snow" placeholder={t("Write something...")}  {...props} 
 
       ref={quillRef}

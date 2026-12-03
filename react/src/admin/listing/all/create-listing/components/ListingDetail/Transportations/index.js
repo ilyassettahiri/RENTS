@@ -140,6 +140,7 @@ const PersonalTransportationDuration = [
 
 
 function Transportations({ onDataChange, initialState, isOpen }) {
+  const { t } = useTranslation();
 
   const [initiallistingsData, setInitiallistingsData] = useState(initialState);
   
