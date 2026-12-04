@@ -5,14 +5,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Connexion - RENTS.ma | Accédez à votre compte',
+    title: 'Connexion | RENTS.ma',
     description: 'Connectez-vous à votre compte RENTS.ma pour explorer et gérer vos locations. Accès sécurisé pour les locataires et les fournisseurs.',
     keywords: 'Connexion, Compte RENTS.ma, Accès RENTS.ma, Gestion des locations, Connexion sécurisée',
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: 'https://rents.ma/fr/auth/login',
-      title: 'Connexion - RENTS.ma | Accédez à votre compte',
+      title: 'Connexion | RENTS.ma',
       description: 'Connectez-vous en toute sécurité à votre compte RENTS.ma et explorez la principale plateforme de location au Maroc.',
       images: [
         {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Connexion - RENTS.ma | Accédez à votre compte',
+      title: 'Connexion | RENTS.ma',
       description: 'Connectez-vous en toute sécurité à votre compte RENTS.ma et découvrez la plateforme de location leader au Maroc.',
       image: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
     },

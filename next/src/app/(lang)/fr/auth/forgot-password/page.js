@@ -5,14 +5,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Mot de passe oublié - RENTS.ma | Réinitialisez votre mot de passe',
+    title: 'Mot de passe oublié | RENTS.ma',
     description: 'Réinitialisez facilement le mot de passe de votre compte RENTS.ma. Entrez votre email pour recevoir les instructions de récupération.',
     keywords: 'Mot de passe oublié, Réinitialiser mot de passe, Récupération de compte RENTS.ma, Récupération de mot de passe',
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: 'https://rents.ma/fr/auth/forgot-password',
-      title: 'Mot de passe oublié - RENTS.ma | Réinitialisez votre mot de passe',
+      title: 'Mot de passe oublié | RENTS.ma',
       description: 'Réinitialisez facilement votre mot de passe RENTS.ma en suivant le processus de récupération.',
       images: [
         {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Mot de passe oublié - RENTS.ma | Réinitialisez votre mot de passe',
+      title: 'Mot de passe oublié | RENTS.ma',
       description: 'Suivez les étapes pour récupérer le mot de passe de votre compte RENTS.ma.',
       image: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
     },

@@ -43,7 +43,7 @@ export function CustomerDetailsToolbar({
   onDelete,
   deleteLabel = "Delete",
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const badgeProps = getStatusBadgeProps(status);
 
   return (
@@ -81,7 +81,8 @@ export function CustomerDetailsToolbar({
           <Typography variant="caption" color="textSecondary" fontWeight="regular">
             {showName
               ? `${t(idname)} #${customerNumber}${createdAt ? ` · ${t('since')} ${format(parseISO(createdAt), 'd MMM yyyy')}` : ''}`
-              : createdAt ? format(parseISO(createdAt), 'd MMM yyyy, h:mm a') : ''}
+              // 24-hour time in French ("11:11", not "11:11 AM"), like the listing header
+              : createdAt ? format(parseISO(createdAt), i18n.language === 'fr' ? 'd MMM yyyy, HH:mm' : 'd MMM yyyy, h:mm a') : ''}
           </Typography>
         </Stack>
       </Stack>

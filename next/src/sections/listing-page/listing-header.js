@@ -5,7 +5,7 @@ import 'dayjs/locale/fr';
 import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
 import Box from '@mui/material/Box';
@@ -100,6 +100,19 @@ export default function ListingHeader({ tour, seller }) {
 
   const { favorite, toggle: toggleFavorite } = useFavorite('listing', id, category, is_favorited);
   const [opencall, setOpencall] = useState(null);
+
+  // Phones: while the booking box is on screen, its own "Book" button is right there, so the
+  // sticky bar's "Book" is hidden (two "Book" buttons showed at once, one over the other).
+  const [bookingFormInView, setBookingFormInView] = useState(false);
+  useEffect(() => {
+    const form = document.getElementById('booking-form');
+    if (!form || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(([entry]) => setBookingFormInView(entry.isIntersecting), {
+      threshold: 0.2,
+    });
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, []);
 
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
@@ -380,6 +393,8 @@ export default function ListingHeader({ tour, seller }) {
           spacing={1.5}
           sx={{
             // Mobile: Sticky bottom bar | Desktop: Inline row
+            // Nothing left in the bar when "Book" is hidden and there is no phone to call
+            display: { xs: bookingFormInView && !hasPhone(phone) ? 'none' : 'flex', md: 'flex' },
             position: { xs: 'fixed', md: 'static' },
             bottom: { xs: 0, md: 'auto' },
             left: { xs: 0, md: 'auto' },
@@ -399,7 +414,7 @@ export default function ListingHeader({ tour, seller }) {
           <StyledActionButton
             onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             sx={{
-              display: { xs: 'inline-flex', md: 'none' },
+              display: { xs: bookingFormInView ? 'none' : 'inline-flex', md: 'none' },
               flex: 1,
               bgcolor: 'primary.main',
               color: '#FFFFFF',

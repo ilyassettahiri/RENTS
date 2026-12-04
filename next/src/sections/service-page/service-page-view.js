@@ -245,7 +245,8 @@ export default function ServicePageView({ params, serviceData: serverData}) {
 
 
 
-                      <Box sx={{ display: { xs: 'block', md: 'none' }, my: 10 }}>
+                      {/* Target of the phone bar's "Book" button (it had no target on these pages, so the tap did nothing) */}
+                      <Box id="booking-form" sx={{ display: { xs: 'block', md: 'none' }, my: 10, scrollMarginTop: 80 }}>
                         <ListingForm tour={serviceData.data} />
                         <BookingTrust tour={serviceData.data} />
                       </Box>

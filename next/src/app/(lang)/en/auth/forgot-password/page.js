@@ -5,14 +5,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Forgot Password - RENTS.ma | Reset Your Account Password',
+    title: 'Forgot password | RENTS.ma',
     description: 'Reset your RENTS.ma account password easily. Enter your email to receive password recovery instructions.',
     keywords: 'Forgot password, Reset password, RENTS.ma account recovery, Password recovery',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/auth/forgot-password',
-      title: 'Forgot Password - RENTS.ma | Reset Your Account Password',
+      title: 'Forgot password | RENTS.ma',
       description: 'Easily reset your RENTS.ma account password by following the recovery process.',
       images: [
         {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Forgot Password - RENTS.ma | Reset Your Account Password',
+      title: 'Forgot password | RENTS.ma',
       description: 'Follow the steps to recover your RENTS.ma account password.',
       image: '/android-chrome-512x512.png', // Replace with an authentication-specific image if available
     },

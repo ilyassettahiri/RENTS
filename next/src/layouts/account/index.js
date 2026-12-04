@@ -54,7 +54,8 @@ export default function AccountLayout({ children }) {
   const navigations = [
     { title: 'PersonalInfo', shortTitle: 'accountTabProfile', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
-    { title: 'Reservations', path: paths.eCommerce.reservations, icon: <Iconify icon="carbon:document" width={25}/> },
+    // A booking's own page (reservation-detail/…) belongs to the Reservations tab too
+    { title: 'Reservations', path: paths.eCommerce.reservations, also: paths.eCommerce.reservation, icon: <Iconify icon="carbon:document" width={25}/> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={25}/> },
   ];
 
@@ -391,13 +392,13 @@ AccountLayout.propTypes = {
 
 // Current section: the shared useActiveLink only matched addresses ending with "/", so the
 // account menu never showed which page was open.
-function useIsCurrent(path) {
+function useIsCurrent(path, also) {
   const pathname = usePathname() || '';
-  return pathname === path || pathname.startsWith(`${path}/`);
+  return [path, also].some((p) => p && (pathname === p || pathname.startsWith(`${p}/`)));
 }
 
 function NavItem({ item, onClose }) {
-  const active = useIsCurrent(item.path);
+  const active = useIsCurrent(item.path, item.also);
   const { t } = useTranslate();
 
   return (
@@ -434,7 +435,7 @@ function NavItem({ item, onClose }) {
 
 // Phone tab (account sections as a row of pills)
 function NavTab({ item }) {
-  const active = useIsCurrent(item.path);
+  const active = useIsCurrent(item.path, item.also);
   const { t } = useTranslate();
 
   return (
@@ -464,13 +465,14 @@ function NavTab({ item }) {
 }
 
 NavTab.propTypes = {
-  item: PropTypes.shape({ path: PropTypes.string, title: PropTypes.string, shortTitle: PropTypes.string }),
+  item: PropTypes.shape({ path: PropTypes.string, also: PropTypes.string, title: PropTypes.string, shortTitle: PropTypes.string }),
 };
 
 NavItem.propTypes = {
   item: PropTypes.shape({
     icon: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
     path: PropTypes.string,
+    also: PropTypes.string,
     title: PropTypes.string,
   }),
   onClose: PropTypes.func,

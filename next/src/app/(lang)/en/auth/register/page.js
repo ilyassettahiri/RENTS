@@ -5,14 +5,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Register - RENTS.ma | Create Your Account',
+    title: 'Create an account | RENTS.ma',
     description: 'Create your RENTS.ma account and start exploring the leading rental marketplace in Morocco. Join renters and providers today!',
     keywords: 'Register, RENTS.ma signup, Create account, Rental platform registration, Join RENTS.ma',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/auth/register',
-      title: 'Register - RENTS.ma | Create Your Account',
+      title: 'Create an account | RENTS.ma',
       description: 'Sign up on RENTS.ma to access trusted rentals in Morocco for cars, properties, and more. Start renting or listing now!',
       images: [
         {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Register - RENTS.ma | Create Your Account',
+      title: 'Create an account | RENTS.ma',
       description: 'Join RENTS.ma today and access Morocco’s top rental platform for cars, properties, and equipment.',
       image: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
     },

@@ -150,7 +150,8 @@ export default function RegisterView() {
   const renderHead = (
     <Box sx={{ mb: 4, textAlign: 'center' }}>
       <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
-        {t('Get Started')}
+        {/* "Get started" reads "Créer un compte" in French ("Get Started" was "Commencer") */}
+        {t('Get started')}
       </Typography>
 
       <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>

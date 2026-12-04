@@ -5,14 +5,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Créer un compte - RENTS.ma | Inscrivez-vous maintenant',
+    title: 'Créer un compte | RENTS.ma',
     description: 'Créez votre compte RENTS.ma et commencez à explorer la principale plateforme de location au Maroc. Rejoignez les locataires et les fournisseurs dès aujourd\'hui !',
     keywords: 'Créer un compte, Inscription RENTS.ma, Rejoignez RENTS.ma, Plateforme de location, Inscription à la location',
     openGraph: {
       type: 'website',
       locale: 'fr_FR',
       url: 'https://rents.ma/fr/auth/register',
-      title: 'Créer un compte - RENTS.ma | Inscrivez-vous maintenant',
+      title: 'Créer un compte | RENTS.ma',
       description: 'Inscrivez-vous sur RENTS.ma pour accéder aux locations fiables au Maroc pour les voitures, propriétés, et plus encore. Commencez à louer ou à publier dès maintenant !',
       images: [
         {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Créer un compte - RENTS.ma | Inscrivez-vous maintenant',
+      title: 'Créer un compte | RENTS.ma',
       description: 'Rejoignez RENTS.ma dès aujourd\'hui et accédez à la principale plateforme de location au Maroc pour les voitures, propriétés et équipements.',
       image: '/android-chrome-512x512.png', // Replace with a register-specific or generic image
     },

@@ -354,7 +354,9 @@ export default function DashboardReservationsPage() {
               fullWidth
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('Search by listing title or reservation ID...')}
+              // The long text was cut off ("Rechercher par titre d'annonce o…") on phones and desktop
+              placeholder={t('Listing or booking number')}
+              inputProps={{ 'aria-label': t('Search by listing title or reservation ID...') }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

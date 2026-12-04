@@ -6,14 +6,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Login - RENTS.ma | Access Your Account',
+    title: 'Sign in | RENTS.ma',
     description: 'Login to your RENTS.ma account to explore and manage rentals. Secure access for renters and providers.',
     keywords: 'Login, RENTS.ma account, Access RENTS.ma, Rental management, Secure login',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/auth/login',
-      title: 'Login - RENTS.ma | Access Your Account',
+      title: 'Sign in | RENTS.ma',
       description: 'Securely login to your RENTS.ma account and explore the leading rental marketplace in Morocco.',
       images: [
         {
@@ -26,7 +26,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Login - RENTS.ma | Access Your Account',
+      title: 'Sign in | RENTS.ma',
       description: 'Login to your RENTS.ma account securely and explore Morocco’s leading rental platform.',
       image: '/android-chrome-512x512.png', // Replace with a login-specific or generic image
     },

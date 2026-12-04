@@ -12,14 +12,14 @@ import Script from 'next/script';
 
 export async function generateMetadata() {
   return {
-    title: 'Reset Your Password - RENTS.ma | Secure Your Account',
+    title: 'New password | RENTS.ma',
     description: 'Reset your RENTS.ma account password to continue accessing trusted rental services in Morocco.',
     keywords: 'Password reset, RENTS.ma password recovery, Secure login, Reset account password',
     openGraph: {
       type: 'website',
       locale: 'en_US',
       url: 'https://rents.ma/en/auth/password-reset',
-      title: 'Reset Your Password - RENTS.ma | Secure Your Account',
+      title: 'New password | RENTS.ma',
       description: 'Secure your account by resetting your password.',
       images: [
         {
@@ -32,7 +32,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Reset Your Password - RENTS.ma | Secure Your Account',
+      title: 'New password | RENTS.ma',
       description: 'Secure your account by resetting your password.',
       image: '/android-chrome-512x512.png',
     },

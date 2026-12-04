@@ -439,7 +439,9 @@ export default function CheckoutView({ params }) {
                   boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
                 }}
               >
-                <StepLabel title={t('Personal & Delivery Information')} step="1" />
+                {/* Icons, not numbers: the cards were numbered 1 and 2 under the progress bar, whose step 1 is
+                    "Choose dates", so the page showed two different steps 1 */}
+                <StepLabel title={t('Personal & Delivery Information')} icon="solar:user-bold" />
                 {isLoading ? (
                   <ShippingFormSkeleton />
                 ) : (
@@ -460,7 +462,7 @@ export default function CheckoutView({ params }) {
                   boxShadow: (theme) => `0 4px 20px ${alpha(theme.palette.common.black, 0.04)}`,
                 }}
               >
-                <StepLabel title={t('Payment Method')} step="2" />
+                <StepLabel title={t('Payment Method')} icon="solar:wallet-bold" />
                 <CheckOutPaymentForm />
               </Paper>
             </Stack>
@@ -500,7 +502,7 @@ CheckoutView.propTypes = {
   }).isRequired,
 };
 
-function StepLabel({ step, title }) {
+function StepLabel({ icon, title }) {
   return (
     <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
       <Box
@@ -518,7 +520,7 @@ function StepLabel({ step, title }) {
           boxShadow: (theme) => `0 4px 10px ${alpha(theme.palette.primary.main, 0.3)}`,
         }}
       >
-        {step}
+        <Iconify icon={icon} width={18} />
       </Box>
       <Typography variant="h6" component="h2" sx={{ fontWeight: 800, lineHeight: 1.35 }}>
         {title}
@@ -528,6 +530,6 @@ function StepLabel({ step, title }) {
 }
 
 StepLabel.propTypes = {
-  step: PropTypes.string,
+  icon: PropTypes.string,
   title: PropTypes.string,
 };
