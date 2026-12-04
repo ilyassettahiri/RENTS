@@ -89,7 +89,7 @@ export default function RegisterView() {
       .max(100, 'Please enter a valid age'),
     password: Yup.string()
       .required('Password is required')
-      .min(6, 'Password must be at least 6 characters'),
+      .min(8, 'Password must be at least 8 characters'), // the server needs 8 (6-7 passed here, then failed)
     confirmPassword: Yup.string()
       .required('Confirm password is required')
       .oneOf([Yup.ref('password')], "Passwords don't match"),

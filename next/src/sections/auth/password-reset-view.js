@@ -55,7 +55,7 @@ export default function PasswordResetView({ searchParams }) {
   const ResetPasswordSchema = Yup.object().shape({
     newPassword: Yup.string()
       .required('New password is required')
-      .min(6, 'Password must be at least 6 characters')
+      .min(8, 'Password must be at least 8 characters') // the server needs 8 (6-7 passed here, then failed)
       .max(255, 'Password cannot exceed 255 characters'),
     confirmNewPassword: Yup.string()
       .required('Confirm password is required')
@@ -264,7 +264,7 @@ export default function PasswordResetView({ searchParams }) {
 
       <Box sx={{ mt: 3 }}>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Remembered your password?{' '}
+          {t('Remembered your password?')}{' '}
           <Link
             component={RouterLink}
             href={paths.login}

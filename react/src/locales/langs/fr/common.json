@@ -1569,5 +1569,6 @@
   "Booking #{{id}} has started.": "La réservation n°{{id}} a commencé.",
   "Booking #{{id}} ends today.": "La réservation n°{{id}} se termine aujourd’hui.",
   "Booking #{{id}} ({{name}}) was due back and is not marked as returned.": "La réservation n°{{id}} ({{name}}) devait être rendue et n’est pas marquée comme retournée.",
-  "{{name}} cancelled booking #{{id}}. The dates are free again.": "{{name}} a annulé la réservation n°{{id}}. Les dates sont de nouveau libres."
+  "{{name}} cancelled booking #{{id}}. The dates are free again.": "{{name}} a annulé la réservation n°{{id}}. Les dates sont de nouveau libres.",
+  "Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.": "Enregistré. Nous avons envoyé un lien de confirmation à {{email}} : ouvrez-le pour confirmer votre nouvelle adresse."
 }

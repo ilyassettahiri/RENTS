@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "context";
 import { format, parseISO } from "date-fns";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
@@ -14,6 +15,7 @@ import FormField from "admin/components/FormField";
 import AuthService from "services/auth-service";
 import CrudService from "services/cruds-service";
 import { toast } from "components/snackbar";
+import showFirstError from "utils/show-first-error";
 
 function BasicInfo({ user }) {
 
@@ -414,31 +416,19 @@ function BasicInfo({ user }) {
 
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { fetchUserData } = useContext(AuthContext);
 
   const submitHandler = async (e) => {
       e.preventDefault();
+      // Bring the first error into view: Save is at the bottom, the fields far above it.
+      const form = e.currentTarget;
 
       setIsSubmitting(true);
 
 
 
-        // Name validation
-      if (name.text.trim().length === 0 || name.text.length > 255 || /https?:\/\/[^\s]+/.test(name.text)) {
-        setName({
-          ...name,
-          error: true,
-          textError:
-            name.text.trim().length === 0
-              ? "The Name is required."
-              : name.text.length > 255
-              ? "The Name cannot exceed 255 characters."
-              : "The Name cannot contain a URL.",
-        });
-        setIsSubmitting(false);
-        return;
-      } else {
-        setName({ ...name, error: false, textError: "" });
-      }
+        // (No check on "name": the page has no such field and does not send it, so an empty one
+        // blocked every save with an error nobody could see or fix.)
 
       // First Name validation
       if (firstName.text.trim().length === 0 || firstName.text.length > 255 || /https?:\/\/[^\s]+/.test(firstName.text)) {
@@ -453,6 +443,7 @@ function BasicInfo({ user }) {
               : "The First Name cannot contain a URL.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setFirstName({ ...firstName, error: false, textError: "" });
@@ -471,6 +462,7 @@ function BasicInfo({ user }) {
               : "The Last Name cannot contain a URL.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setLastName({ ...lastName, error: false, textError: "" });
@@ -488,6 +480,7 @@ function BasicInfo({ user }) {
               : "The Email format is invalid.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setEmail({ ...email, error: false, textError: "" });
@@ -511,6 +504,7 @@ function BasicInfo({ user }) {
               : "The phone number must have 9 to 15 digits.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setPhoneNumber({ ...phoneNumber, error: false, textError: "" });
@@ -532,6 +526,7 @@ function BasicInfo({ user }) {
               : "The Street Address cannot contain a URL.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setStreetAddress({ ...streetAddress, error: false, textError: "" });
@@ -550,6 +545,7 @@ function BasicInfo({ user }) {
               : "The City cannot contain a URL.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setCity({ ...city, error: false, textError: "" });
@@ -566,6 +562,7 @@ function BasicInfo({ user }) {
               : "The Zip Code cannot exceed 255 characters.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setZipCode({ ...zipCode, error: false, textError: "" });
@@ -584,6 +581,7 @@ function BasicInfo({ user }) {
               : "The Country cannot contain a URL.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setCountry({ ...country, error: false, textError: "" });
@@ -600,6 +598,7 @@ function BasicInfo({ user }) {
             : "The Birthday cannot be in the future.",
         });
         setIsSubmitting(false);
+        showFirstError(form);
         return;
       } else {
         setBirthday({ ...birthday, error: false, textError: "" });
@@ -629,13 +628,18 @@ function BasicInfo({ user }) {
       };
       
 
-      await CrudService.updateUser(data, userId);
+      const result = await CrudService.updateUser(data, userId);
 
+      // A new email must be confirmed: the server sent a link to it. Reload the profile so the
+      // "email not verified" banner shows again (it kept the old state until the next login).
       setNotification({
         value: true,
         color: "info",
-        message: "Your profile has been updated",
+        message: result?.email_changed
+          ? t("Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.", { email: data.emailAddress })
+          : "Your profile has been updated",
       });
+      if (result?.email_changed && fetchUserData) fetchUserData().catch(() => {});
     } catch (error) {
 
       setIsSubmitting(false);

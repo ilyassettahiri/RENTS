@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm, Controller } from 'react-hook-form';
@@ -51,6 +51,11 @@ export default function DashboardPersonalView() {
   const passwordStatus = useBoolean(); // Feedback banner state
   // Saving used to be silent (errors only went to the console)
   const [infoMessage, setInfoMessage] = useState(null);
+  // The message sits above the form, out of view when Save (at the bottom) is pressed on a phone.
+  const infoMessageRef = useRef(null);
+  useEffect(() => {
+    if (infoMessage) infoMessageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [infoMessage]);
   const [passwordError, setPasswordError] = useState('');
 
   // Fetch user profile via React Query
@@ -135,7 +140,8 @@ export default function DashboardPersonalView() {
 
   const passwordSchema = Yup.object().shape({
     oldPassword: Yup.string().required('Old password is required').max(255),
-    newPassword: Yup.string().required('New password is required').max(255),
+    // The server needs 8 characters (there was no minimum here)
+    newPassword: Yup.string().required('New password is required').min(8, 'Password must be at least 8 characters').max(255),
     confirmNewPassword: Yup.string()
       .oneOf([Yup.ref('newPassword'), null], 'Passwords must match')
       .required('Confirm new password is required')
@@ -170,9 +176,17 @@ export default function DashboardPersonalView() {
         birthday: data.birthday ? dayjs(data.birthday).format('YYYY-MM-DD') : null,
       };
 
-      await CrudService.updateUser(payload, userData.id);
+      const result = await CrudService.updateUser(payload, userData.id);
       await queryClient.invalidateQueries({ queryKey: ['userProfile'] });
-      setInfoMessage({ severity: 'success', text: t('Your details were saved.') });
+      // The header banner and the verification page read the account from 'user-profile': they
+      // kept the old email until the page was reloaded.
+      await queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      // A new email must be confirmed: the server sent a link to it (and the banner is back).
+      setInfoMessage(
+        result?.email_changed
+          ? { severity: 'info', text: t('Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.', { email: data.emailAddress }) }
+          : { severity: 'success', text: t('Your details were saved.') }
+      );
     } catch (error) {
       const first = error?.errors ? Object.values(error.errors).flat()[0] : null;
       setInfoMessage({ severity: 'error', text: t(first || error?.message || 'Your details could not be saved. Please try again.') });
@@ -221,7 +235,7 @@ export default function DashboardPersonalView() {
           <Divider sx={{ borderStyle: 'dashed', mb: 3 }} />
 
           {infoMessage && (
-            <Alert severity={infoMessage.severity} onClose={() => setInfoMessage(null)} sx={{ mb: 3, borderRadius: 2 }}>
+            <Alert ref={infoMessageRef} severity={infoMessage.severity} onClose={() => setInfoMessage(null)} sx={{ mb: 3, borderRadius: 2 }}>
               {infoMessage.text}
             </Alert>
           )}

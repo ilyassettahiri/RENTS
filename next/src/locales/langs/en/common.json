@@ -379,5 +379,10 @@
   "Correct it in your personal information": "Correct it in your personal information",
   "Resend possible in {{count}} s": "Resend possible in {{count}} s",
   "Sign in to get a new verification link.": "Sign in to get a new verification link.",
-  "Sign in": "Sign in"
+  "Sign in": "Sign in",
+  "Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.": "Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.",
+  "Password must be at least 8 characters": "Password must be at least 8 characters",
+  "Remembered your password?": "Remembered your password?",
+  "The email could not be sent. Please try again in a few minutes.": "The email could not be sent. Please try again in a few minutes.",
+  "Your password could not be changed. Please try again in a few minutes.": "Your password could not be changed. Please try again in a few minutes."
 }

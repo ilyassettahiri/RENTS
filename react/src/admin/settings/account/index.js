@@ -87,7 +87,14 @@ function Account() {
           name: attributes.name || '',
           profile_image: attributes.profile_image || attributes.avatar || sellerInfo.logo || '',
           firstName: attributes.first_name || nameParts[0] || '',
-          lastName: attributes.last_name || (attributes.first_name ? '' : nameParts.slice(1).join(' ')),
+          // Also when only the first name was saved ("ilyass" + full name "ilyass ettahiri"): the
+          // last name was empty and blocked every save until typed again.
+          lastName:
+            attributes.last_name ||
+            (nameParts.length > 1 &&
+            (!attributes.first_name || nameParts[0].toLowerCase() === String(attributes.first_name).trim().toLowerCase())
+              ? nameParts.slice(1).join(' ')
+              : ''),
           emailAddress: attributes.email || '',
           phoneNumber: attributes.phone_number || attributes.phone || '',
           birthday: attributes.birthday ? new Date(attributes.birthday) : null,

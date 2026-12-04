@@ -332,7 +332,18 @@ class UserController extends JsonApiController
            // Update user details
            $user->first_name = $data['first_name'] ?? $user->first_name;
            $user->last_name = $data['last_name'] ?? $user->last_name;
+           // The full name (reviews, some emails) stayed the old one when first/last name were edited.
+           $fullName = trim(preg_replace('/\s+/', ' ', trim((string) $user->first_name) . ' ' . trim((string) $user->last_name)));
+           if ($fullName !== '') {
+               $user->name = mb_substr($fullName, 0, 255);
+           }
+           // A new address must be confirmed again: the account stayed "verified" with any address typed
+           // here (a typo or someone else's), and no link went to it. Letter case alone is no change.
+           $emailChanged = !empty($data['email']) && strcasecmp(trim($data['email']), trim((string) $user->email)) !== 0;
            $user->email = $data['email'] ?? $user->email;
+           if ($emailChanged) {
+               $user->email_verified_at = null;
+           }
            $user->phone_number = $data['phone_number'] ?? $user->phone_number;
 
            // Convert the birthday to the correct format
@@ -350,9 +361,16 @@ class UserController extends JsonApiController
 
            $user->save();
 
+           if ($emailChanged) {
+               try {
+                   $user->sendEmailVerificationNotification();
+               } catch (\Throwable $e) {
+                   // The details are saved; the "Resend" button on the verification page can send it again.
+                   report($e);
+               }
+           }
 
-
-           return response()->json(['data' => $user], 200);
+           return response()->json(['data' => $user, 'email_changed' => $emailChanged], 200);
 
 
         }

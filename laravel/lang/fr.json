@@ -5,5 +5,7 @@
   "Whoops!": "Oups !",
   "Hello!": "Bonjour !",
   "(and :count more error)": "(et :count autre erreur)",
-  "(and :count more errors)": "(et :count autres erreurs)"
+  "(and :count more errors)": "(et :count autres erreurs)",
+  "The email could not be sent. Please try again in a few minutes.": "L'e-mail n'a pas pu être envoyé. Réessayez dans quelques minutes.",
+  "Your password could not be changed. Please try again in a few minutes.": "Votre mot de passe n'a pas pu être modifié. Réessayez dans quelques minutes."
 }

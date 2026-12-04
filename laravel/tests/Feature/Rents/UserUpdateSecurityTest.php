@@ -37,6 +37,43 @@ class UserUpdateSecurityTest extends RentsTestCase
         $this->assertSame('update-self@test.local', $user->fresh()->email);
     }
 
+    public function test_a_new_email_must_be_confirmed_again(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $user = $this->makeUser('customer', ['email' => 'old-address@test.local', 'email_verified_at' => now()]);
+
+        $this->api('PATCH', "users/{$user->id}", $this->profile('new-address@test.local'), $user, true)
+            ->assertOk()->assertJsonPath('email_changed', true);
+
+        $this->assertNull($user->fresh()->email_verified_at);
+        \Illuminate\Support\Facades\Notification::assertSentTo($user->fresh(), \Illuminate\Auth\Notifications\VerifyEmail::class);
+    }
+
+    public function test_same_email_keeps_the_account_verified(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $user = $this->makeUser('customer', ['email' => 'same-address@test.local', 'email_verified_at' => now()]);
+
+        // Other details changed, and the address only in letter case
+        $this->api('PATCH', "users/{$user->id}", $this->profile('Same-Address@test.local'), $user, true)
+            ->assertOk()->assertJsonPath('email_changed', false);
+
+        $this->assertNotNull($user->fresh()->email_verified_at);
+        \Illuminate\Support\Facades\Notification::assertNothingSent();
+    }
+
+    public function test_the_full_name_follows_first_and_last_name(): void
+    {
+        $user = $this->makeUser('customer', ['name' => 'Old Name', 'first_name' => 'Old', 'last_name' => 'Name']);
+
+        $profile = $this->profile($user->email);
+        $profile['firstName'] = '  Yasmine ';
+        $profile['lastName'] = 'El  Amrani';
+        $this->api('PATCH', "users/{$user->id}", $profile, $user, true)->assertOk();
+
+        $this->assertSame('Yasmine El Amrani', $user->fresh()->name);
+    }
+
     public function test_a_super_admin_can_change_any_profile(): void
     {
         $admin = $this->makeUser('super-admin');

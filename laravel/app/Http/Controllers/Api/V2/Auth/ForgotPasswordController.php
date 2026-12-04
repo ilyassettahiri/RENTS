@@ -38,9 +38,12 @@ class ForgotPasswordController extends Controller
             ], Response::HTTP_BAD_REQUEST);
 
         } catch (Throwable $ex) {
+            // The error text (mail server address, connection details...) stays in the server log:
+            // it was sent to the visitor.
+            report($ex);
+
             return response()->json([
-                'message' => 'Failed to send password reset link.',
-                'error' => $ex->getMessage()
+                'message' => __('The email could not be sent. Please try again in a few minutes.'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

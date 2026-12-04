@@ -29,8 +29,13 @@ class ResetPasswordController extends Controller
                 function ($user, $password) {
                     $this->resetPassword($user, $password);
 
-                    // Send success confirmation email
-                    Mail::to($user->email)->send(new PasswordResetSuccess($user));
+                    // Confirmation email. The new password is already saved: a mail failure made the
+                    // customer believe the reset had failed (and left the link usable).
+                    try {
+                        Mail::to($user->email)->send(new PasswordResetSuccess($user));
+                    } catch (Throwable $mailError) {
+                        report($mailError);
+                    }
                 }
             );
 
@@ -47,9 +52,11 @@ class ResetPasswordController extends Controller
             ], Response::HTTP_BAD_REQUEST);
 
         } catch (Throwable $e) {
+            // Details in the server log only (they were sent to the visitor).
+            report($e);
+
             return response()->json([
-                'message' => 'Something went wrong during the password reset.',
-                'error' => $e->getMessage()
+                'message' => __('Your password could not be changed. Please try again in a few minutes.'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
