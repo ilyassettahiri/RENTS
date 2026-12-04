@@ -1,5 +1,6 @@
 
 import typography from "assets/theme/base/typography";
+import i18n from "i18next";
 
 function configs(labels, datasets) {
   return {
@@ -8,6 +9,8 @@ function configs(labels, datasets) {
       datasets: [...datasets],
     },
     options: {
+      // Axis numbers in the portal language ("4 000" in French, not "4,000")
+      locale: i18n.language === "en" ? "en-GB" : "fr-FR",
       responsive: true,
       maintainAspectRatio: false,
       plugins: {

@@ -66,7 +66,8 @@ function StatCard({ title, value, icon, compare, compareLabel }) {
           width="2.75rem"
           height="2.75rem"
           borderRadius="md"
-          display="flex"
+          // Hidden on a phone: two cards per row leave no room beside the amount
+          display={{ xs: "none", sm: "flex" }}
           justifyContent="center"
           alignItems="center"
           flexShrink={0}
@@ -167,8 +168,9 @@ function Overview() {
         </Card>
       )}
 
-      <Grid container spacing={3}>
-        <Grid item xs={12} sm={6} lg={3}>
+      {/* Two figures per row on a phone (four full-width cards took a whole screen) */}
+      <Grid container spacing={{ xs: 2, sm: 3 }}>
+        <Grid item xs={6} lg={3}>
           <StatCard
             title="Today"
             icon="today"
@@ -178,7 +180,7 @@ function Overview() {
             compareLabel="vs yesterday"
           />
         </Grid>
-        <Grid item xs={12} sm={6} lg={3}>
+        <Grid item xs={6} lg={3}>
           <StatCard
             title="This month"
             icon="calendar_month"
@@ -189,10 +191,10 @@ function Overview() {
             compareLabel="vs same days last month"
           />
         </Grid>
-        <Grid item xs={12} sm={6} lg={3}>
+        <Grid item xs={6} lg={3}>
           <StatCard title="This year" icon="trending_up" value={money(f.this_year, cur)} />
         </Grid>
-        <Grid item xs={12} sm={6} lg={3}>
+        <Grid item xs={6} lg={3}>
           <StatCard title="Average per booking" icon="receipt_long" value={money(f.average_booking, cur)} />
         </Grid>
 

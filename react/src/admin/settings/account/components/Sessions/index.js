@@ -97,7 +97,14 @@ function Sessions() {
         {visible.map((s, i) => (
           <SoftBox key={s.id}>
             {i > 0 && <Divider />}
-            <SoftBox display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+            {/* Phone: the action goes under the dates, beside them they wrapped into 4 lines */}
+            <SoftBox
+              display="flex"
+              flexDirection={{ xs: "column", sm: "row" }}
+              justifyContent="space-between"
+              alignItems={{ xs: "flex-start", sm: "center" }}
+              gap={{ xs: 1, sm: 2 }}
+            >
               <SoftBox display="flex" alignItems="center" minWidth={0}>
                 <SoftBox color="text" px={{ xs: 0, md: 1.5 }} opacity={0.6} display="flex">
                   <Icon fontSize="default">{deviceIcon(s.device)}</Icon>
@@ -108,17 +115,25 @@ function Sessions() {
                   </SoftTypography>
                   <SoftTypography variant="caption" color="text" display="block">
                     {t("Signed in")} {when(s.created_at, locale)}
-                    {s.last_used_at ? ` · ${t("Last active")} ${when(s.last_used_at, locale)}` : ""}
                   </SoftTypography>
+                  {/* Own line: next to "Sign out" on a phone the two dates broke mid-phrase */}
+                  {s.last_used_at && (
+                    <SoftTypography variant="caption" color="text" display="block">
+                      {t("Last active")} {when(s.last_used_at, locale)}
+                    </SoftTypography>
+                  )}
                 </SoftBox>
               </SoftBox>
-              {s.current ? (
-                <SoftBadge variant="contained" size="xs" badgeContent={t("This device")} color="success" container />
-              ) : (
-                <SoftButton variant="text" color="error" size="small" onClick={() => signOutOne.ask(s.id)}>
-                  {t("Sign out")}
-                </SoftButton>
-              )}
+              {/* Lined up with the text above on a phone (icon + gap) */}
+              <SoftBox flexShrink={0} pl={{ xs: 5, sm: 0 }}>
+                {s.current ? (
+                  <SoftBadge variant="contained" size="xs" badgeContent={t("This device")} color="success" container />
+                ) : (
+                  <SoftButton variant="text" color="error" size="small" sx={{ ml: { xs: -1, sm: 0 } }} onClick={() => signOutOne.ask(s.id)}>
+                    {t("Sign out")}
+                  </SoftButton>
+                )}
+              </SoftBox>
             </SoftBox>
           </SoftBox>
         ))}

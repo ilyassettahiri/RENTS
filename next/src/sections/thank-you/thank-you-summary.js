@@ -248,7 +248,8 @@ export default function ThankYouSummary({ reservation }) {
                 <Typography variant="body2" color="text.secondary">
                   {t('Balance Due at Pick-up')}
                 </Typography>
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="bold">
+                {/* Amount on one line ("(≈" and "18 €)" were split on phones) */}
+                <Typography variant="subtitle2" color="text.secondary" fontWeight="bold" sx={{ whiteSpace: 'nowrap', flexShrink: 0, pl: 1 }}>
                   <ProductPriceSample price={balanceDue} />
                 </Typography>
               </Stack>

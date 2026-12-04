@@ -68,13 +68,16 @@ export default function VerificationView() {
   }
 
   return (
+    // Narrow and centred like the sign-in pages (it was a left-aligned page-wide block)
     <Container
+      maxWidth="sm"
       sx={{
         pt: { xs: 5, md: 10 },
         pb: { xs: 10, md: 15 },
+        textAlign: 'center',
       }}
     >
-      <Typography variant="h2" component="h1" paragraph>
+      <Typography variant="h3" component="h1" paragraph>
         {t('Verify Your Email')}
       </Typography>
 
@@ -108,12 +111,12 @@ export default function VerificationView() {
           </Button>
 
           {status === 'sent' && (
-            <Alert severity="success" sx={{ mt: 3, maxWidth: 560 }}>
+            <Alert severity="success" sx={{ mt: 3, textAlign: 'left' }}>
               {t('A new link has been sent. Check your inbox and your spam folder.')}
             </Alert>
           )}
           {status === 'error' && (
-            <Alert severity="error" sx={{ mt: 3, maxWidth: 560 }}>
+            <Alert severity="error" sx={{ mt: 3, textAlign: 'left' }}>
               {t('The email could not be sent. Please try again in a few minutes.')}
             </Alert>
           )}
@@ -124,7 +127,14 @@ export default function VerificationView() {
           <Typography variant="body1" paragraph sx={{ mt: 3 }}>
             {t('Sign in to get a new verification link.')}
           </Typography>
-          <Button component={RouterLink} href={paths.login} sx={{ mt: 1, px: 3, py: 1.5 }} color="primary" variant="contained">
+          {/* Back here after signing in, where the link can be resent (it went to the home page) */}
+          <Button
+            component={RouterLink}
+            href={`${paths.login}?redirect=${encodeURIComponent(paths.verification)}`}
+            sx={{ mt: 1, px: 3, py: 1.5 }}
+            color="primary"
+            variant="contained"
+          >
             {t('Sign in')}
           </Button>
         </>
