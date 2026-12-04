@@ -115,18 +115,18 @@
         <div class="content">
         @if($event === 'paid')
             <span class="badge-ok">{{ $tr('Payment received', 'Paiement reçu') }}</span>
-            <h2>{{ $tr('Thank you!', 'Merci !') }}</h2>
+            <h2>{{ $tr('Thank you!', 'Merci !') }}</h2>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
             <p>{{ $tr('We have received your payment for', 'Nous avons bien reçu votre paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Your listings stay online on RENTS.ma.', 'Vos annonces restent en ligne sur RENTS.ma.') }}</p>
             <div class="details-box">
                 @if($payment)
-                <div class="details-row"><span class="label">{{ $tr('Amount:', 'Montant :') }}</span><span class="value">{{ number_format((float) $payment->amount, fmod((float) $payment->amount, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',') }} MAD</span></div>
-                <div class="details-row"><span class="label">{{ $tr('Method:', 'Mode :') }}</span><span class="value">{{ $payment->payment_method === 'cash' ? $tr('Cash', 'Espèces') : $tr('Bank transfer', 'Virement bancaire') }}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Amount:', 'Montant :') }}</span><span class="value">{{ number_format((float) $payment->amount, fmod((float) $payment->amount, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',') }} MAD</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Method:', 'Mode :') }}</span><span class="value">{{ $payment->payment_method === 'cash' ? $tr('Cash', 'Espèces') : $tr('Bank transfer', 'Virement bancaire') }}</span></div>
                 @if($payment->transaction_id)
-                <div class="details-row"><span class="label">{{ $tr('Reference:', 'Référence :') }}</span><span class="value">{{ $payment->transaction_id }}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Reference:', 'Référence :') }}</span><span class="value">{{ $payment->transaction_id }}</span></div>
                 @endif
                 @endif
-                <div class="details-row"><span class="label">{{ $tr('Paid until:', 'Payé jusqu\'au :') }}</span><span class="value">{{ $day($store->subscription_ends_at) }}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Paid until:', 'Payé jusqu\'au :') }}</span><span class="value">{{ $day($store->subscription_ends_at) }}</span></div>
             </div>
         @else
             @if($event === 'hidden')
@@ -146,7 +146,7 @@
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
             <p>
                 @if($event === 'hidden')
-                    {{ $tr('We have not received the payment for', 'Nous n\'avons pas reçu le paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Travellers can no longer find or book your listings. Bookings already made are kept: please honour them. Your listings come back online as soon as your payment is recorded.', 'Les voyageurs ne peuvent plus trouver ni réserver vos annonces. Les réservations déjà faites sont conservées : merci de les honorer. Vos annonces reviennent en ligne dès l\'enregistrement de votre paiement.') }}
+                    {{ $tr('We have not received the payment for', 'Nous n\'avons pas reçu le paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Travellers can no longer find or book your listings. Bookings already made are kept: please honour them. Your listings come back online as soon as your payment is recorded.', 'Les voyageurs ne peuvent plus trouver ni réserver vos annonces. Les réservations déjà faites sont conservées : merci de les honorer. Vos annonces reviennent en ligne dès l\'enregistrement de votre paiement.') }}
                 @elseif($event === 'overdue')
                     {{ $tr('To keep the listings of', 'Pour garder les annonces de') }} <strong>{{ $name }}</strong> {{ $tr('online, please pay your subscription. Without payment they will be hidden on', 'en ligne, merci de régler votre abonnement. Sans paiement, elles seront masquées le') }} <strong>{{ $day($hiddenFrom) }}</strong>.
                 @else
@@ -154,8 +154,8 @@
                 @endif
             </p>
             <div class="details-box">
-                <div class="details-row"><span class="label">{{ $tr('Subscription:', 'Abonnement :') }}</span><span class="value">{{ $price }} {{ $tr('DH / month', 'DH / mois') }}</span></div>
-                <div class="details-row"><span class="label">{{ $tr('How to pay:', 'Comment payer :') }}</span><span class="value">{!! nl2br(e($howToPay)) !!}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('Subscription:', 'Abonnement :') }}</span><span class="value">{{ $price }} {{ $tr('DH / month', 'DH / mois') }}</span></div>
+                <div class="details-row"><span class="label">{{ $tr('How to pay:', 'Comment payer :') }}</span><span class="value">{!! nl2br(e($howToPay)) !!}</span></div>
             </div>
         @endif
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/listing/all" class="btn">{{ $tr('Open my store', 'Ouvrir ma boutique') }}</a></div>

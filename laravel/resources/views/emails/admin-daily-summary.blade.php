@@ -121,25 +121,25 @@
             @if(count($a['reports'] ?? []) || count($a['documents'] ?? []) || count($a['receipts'] ?? []) || count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']))
             <div class="section">{{ $tr('Needs action', 'À traiter') }}</div>
             @foreach($a['reports'] ?? [] as $r)
-                <div class="item">{{ $tr('Problem reported:', 'Signalement :') }} <a href="{{ $admin }}/reports/">{{ $r['name'] ?: $tr('a company', 'une société') }}</a> <span class="muted">{{ $fr ? (\App\Models\Report::LABELS_FR[$r['reason']] ?? $r['reason']) : str_replace('_', ' ', $r['reason']) }} · {{ $tr('since', 'depuis le') }} {{ $r['since'] }}</span></div>
+                <div class="item">{{ $tr('Problem reported:', 'Signalement :') }} <a href="{{ $admin }}/reports/">{{ $r['name'] ?: $tr('a company', 'une société') }}</a> <span class="muted">{{ $fr ? (\App\Models\Report::LABELS_FR[$r['reason']] ?? $r['reason']) : str_replace('_', ' ', $r['reason']) }} · {{ $tr('since', 'depuis le') }} {{ $r['since'] }}</span></div>
             @endforeach
             @foreach($a['documents'] ?? [] as $d)
-                <div class="item">{{ $tr('Documents to review:', 'Documents à vérifier :') }} <a href="{{ $admin }}/companies/{{ $d['id'] }}/">{{ $d['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $d['documents'] }} {{ $tr('document(s)', 'document(s)') }} · {{ $tr('since', 'depuis le') }} {{ $d['since'] }}</span></div>
+                <div class="item">{{ $tr('Documents to review:', 'Documents à vérifier :') }} <a href="{{ $admin }}/companies/{{ $d['id'] }}/">{{ $d['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $d['documents'] }} {{ $tr('document(s)', 'document(s)') }} · {{ $tr('since', 'depuis le') }} {{ $d['since'] }}</span></div>
             @endforeach
             @foreach($a['receipts'] ?? [] as $r)
-                <div class="item">{{ $tr('Payment to confirm:', 'Paiement à confirmer :') }} <a href="{{ $admin }}/payments/">{{ $r['name'] }}</a> <span class="muted">{{ $dh($r['amount']) }} · {{ $r['months'] }} {{ $tr('month(s)', 'mois') }}</span></div>
+                <div class="item">{{ $tr('Payment to confirm:', 'Paiement à confirmer :') }} <a href="{{ $admin }}/payments/">{{ $r['name'] }}</a> <span class="muted">{{ $dh($r['amount']) }} · {{ $r['months'] }} {{ $tr('month(s)', 'mois') }}</span></div>
             @endforeach
             @foreach($a['pending'] as $s)
-                <div class="item">{{ $tr('Waiting for review:', 'En attente de validation :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $s['city'] }} · {{ $tr('since', 'depuis le') }} {{ $s['since'] }}</span></div>
+                <div class="item">{{ $tr('Waiting for review:', 'En attente de validation :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] ?: $tr('Unnamed store', 'Boutique sans nom') }}</a> <span class="muted">{{ $s['city'] }} · {{ $tr('since', 'depuis le') }} {{ $s['since'] }}</span></div>
             @endforeach
             @foreach($a['hidden'] as $s)
-                <div class="item">{{ $tr('Unpaid, listings hidden:', 'Impayé, annonces masquées :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
+                <div class="item">{{ $tr('Unpaid, listings hidden:', 'Impayé, annonces masquées :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
             @endforeach
             @foreach($a['overdue'] as $s)
-                <div class="item">{{ $tr('Payment due:', 'Paiement en retard :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
+                <div class="item">{{ $tr('Payment due:', 'Paiement en retard :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $tr('ended', 'terminé le') }} {{ $s['ends_at'] }}</span></div>
             @endforeach
             @foreach($a['ending'] as $s)
-                <div class="item">{{ $tr('Ends soon:', 'Se termine bientôt :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $s['ends_at'] }}</span></div>
+                <div class="item">{{ $tr('Ends soon:', 'Se termine bientôt :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $s['ends_at'] }}</span></div>
             @endforeach
             @foreach($a['low_reviews'] as $r)
                 <div class="item">{{ str_repeat('★', $r['rating']) }} {{ $tr('review on', 'avis sur') }} <a href="{{ $admin }}/reviews/">{{ $r['listing'] ?: $tr('a listing', 'une annonce') }}</a> <span class="muted">{{ $r['store'] }}</span><br><span class="muted">“{{ $r['text'] }}”</span></div>
@@ -171,16 +171,16 @@
             @if($sys['failed_total'] || $sys['queue_stuck'])
             <div class="section">{{ $tr('Emails and background tasks', 'E-mails et tâches automatiques') }}</div>
             @if($sys['failed_total'])
-                <div class="item">{{ $sys['failed_total'] }} {{ $tr('failed (not sent):', 'en échec (non envoyés) :') }}
+                <div class="item">{{ $sys['failed_total'] }} {{ $tr('failed (not sent):', 'en échec (non envoyés) :') }}
                     @foreach($sys['failed_jobs'] as $j){{ $loop->first ? '' : ', ' }}{{ $j['job'] }} × {{ $j['count'] }}@endforeach
                 </div>
             @endif
             @if($sys['queue_stuck'])
                 <div class="item">{{ $sys['queue_waiting'] < 0
-                    ? $tr('The queue could not be reached: emails may not be going out.', "La file d'attente est injoignable : les e-mails ne partent peut-être pas.")
-                    : $sys['queue_waiting'] . ' ' . $tr('emails or tasks still waiting: the queue worker may be stopped.', "e-mails ou tâches encore en attente : le traitement de la file est peut-être arrêté.") }}</div>
+                    ? $tr('The queue could not be reached: emails may not be going out.', "La file d'attente est injoignable : les e-mails ne partent peut-être pas.")
+                    : $sys['queue_waiting'] . ' ' . $tr('emails or tasks still waiting: the queue worker may be stopped.', "e-mails ou tâches encore en attente : le traitement de la file est peut-être arrêté.") }}</div>
             @endif
-            <p class="muted">{{ $tr('On the server: php artisan queue:failed to see them, php artisan queue:retry all to send them again.', 'Sur le serveur : php artisan queue:failed pour les voir, php artisan queue:retry all pour les renvoyer.') }}</p>
+            <p class="muted">{{ $tr('On the server: php artisan queue:failed to see them, php artisan queue:retry all to send them again.', 'Sur le serveur : php artisan queue:failed pour les voir, php artisan queue:retry all pour les renvoyer.') }}</p>
             @endif
 
             <div class="btn-wrapper"><a href="{{ $admin }}/" class="btn">{{ $tr('Open the dashboard', 'Ouvrir le tableau de bord') }}</a></div>

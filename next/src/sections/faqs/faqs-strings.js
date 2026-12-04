@@ -21,7 +21,7 @@ const STRINGS = {
   },
   fr: {
     overline: "Centre d'aide et FAQ",
-    title: 'Comment pouvons-nous vous aider ?',
+    title: 'Comment pouvons-nous vous aider\u00a0?',
     subtitle:
       'Trouvez rapidement les réponses aux questions fréquentes sur les locations, les réservations et le paiement sur RENTS.ma.',
     searchPlaceholder: 'Rechercher une question, un mot-clé ou un sujet…',
@@ -30,7 +30,7 @@ const STRINGS = {
     openTopics: 'Ouvrir le menu des sujets',
     categories: 'Catégories',
     results: (q) => `Résultats pour « ${q} »`,
-    stillNeedHelp: "Besoin d'aide supplémentaire ?",
+    stillNeedHelp: "Besoin d'aide supplémentaire\u00a0?",
     supportText: 'Notre équipe vous répond pour toute question.',
     emailUs: 'Écrivez-nous',
     callSupport: 'Appelez-nous',

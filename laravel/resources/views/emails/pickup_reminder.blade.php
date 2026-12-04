@@ -138,41 +138,41 @@
         @endphp
         <div class="content">
             <span class="badge-upcoming">{{ $tr('Pickup Tomorrow', 'Prise en charge demain') }}</span>
-            <h2>{{ $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
+            <h2>{{ $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
             <p>{{ $tr('Hello', 'Bonjour') }} {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
-            <p>{!! $tr('This is a quick reminder that your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> starts tomorrow.', 'Petit rappel : votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> commence demain.') !!}</p>
+            <p>{!! $tr('This is a quick reminder that your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> starts tomorrow.', 'Petit rappel : votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> commence demain.') !!}</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Pickup Date:', 'Prise en charge :') }}</span>
+                    <span class="label">{{ $tr('Pickup Date:', 'Prise en charge :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
                 @unless(optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
-                    <span class="label">{{ $tr('Return Date:', 'Retour :') }}</span>
+                    <span class="label">{{ $tr('Return Date:', 'Retour :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
                 @if($due > 0)
                 <div class="details-row">
-                    <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>
+                    <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>
                     <span class="value">{{ $money($due) }} MAD</span>
                 </div>
                 @endif
                 @if($pickup)
                 <div class="details-row">
-                    <span class="label">{{ $tr('Pickup place:', 'Lieu :') }}</span>
+                    <span class="label">{{ $tr('Pickup place:', 'Lieu :') }}</span>
                     <span class="value"><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($pickup) }}" style="color:#2563eb;">{{ $pickup }}</a></span>
                 </div>
                 @endif
             </div>
 
             <div class="checklist">
-                <h4>📋 {{ $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
+                <h4>📋 {{ $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
                 @php
                     // By what was booked (2026-12-03): everyone was told to bring a driving licence
                     // and check the fuel, also for surf boards, luggage storage or an airport taxi.
@@ -184,7 +184,7 @@
                         ],
                         $kind === 'airport-taxis' => [
                             $tr('Send your flight number and arrival time to the company, so the driver can follow delays.', "Envoyez votre numéro de vol et votre heure d'arrivée au loueur, pour que le chauffeur suive les retards."),
-                            $tr('Keep your phone on when you land: the driver may call or message you on WhatsApp.', "Gardez votre téléphone allumé à l'atterrissage : le chauffeur peut vous appeler ou vous écrire sur WhatsApp."),
+                            $tr('Keep your phone on when you land: the driver may call or message you on WhatsApp.', "Gardez votre téléphone allumé à l'atterrissage : le chauffeur peut vous appeler ou vous écrire sur WhatsApp."),
                         ],
                         in_array($kind, ['activities', 'tours', 'excursions'], true) => [
                             $tr('Arrive a few minutes before the agreed time, with an ID card or passport.', "Arrivez quelques minutes avant l'heure convenue, avec une pièce d'identité ou un passeport."),
@@ -205,7 +205,7 @@
             </div>
 
             @if($shopPhone)
-            <p>{{ $tr('Questions about the time or the place? Contact', 'Une question sur l\'heure ou le lieu ? Contactez') }} <strong>{{ $shopName }}</strong>{{ $fr ? ' :' : ':' }} <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}" style="color:#2563eb;">{{ $shopPhone }}</a></p>
+            <p>{{ $tr('Questions about the time or the place? Contact', 'Une question sur l\'heure ou le lieu ? Contactez') }} <strong>{{ $shopName }}</strong>{{ $fr ? ' :' : ':' }} <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}" style="color:#2563eb;">{{ $shopPhone }}</a></p>
             <div class="btn-wrapper">
                 <a href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode($fr ? 'Bonjour, ma réservation n°' . $reservation->id . ' sur RENTS.ma commence demain.' : 'Hello, my RENTS.ma booking #' . $reservation->id . ' starts tomorrow.') }}" class="btn" style="background-color:#25D366;">{{ $tr('Message on WhatsApp', 'Écrire sur WhatsApp') }}</a>
             </div>

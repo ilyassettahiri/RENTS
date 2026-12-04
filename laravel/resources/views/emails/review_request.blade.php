@@ -30,9 +30,9 @@
         </div>
         <div class="content">
             @if($fr)
-                <h2>Merci d'avoir loué avec nous ! 🙏</h2>
+                <h2>Merci d'avoir loué avec nous&nbsp;! 🙏</h2>
                 <p>Bonjour {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
-                <p>Votre location <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée ?</p>
+                <p>Votre location <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée&nbsp;?</p>
                 <p>Votre avis aide les autres voyageurs à choisir, et aide {{ $store ?: 'le loueur' }} à s'améliorer. Ça prend moins d'une minute.</p>
             @else
                 <h2>Thanks for renting with us! 🙏</h2>
@@ -42,7 +42,7 @@
             @endif
 
             {{-- Each star opens the review page with that rating already chosen (they were plain text). --}}
-            <p style="text-align:center; color:#64748b; font-size:13px; margin:18px 0 0;">{{ $fr ? 'Touchez une étoile pour noter :' : 'Tap a star to rate:' }}</p>
+            <p style="text-align:center; color:#64748b; font-size:13px; margin:18px 0 0;">{{ $fr ? 'Touchez une étoile pour noter :' : 'Tap a star to rate:' }}</p>
             <div class="stars">
                 @for ($n = 1; $n <= 5; $n++)
                     <a href="{{ $reviewUrl }}&rating={{ $n }}" title="{{ $n }} {{ $fr ? ($n === 1 ? 'étoile' : 'étoiles') : ($n === 1 ? 'star' : 'stars') }}" style="color:#f59e0b; text-decoration:none; padding:0 3px;">★</a>
@@ -55,7 +55,7 @@
 
             <div class="note">
                 @if($fr)
-                    Pas besoin de compte : le bouton ouvre directement la page de votre avis. Seuls votre prénom et l'initiale de votre nom sont affichés.
+                    Pas besoin de compte&nbsp;: le bouton ouvre directement la page de votre avis. Seuls votre prénom et l'initiale de votre nom sont affichés.
                 @else
                     No account needed: the button opens your review page directly. Only your first name and last initial are shown.
                 @endif

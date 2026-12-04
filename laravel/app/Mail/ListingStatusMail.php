@@ -40,8 +40,8 @@ class ListingStatusMail extends Mailable implements ShouldQueue
 
         if ($fr) {
             $subject = $this->status === 'active'
-                ? "🎉 Bonne nouvelle ! Votre annonce « {$title} » est en ligne - RENTS.ma"
-                : "⚠️ Action requise : modifications demandées pour « {$title} » - RENTS.ma";
+                ? "🎉 Bonne nouvelle ! Votre annonce « {$title} » est en ligne - RENTS.ma"
+                : "⚠️ Action requise : modifications demandées pour « {$title} » - RENTS.ma";
         } else {
             $subject = $this->status === 'active'
                 ? "🎉 Great News! Your listing \"{$title}\" is now Live - RENTS.ma"

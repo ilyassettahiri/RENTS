@@ -33,7 +33,7 @@ class PickupReminderMail extends Mailable implements ShouldQueue
     public function build()
     {
         $subject = $this->lang === 'fr'
-            ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - RENTS.ma'
+            ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - RENTS.ma'
             : 'Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - RENTS.ma';
 
         // Replies go to the company of the booking (see App\Support\BookingReplyTo)

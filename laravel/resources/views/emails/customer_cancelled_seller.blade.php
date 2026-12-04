@@ -121,31 +121,31 @@
             <span class="badge-cancelled">{{ $tr('Cancellation Notice', 'Annulation') }}</span>
             <h2>{{ $tr('Reservation #' . $reservation->id . ' has been cancelled', 'La réservation n°' . $reservation->id . ' a été annulée') }}</h2>
             <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Original Start Date:', 'Début prévu :') }}</span>
+                    <span class="label">{{ $tr('Original Start Date:', 'Début prévu :') }}</span>
                     <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Original End Date:', 'Fin prévue :') }}</span>
+                    <span class="label">{{ $tr('Original End Date:', 'Fin prévue :') }}</span>
                     <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @if(!empty($cancelReason))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Reason Provided:', 'Motif indiqué :') }}</span>
+                    <span class="label">{{ $tr('Reason Provided:', 'Motif indiqué :') }}</span>
                     <span class="value">{{ $cancelReason }}</span>
                 </div>
                 @endif
             </div>
 
             <div class="info-alert">
-                💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
+                💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
             </div>
 
             <div class="btn-wrapper">

@@ -141,6 +141,7 @@ export default function FilteredListings({
   showCity = false,
   showCategory = false,
   cityOptions = null,
+  categoryOptions = null,
   emptyState = null,
 }) {
   const { t } = useTranslate();
@@ -195,12 +196,15 @@ export default function FilteredListings({
   // The page may know every city in advance (rental category pages); else the ones loaded
   const cities = cityOptions || derivedCities;
 
+  // Categories: the ones the page knows exist (city pages), else those of the listings loaded.
+  // Only the first page is loaded until a filter is on, so on /tamraght "Taxis d'aéroport" and
+  // "Activités" were missing from the list until another filter had been picked.
   const categories = useMemo(
     () =>
-      [...new Set(source.map((item) => item.attributes?.category).filter(Boolean))]
+      [...new Set([...(categoryOptions || []), ...source.map((item) => item.attributes?.category)].filter(Boolean))]
         .map((value) => ({ value, label: CATEGORY_LABEL[value] || value.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) }))
         .sort((x, y) => x.label.localeCompare(y.label)),
-    [source]
+    [source, categoryOptions]
   );
 
   const items = useMemo(() => applyListingFilters(source, state, sortBy, savedIds), [source, state, sortBy, savedIds]);
@@ -302,6 +306,8 @@ export default function FilteredListings({
 }
 
 FilteredListings.propTypes = {
+  // Category slugs with listings on this page (e.g. listedCategories.byCity[city])
+  categoryOptions: PropTypes.arrayOf(PropTypes.string),
   listings: PropTypes.array.isRequired,
   pagination: PropTypes.shape({ lastPage: PropTypes.number, total: PropTypes.number }),
   loading: PropTypes.bool,

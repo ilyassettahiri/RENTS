@@ -18,7 +18,10 @@ function SoftDatePicker({ input = {}, ...rest }) {
     // 3. Create a new flatpickr instance on the referenced DOM element
     // Month and weekday names in the portal language, weeks from Monday (they were English, from Sunday)
     const fpInstance = Flatpickr(inputRef.current, {
-      ...(String(i18n.language || "").startsWith("fr") ? { locale: French } : { locale: { firstDayOfWeek: 1 } }),
+      // Screen readers: "30 novembre 2026" (flatpickr's default order gave "novembre 30, 2026")
+      ...(String(i18n.language || "").startsWith("fr")
+        ? { locale: French, ariaDateFormat: "j F Y" }
+        : { locale: { firstDayOfWeek: 1 } }),
       ...rest,
     });
 

@@ -63,8 +63,18 @@ export const AuthContextProvider = ({ children }) => {
       return { role: mappedRole, profileData };
     } catch (err) {
       console.error("Error retrieving user data:", err);
-      return { role: 'customer', profileData: null };
+      // Not "customer": a busy server (429), an error or a dropped connection sent sellers to the
+      // "Become a seller" form. An expired login (401) is handled by the interceptor (to login).
+      return { role: null, profileData: null, failed: true };
     }
+  };
+
+  // One more try after a short wait (a busy server or a connection drop is often brief)
+  const fetchUserDataWithRetry = async () => {
+    const first = await fetchUserData();
+    if (!first.failed) return first;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return fetchUserData();
   };
 
   useEffect(() => {
@@ -79,15 +89,16 @@ export const AuthContextProvider = ({ children }) => {
         // (the sidebar needs has_store). Once the user is a seller with a store, the result
         // is reused for this login.
         const settled = settledRef.current;
-        const { role } = settled?.complete && settled.token === token
-          ? settled
-          : await fetchUserData();
+        const sameLogin = settled?.token === token;
+        let { role } = settled?.complete && sameLogin ? settled : await fetchUserDataWithRetry();
+        // Still failing: keep the last known role for this login, else stay on the page (no redirect)
+        if (role === null && sameLogin) role = settled.role;
 
         if (role === 'customer') {
           if (!location.pathname.startsWith('/auth/become-seller')) {
             navigate("/auth/become-seller", { replace: true });
           }
-        } else if (location.pathname.startsWith('/auth')) {
+        } else if (role && location.pathname.startsWith('/auth')) {
           navigate("/dashboard", { replace: true });
         }
       } else if (!location.pathname.startsWith('/auth')) {
@@ -115,7 +126,8 @@ export const AuthContextProvider = ({ children }) => {
     Cookies.set("authToken", newToken, cookieOptions(remember));
     setIsAuthenticated(true);
 
-    const { role } = await fetchUserData();
+    // If the check fails, the dashboard's own check tries again (no wrong "Become a seller")
+    const { role } = await fetchUserDataWithRetry();
     if (role === 'customer') {
       navigate("/auth/become-seller", { replace: true });
     } else {

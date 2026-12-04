@@ -109,7 +109,7 @@
         $storeName = $storeId ? optional(\App\Models\Onlinestore::withoutGlobalScopes()->find($storeId))->name : null;
         $waDigits = preg_replace('/\D+/', '', (string) $reservation->phone);
         $waText = $fr
-            ? 'Bonjour ' . (\App\Support\PersonName::display($reservation->first_name) ?: '') . ', ici ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' au sujet de votre réservation n°' . $reservation->id . ' : ' . ($reservation->listing->title ?? '') . '.'
+            ? 'Bonjour ' . (\App\Support\PersonName::display($reservation->first_name) ?: '') . ', ici ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' au sujet de votre réservation n°' . $reservation->id . ' : ' . ($reservation->listing->title ?? '') . '.'
             : 'Hello ' . (\App\Support\PersonName::display($reservation->first_name) ?: '') . ', this is ' . ($storeName ? $storeName . ' (RENTS.ma)' : 'RENTS.ma') . ' about your booking #' . $reservation->id . ': ' . ($reservation->listing->title ?? '') . '.';
         $waLink = strlen($waDigits) >= 8 ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode($waText) : null;
         $toCollect = max(0, (float) ($reservation->total ?? 0) - (float) ($reservation->total_paid ?? 0));
@@ -120,59 +120,59 @@
         </div>
         <div class="content">
             <span class="badge-new">{{ $tr('New Reservation', 'Nouvelle réservation') }}</span>
-            <h2>{{ $tr('You got a new booking! 🎉', 'Vous avez une nouvelle réservation ! 🎉') }}</h2>
+            <h2>{{ $tr('You got a new booking! 🎉', 'Vous avez une nouvelle réservation ! 🎉') }}</h2>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
-            <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
+                    <span class="label">{{ $tr('Reservation ID:', 'N° de réservation :') }}</span>
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
+                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
                     <span class="value">{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Phone / WhatsApp:', 'Téléphone / WhatsApp :') }}</span>
+                    <span class="label">{{ $tr('Phone / WhatsApp:', 'Téléphone / WhatsApp :') }}</span>
                     <span class="value">{{ $reservation->phone ?? $tr('N/A', 'Non renseigné') }}</span>
                 </div>
                 @php($oneDate = optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
-                    <span class="label">{{ $oneDate ? $tr('Date:', 'Date :') : $tr('Start Date:', 'Début :') }}</span>
+                    <span class="label">{{ $oneDate ? $tr('Date:', 'Date :') : $tr('Start Date:', 'Début :') }}</span>
                     <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 @unless($oneDate)
                 <div class="details-row">
-                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
                     <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
                 @if(!empty($reservation->persons))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Persons:', 'Personnes :') }}</span>
+                    <span class="label">{{ $tr('Persons:', 'Personnes :') }}</span>
                     <span class="value">{{ $reservation->persons }}</span>
                 </div>
                 @endif
                 @if(!empty($reservation->address))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Accommodation / address:', 'Hébergement / adresse :') }}</span>
+                    <span class="label">{{ $tr('Accommodation / address:', 'Hébergement / adresse :') }}</span>
                     <span class="value">{{ $reservation->address }}{{ $reservation->city ? ', ' . $reservation->city : '' }}</span>
                 </div>
                 @endif
                 @if(!empty($reservation->nationality))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Nationality:', 'Nationalité :') }}</span>
+                    <span class="label">{{ $tr('Nationality:', 'Nationalité :') }}</span>
                     <span class="value">{{ $reservation->nationality }}</span>
                 </div>
                 @endif
                 @if(isset($reservation->total))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Total Amount:', 'Montant total :') }}</span>
+                    <span class="label">{{ $tr('Total Amount:', 'Montant total :') }}</span>
                     <span class="value">{{ $money($reservation->total) }} MAD</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
+                    <span class="label">{{ $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
                     <span class="value" style="color:#b45309;">{{ $money($toCollect) }} MAD</span>
                 </div>
                 @endif

@@ -423,6 +423,10 @@ export default function HomeViewCity({ listingData, params, heroTitle, listedCat
           fetchPage={(page) => CrudService.getSearchCity(city, getsearchKeyword, page)}
           queryKey={['searchcity-filters', city, getsearchKeyword, isLoggedIn]}
           showCategory
+          // Not services, jobs, restaurants: the city search leaves them out (SearchController)
+          categoryOptions={((city !== 'morocco' && listedCategories?.byCity?.[city]) || listedCategories?.all || []).filter(
+            (value) => !['services', 'jobs', 'restaurants'].includes(value)
+          )}
           emptyState={
             getsearchKeyword ? (
               <SectionEmptyState

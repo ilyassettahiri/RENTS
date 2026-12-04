@@ -101,7 +101,7 @@
                     : ['ondelivery' => 'Pay the company at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
                 $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             @endphp
-            <h1>{{ $tr('Booking Confirmed!', 'Réservation confirmée !') }}</h1>
+            <h1>{{ $tr('Booking Confirmed!', 'Réservation confirmée !') }}</h1>
         </div>
 
         <!-- Content -->
@@ -112,7 +112,7 @@
             <!-- WhatsApp / Contact Info Box -->
             <div class="notice-box">
                 @if($fr)
-                <p>📲 <strong>Et maintenant :</strong> {{ $shopName ?: 'Le loueur' }} vous contactera très vite par <strong>WhatsApp</strong> ou <strong>e-mail</strong> pour confirmer l'heure et le lieu de prise en charge.</p>
+                <p>📲 <strong>Et maintenant&nbsp;:</strong> {{ $shopName ?: 'Le loueur' }} vous contactera très vite par <strong>WhatsApp</strong> ou <strong>e-mail</strong> pour confirmer l'heure et le lieu de prise en charge.</p>
                 @else
                 <p>📲 <strong>Next Steps:</strong> {{ $shopName ?: 'The rental company' }} will contact you shortly via <strong>WhatsApp</strong> or <strong>Email</strong> to confirm your exact pickup time and details.</p>
                 @endif
@@ -176,13 +176,13 @@
             </table>
 
             <!-- Reassurance: how cancelling works -->
-            <p style="font-size: 14px; color: #0F5132; background: #ECFDF3; border: 1px solid #B7EBC9; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;">✅ {{ $tr('Free cancellation up to 24 hours before pickup, from your booking page. Nothing to pay online: you pay the company at pickup.', "Annulation gratuite jusqu'à 24 heures avant la prise en charge, depuis la page de votre réservation. Rien à payer en ligne : vous payez le loueur à la prise en charge.") }}</p>
+            <p style="font-size: 14px; color: #0F5132; background: #ECFDF3; border: 1px solid #B7EBC9; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;">✅ {{ $tr('Free cancellation up to 24 hours before pickup, from your booking page. Nothing to pay online: you pay the company at pickup.', "Annulation gratuite jusqu'à 24 heures avant la prise en charge, depuis la page de votre réservation. Rien à payer en ligne : vous payez le loueur à la prise en charge.") }}</p>
 
             <p style="text-align:center; margin: 8px 0 20px;">
                 <a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/dashboard/reservation-detail/{{ $reservation->id }}"
                    style="display:inline-block; background:#0284C7; color:#ffffff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">{{ $tr('View my booking', 'Voir ma réservation') }}</a>
             </p>
-            <p style="font-size: 13px; color: #64748B; text-align:center;">{{ $tr('To open your booking, sign in with this email. First time? Use “Forgot password?” to set your password.', 'Pour ouvrir votre réservation, connectez-vous avec cet e-mail. Première fois ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.') }}</p>
+            <p style="font-size: 13px; color: #64748B; text-align:center;">{{ $tr('To open your booking, sign in with this email. First time? Use “Forgot password?” to set your password.', 'Pour ouvrir votre réservation, connectez-vous avec cet e-mail. Première fois ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.') }}</p>
         </div>
 
         <!-- Footer -->

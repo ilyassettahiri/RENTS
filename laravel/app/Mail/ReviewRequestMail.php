@@ -69,7 +69,7 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
     {
         $title = $this->reservation->listing->title ?? 'rents.ma';
         $subject = $this->lang === 'fr'
-            ? "Comment s'est passée votre location ? ({$title})"
+            ? "Comment s'est passée votre location ? ({$title})"
             : "How was your rental? ({$title})";
 
         return $this->subject($subject)->view('emails.review_request');

@@ -36,7 +36,7 @@ return [
     'dimensions' => "Les dimensions de l'image :attribute ne sont pas valides.",
     'distinct' => 'Le champ :attribute contient une valeur en double.',
     'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
-    'ends_with' => 'Le champ :attribute doit se terminer par une des valeurs suivantes : :values.',
+    'ends_with' => 'Le champ :attribute doit se terminer par une des valeurs suivantes : :values.',
     'enum' => "La valeur choisie pour :attribute n'est pas valide.",
     'exists' => "La valeur choisie pour :attribute n'est pas valide.",
     'file' => 'Le champ :attribute doit être un fichier.',
@@ -80,8 +80,8 @@ return [
         'numeric' => 'Le champ :attribute ne doit pas dépasser :max.',
         'string' => 'Le champ :attribute ne doit pas dépasser :max caractères.',
     ],
-    'mimes' => 'Le fichier :attribute doit être de type : :values.',
-    'mimetypes' => 'Le fichier :attribute doit être de type : :values.',
+    'mimes' => 'Le fichier :attribute doit être de type : :values.',
+    'mimetypes' => 'Le fichier :attribute doit être de type : :values.',
     'min' => [
         'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
         'file' => 'Le fichier :attribute doit faire au moins :min kilo-octets.',
@@ -100,7 +100,7 @@ return [
     'prohibits' => 'Le champ :attribute empêche :other d’être présent.',
     'regex' => "Le format du champ :attribute n'est pas valide.",
     'required' => 'Le champ :attribute est obligatoire.',
-    'required_array_keys' => 'Le champ :attribute doit contenir des entrées pour : :values.',
+    'required_array_keys' => 'Le champ :attribute doit contenir des entrées pour : :values.',
     'required_if' => 'Le champ :attribute est obligatoire quand :other vaut :value.',
     'required_unless' => "Le champ :attribute est obligatoire sauf si :other fait partie de :values.",
     'required_with' => 'Le champ :attribute est obligatoire quand :values est présent.',
@@ -114,7 +114,7 @@ return [
         'numeric' => 'Le champ :attribute doit valoir :size.',
         'string' => 'Le champ :attribute doit contenir :size caractères.',
     ],
-    'starts_with' => 'Le champ :attribute doit commencer par une des valeurs suivantes : :values.',
+    'starts_with' => 'Le champ :attribute doit commencer par une des valeurs suivantes : :values.',
     'string' => 'Le champ :attribute doit être un texte.',
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
     'unique' => 'Cette valeur de :attribute est déjà utilisée.',
@@ -125,7 +125,7 @@ return [
     // Messages people meet often, in plainer words
     'custom' => [
         'email' => [
-            'unique' => 'Un compte existe déjà avec cette adresse e-mail. Connectez-vous, ou utilisez « Mot de passe oublié ? ».',
+            'unique' => 'Un compte existe déjà avec cette adresse e-mail. Connectez-vous, ou utilisez « Mot de passe oublié ? ».',
             'exists' => "Aucun compte n'utilise cette adresse e-mail. Vérifiez-la, ou créez un compte.",
         ],
         'password' => [

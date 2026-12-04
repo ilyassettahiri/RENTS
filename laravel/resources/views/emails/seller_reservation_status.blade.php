@@ -119,14 +119,14 @@
             </span>
 
             @if($status === 'active')
-                <h2>{{ $tr('Rental Started! 🛵', 'Location commencée ! 🛵') }}</h2>
+                <h2>{{ $tr('Rental Started! 🛵', 'Location commencée ! 🛵') }}</h2>
                 <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
                 <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('is now marked as', 'est maintenant') }} <strong>{{ $tr('Active', 'en cours') }}</strong>. {{ $tr('The customer has picked up the vehicle.', 'Le client a récupéré la location.') }}</p>
 
             @elseif($status === 'ending_today')
                 <h2>{{ $tr('Return Scheduled Today ⌛', 'Retour prévu aujourd\'hui ⌛') }}</h2>
                 <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Reminder: Booking', 'Rappel : la réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('is scheduled to end today. Please inspect the vehicle upon return.', 'se termine aujourd\'hui. Pensez à vérifier la location à son retour.') }}</p>
+                <p>{{ $tr('Reminder: Booking', 'Rappel : la réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('for', 'pour') }} <strong>{{ $reservation->listing->title ?? $tr('your vehicle', 'votre location') }}</strong> {{ $tr('is scheduled to end today. Please inspect the vehicle upon return.', 'se termine aujourd\'hui. Pensez à vérifier la location à son retour.') }}</p>
 
             @elseif($status === 'overdue')
                 <h2>{{ $tr('Vehicle Not Returned ⚠️', 'Location non rendue ⚠️') }}</h2>
@@ -138,7 +138,7 @@
             @elseif($status === 'completed')
                 <h2>{{ $tr('Rental Completed 🎉', 'Location terminée 🎉') }}</h2>
                 <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('is successfully completed! Thank you for hosting on RENTS.ma.', 'est terminée ! Merci de proposer vos locations sur RENTS.ma.') }}</p>
+                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('is successfully completed! Thank you for hosting on RENTS.ma.', 'est terminée ! Merci de proposer vos locations sur RENTS.ma.') }}</p>
 
             @else
                 <h2>{{ $tr('Booking Status Updated', 'Statut de la réservation mis à jour') }}</h2>
@@ -149,19 +149,19 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Customer Name:', 'Nom du client :') }}</span>
+                    <span class="label">{{ $tr('Customer Name:', 'Nom du client :') }}</span>
                     <span class="value">{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Customer Phone:', 'Téléphone du client :') }}</span>
+                    <span class="label">{{ $tr('Customer Phone:', 'Téléphone du client :') }}</span>
                     <span class="value">{{ $reservation->phone ?? $tr('N/A', 'Non renseigné') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
+                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
                     <span class="value">{{ $date($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
                     <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
             </div>

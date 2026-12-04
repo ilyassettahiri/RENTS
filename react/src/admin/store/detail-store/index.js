@@ -943,10 +943,11 @@ function DetailStore() {
                             <Grid container spacing={3}>
                               <Grid item xs={12} sm={6}>
                                 <SoftBox p={1}>
+                                  {/* Was the English word "phone" as the example; tel opens the number keypad */}
                                   <FormField
-                                    type="text"
+                                    type="tel"
                                     label={t("Phone")}
-                                    placeholder="phone"
+                                    placeholder="+212 6 12 34 56 78"
                                     name="phone"
                                     value={phone.text}
                                     onChange={changePhoneHandler}

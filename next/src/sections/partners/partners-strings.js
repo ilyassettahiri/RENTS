@@ -85,7 +85,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     whoEligible: 'Uniquement les sociétés de location enregistrées au Maroc (SARL, SARL AU, SA…). Les particuliers et les auto-entrepreneurs ne peuvent pas publier.',
     whoWhat: 'Ce que vous pouvez proposer',
     metaTitle: 'Devenir partenaire – Proposez vos locations sur RENTS.ma',
-    metaDescription: `Sociétés de location enregistrées au Maroc : proposez vos locations et activités sur RENTS.ma et recevez des réservations de voyageurs étrangers. ${PRICE} DH par mois, premier mois offert.`,
+    metaDescription: `Sociétés de location enregistrées au Maroc\u00a0: proposez vos locations et activités sur RENTS.ma et recevez des réservations de voyageurs étrangers. ${PRICE} DH par mois, premier mois offert.`,
     breadcrumb: 'Devenir partenaire',
     heroTitle: 'Proposez vos locations sur RENTS.ma',
     heroText:
@@ -104,7 +104,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     stepsTitle: 'Comment ça marche',
     steps: [
       { title: 'Créez votre compte', text: 'Inscrivez-vous en tant que loueur en une minute.' },
-      { title: 'Vérifiez votre société', text: "Renseignez les informations de votre société et envoyez 4 documents : extrait du registre de commerce (Modèle J), attestation ICE, attestation de taxe professionnelle et pièce d'identité du gérant. Ils restent privés." },
+      { title: 'Vérifiez votre société', text: "Renseignez les informations de votre société et envoyez 4 documents\u00a0: extrait du registre de commerce (Modèle J), attestation ICE, attestation de taxe professionnelle et pièce d'identité du gérant. Ils restent privés." },
       { title: 'Nous vérifions vos documents', text: 'En général sous 24 heures. En attendant, vous pouvez déjà ajouter vos annonces et vos photos.' },
       { title: 'Mise en ligne', text: 'Une fois approuvée, vos annonces apparaissent sur RENTS.ma avec le badge Société vérifiée, et votre mois offert commence.' },
     ],
@@ -127,17 +127,17 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
 
     faqTitle: 'Questions fréquentes',
     faqs: [
-      { q: 'Faut-il une entreprise enregistrée ?', a: "Oui. RENTS.ma travaille uniquement avec des sociétés enregistrées, pour que les voyageurs réservent en toute confiance. Vous envoyez votre extrait du registre de commerce, vos attestations ICE et de taxe professionnelle et la pièce d'identité du gérant ; nous les vérifions avant la mise en ligne. Ils ne sont jamais affichés publiquement." },
-      { q: 'Comment les clients paient-ils ?', a: 'Les clients vous paient directement, à la prise en charge. RENTS.ma ne gère pas le paiement de la location.' },
-      { q: 'Puis-je proposer des tarifs à la semaine ou au mois ?', a: 'Oui. En plus de votre prix par jour, vous pouvez indiquer un prix par jour plus bas à partir de 7 jours et à partir de 30 jours. Les réservations utilisent automatiquement le bon tarif, et les voyageurs le voient sur votre annonce.' },
-      { q: "Comment payer l'abonnement ?", a: 'Par virement à RENTS SARL AU (les coordonnées sont dans votre espace loueur), puis envoyez le justificatif depuis Boutique > Abonnement. Nous le confirmons et votre mois est prolongé. Le paiement en espèces est aussi accepté.' },
-      { q: "Combien de temps prend l'approbation ?", a: "En général moins de 24 heures après l'envoi de vos documents. Vous recevez un e-mail dès que votre boutique est approuvée, ou si un document doit être remplacé." },
-      { q: "Que se passe-t-il si j'arrête de payer ?", a: `Vous recevez des rappels avant la fin de chaque mois. Après ${GRACE_DAYS} jours supplémentaires sans paiement, vos annonces sont masquées sur RENTS.ma (les réservations déjà faites sont conservées). Elles reviennent dès l'enregistrement de votre paiement.` },
-      { q: 'Puis-je proposer des annonces dans plusieurs villes et catégories ?', a: `Oui, l'abonnement à ${PRICE} DH couvre toutes les catégories et toutes les villes.` },
+      { q: 'Faut-il une entreprise enregistrée\u00a0?', a: "Oui. RENTS.ma travaille uniquement avec des sociétés enregistrées, pour que les voyageurs réservent en toute confiance. Vous envoyez votre extrait du registre de commerce, vos attestations ICE et de taxe professionnelle et la pièce d'identité du gérant\u00a0; nous les vérifions avant la mise en ligne. Ils ne sont jamais affichés publiquement." },
+      { q: 'Comment les clients paient-ils\u00a0?', a: 'Les clients vous paient directement, à la prise en charge. RENTS.ma ne gère pas le paiement de la location.' },
+      { q: 'Puis-je proposer des tarifs à la semaine ou au mois\u00a0?', a: 'Oui. En plus de votre prix par jour, vous pouvez indiquer un prix par jour plus bas à partir de 7 jours et à partir de 30 jours. Les réservations utilisent automatiquement le bon tarif, et les voyageurs le voient sur votre annonce.' },
+      { q: "Comment payer l'abonnement\u00a0?", a: 'Par virement à RENTS SARL AU (les coordonnées sont dans votre espace loueur), puis envoyez le justificatif depuis Boutique > Abonnement. Nous le confirmons et votre mois est prolongé. Le paiement en espèces est aussi accepté.' },
+      { q: "Combien de temps prend l'approbation\u00a0?", a: "En général moins de 24 heures après l'envoi de vos documents. Vous recevez un e-mail dès que votre boutique est approuvée, ou si un document doit être remplacé." },
+      { q: "Que se passe-t-il si j'arrête de payer\u00a0?", a: `Vous recevez des rappels avant la fin de chaque mois. Après ${GRACE_DAYS} jours supplémentaires sans paiement, vos annonces sont masquées sur RENTS.ma (les réservations déjà faites sont conservées). Elles reviennent dès l'enregistrement de votre paiement.` },
+      { q: 'Puis-je proposer des annonces dans plusieurs villes et catégories\u00a0?', a: `Oui, l'abonnement à ${PRICE} DH couvre toutes les catégories et toutes les villes.` },
     ],
 
-    finalTitle: 'Prêt à recevoir plus de réservations ?',
-    finalText: 'Créez votre compte loueur maintenant : le premier mois est offert.',
+    finalTitle: 'Prêt à recevoir plus de réservations\u00a0?',
+    finalText: 'Créez votre compte loueur maintenant\u00a0: le premier mois est offert.',
   },
 });
 

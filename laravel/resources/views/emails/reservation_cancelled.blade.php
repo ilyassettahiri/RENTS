@@ -128,15 +128,15 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Reason:', 'Motif :') }}</span>
+                    <span class="label">{{ $tr('Reason:', 'Motif :') }}</span>
                     <span class="value">{{ $reasonText }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
+                    <span class="label">{{ $tr('Start Date:', 'Début :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
+                    <span class="label">{{ $tr('End Date:', 'Fin :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
             </div>
@@ -147,7 +147,7 @@
                 $shopName = optional($shop)->name ?: optional(optional($listing)->user)->name;
                 $shopPhone = optional($shop)->phone ?: optional(optional($listing)->user)->phone_number;
             @endphp
-            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ $money($reservation->total_paid) }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
+            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ $money($reservation->total_paid) }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
             @if($shopPhone)
                 <br><strong>{{ $shopName }}</strong> · <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}">{{ $shopPhone }}</a>
             @endif
@@ -155,7 +155,7 @@
             @else
             <p>{{ $tr('You have nothing to pay for this booking.', "Vous n'avez rien à payer pour cette réservation.") }}</p>
             @endif
-            <p>{{ $tr('Other companies may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
+            <p>{{ $tr('Other companies may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
 
             <div class="btn-wrapper">
                 <a href="{{ $searchUrl }}" class="btn">{{ $tr('Find Another Rental', 'Trouver une autre location') }}</a>

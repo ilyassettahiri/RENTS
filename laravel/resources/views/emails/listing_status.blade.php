@@ -141,9 +141,9 @@
         <div class="content">
             @if($status === 'active')
                 <span class="badge-approved">✓ {{ $tr('Listing Approved', 'Annonce approuvée') }}</span>
-                <h2>{{ $tr('Your listing is now live! 🚀', 'Votre annonce est en ligne ! 🚀') }}</h2>
+                <h2>{{ $tr('Your listing is now live! 🚀', 'Votre annonce est en ligne ! 🚀') }}</h2>
                 <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Great news! Your listing', 'Bonne nouvelle ! Votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong> {{ $tr('has passed admin review and is now published on', 'a été validée et est maintenant publiée sur') }} <strong>RENTS.ma</strong>.</p>
+                <p>{{ $tr('Great news! Your listing', 'Bonne nouvelle ! Votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong> {{ $tr('has passed admin review and is now published on', 'a été validée et est maintenant publiée sur') }} <strong>RENTS.ma</strong>.</p>
             @else
                 <span class="badge-rejected">⚠️ {{ $tr('Action Required', 'Action requise') }}</span>
                 <h2>{{ $tr('Updates needed for your listing', 'Modifications nécessaires pour votre annonce') }}</h2>
@@ -152,7 +152,7 @@
 
                 @if(!empty($reason))
                     <div class="reason-box">
-                        <strong>{{ $tr('Reason from Review Team:', 'Motif de notre équipe :') }}</strong><br>
+                        <strong>{{ $tr('Reason from Review Team:', 'Motif de notre équipe :') }}</strong><br>
                         {{ $reason }}
                     </div>
                 @endif
@@ -160,11 +160,11 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Listing Title:', 'Titre :') }}</span>
+                    <span class="label">{{ $tr('Listing Title:', 'Titre :') }}</span>
                     <span class="value">{{ $listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Category:', 'Catégorie :') }}</span>
+                    <span class="label">{{ $tr('Category:', 'Catégorie :') }}</span>
                     <span class="value">{{ $fr ? ([
                         'motorcycles' => 'Scooters et motos', 'scooters' => 'Scooters', 'cars' => 'Voitures',
                         'surf' => 'Surf', 'bicycles' => 'Vélos', 'airport-taxis' => 'Taxis aéroport',
@@ -176,7 +176,7 @@
                 </div>
                 @if(isset($listing->price))
                 <div class="details-row">
-                    <span class="label">{{ $tr('Price per day:', 'Prix par jour :') }}</span>
+                    <span class="label">{{ $tr('Price per day:', 'Prix par jour :') }}</span>
                     <span class="value">{{ $money($listing->price) }} MAD</span>
                 </div>
                 @endif

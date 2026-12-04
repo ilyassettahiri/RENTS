@@ -99,8 +99,8 @@
             $site = 'https://rents.ma/' . ($fr ? 'fr' : 'en');
         @endphp
         <div class="content">
-            <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ $user->first_name ?: ($user->name ?: '') }}{{ $fr ? ' !' : '!' }} 👋</h2>
-            <p>{!! $tr('Thank you for joining <strong>RENTS.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>RENTS.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
+            <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ $user->first_name ?: ($user->name ?: '') }}{{ $fr ? ' !' : '!' }} 👋</h2>
+            <p>{!! $tr('Thank you for joining <strong>RENTS.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>RENTS.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
 
             <div class="features">
                 <ul>

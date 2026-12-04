@@ -105,7 +105,7 @@ const STRINGS = {
     missionTitle: "Louer à l'étranger doit être rassurant",
     mission: [
       "Louer un scooter ou une voiture dans un pays qu'on ne connaît pas, c'est souvent un numéro sur un flyer, pas de contrat et aucune idée de qui est en face.",
-      "Nous avons créé RENTS.ma à Tamraght, près d'Agadir, pour changer cela : un seul endroit où chaque offre vient d'une vraie société immatriculée, avec des prix clairs, de vrais avis et une équipe vers qui se tourner en cas de problème.",
+      "Nous avons créé RENTS.ma à Tamraght, près d'Agadir, pour changer cela\u00a0: un seul endroit où chaque offre vient d'une vraie société immatriculée, avec des prix clairs, de vrais avis et une équipe vers qui se tourner en cas de problème.",
     ],
     missionPoints: [
       'Sociétés immatriculées uniquement',
@@ -124,7 +124,7 @@ const STRINGS = {
       {
         title: 'Documents examinés',
         description:
-          'Notre équipe examine les documents de la société : registre de commerce (RC), ICE, taxe professionnelle et pièce d’identité du gérant.',
+          'Notre équipe examine les documents de la société\u00a0: registre de commerce (RC), ICE, taxe professionnelle et pièce d’identité du gérant.',
       },
       {
         title: 'Validée par notre équipe',
@@ -179,7 +179,7 @@ const STRINGS = {
       },
     ],
     imageAlt: 'Séjour surf sur la côte marocaine',
-    helpTitle: 'Des questions ? Nous sommes là pour vous aider.',
+    helpTitle: 'Des questions\u00a0? Nous sommes là pour vous aider.',
     helpText: 'Consultez les réponses aux questions fréquentes ou écrivez à notre équipe.',
     helpFaq: 'Lire la FAQ',
     helpContact: 'Nous contacter',

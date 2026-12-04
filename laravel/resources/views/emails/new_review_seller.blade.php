@@ -126,9 +126,9 @@
         </div>
         <div class="content">
             <span class="badge-review">{{ $tr('New Customer Review', 'Nouvel avis client') }}</span>
-            <h2>{{ $tr('You\'ve got new feedback! ⭐', 'Vous avez reçu un nouvel avis ! ⭐') }}</h2>
+            <h2>{{ $tr('You\'ve got new feedback! ⭐', 'Vous avez reçu un nouvel avis ! ⭐') }}</h2>
             <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-            <p>{{ $tr('A customer has just left a review for your listing:', 'Un client vient de laisser un avis sur votre annonce :') }} <strong>{{ $review->listing->title ?? $tr('Rental Item', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('A customer has just left a review for your listing:', 'Un client vient de laisser un avis sur votre annonce :') }} <strong>{{ $review->listing->title ?? $tr('Rental Item', 'Votre annonce') }}</strong>.</p>
 
             <div class="stars">
                 @for ($i = 1; $i <= 5; $i++)
@@ -151,20 +151,20 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
+                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
                     <span class="value">{{ \App\Support\PersonName::display($review->user->name ?? $review->author_name) ?? $tr('Verified Renter', 'Client vérifié') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Listing:', 'Annonce :') }}</span>
+                    <span class="label">{{ $tr('Listing:', 'Annonce :') }}</span>
                     <span class="value">{{ $review->listing->title ?? $tr('Listing', 'Annonce') }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Date:', 'Date :') }}</span>
+                    <span class="label">{{ $tr('Date:', 'Date :') }}</span>
                     <span class="value">{{ $fr ? \Carbon\Carbon::parse($review->created_at)->locale('fr')->translatedFormat('j F Y') : \Carbon\Carbon::parse($review->created_at)->format('M d, Y') }}</span>
                 </div>
             </div>
 
-            <p>{{ $tr('Maintaining high ratings increases your listing visibility and booking rates on RENTS.ma!', 'De bonnes notes rendent votre annonce plus visible et vous apportent plus de réservations sur RENTS.ma !') }}</p>
+            <p>{{ $tr('Maintaining high ratings increases your listing visibility and booking rates on RENTS.ma!', 'De bonnes notes rendent votre annonce plus visible et vous apportent plus de réservations sur RENTS.ma !') }}</p>
 
             <div class="btn-wrapper">
                 <a href="https://accounts.rents.ma/review/detail-review/{{ $review->id }}" class="btn">{{ $tr('View & Reply to Review', 'Voir et répondre à l\'avis') }}</a>

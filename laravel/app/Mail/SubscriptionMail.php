@@ -43,12 +43,12 @@ class SubscriptionMail extends Mailable implements ShouldQueue
         $subject = match ($this->event) {
             'remind_7' => $fr ? ($trial ? "Votre mois offert se termine dans 7 jours - {$name}" : "Votre abonnement se termine dans 7 jours - {$name}")
                               : ($trial ? "Your free month ends in 7 days - {$name}" : "Your subscription ends in 7 days - {$name}"),
-            'remind_1' => $fr ? "Dernier jour : renouvelez l'abonnement de {$name}" : "Last day: renew the subscription of {$name}",
+            'remind_1' => $fr ? "Dernier jour : renouvelez l'abonnement de {$name}" : "Last day: renew the subscription of {$name}",
             // sent by hand from the admin dashboard, any time before the end
-            'remind' => $fr ? "Rappel : abonnement de {$name} - RENTS.ma" : "Reminder: subscription of {$name} - RENTS.ma",
+            'remind' => $fr ? "Rappel : abonnement de {$name} - RENTS.ma" : "Reminder: subscription of {$name} - RENTS.ma",
             'overdue' => $fr ? "Paiement en attente pour {$name} - vos annonces restent en ligne quelques jours" : "Payment due for {$name} - your listings stay online a few more days",
             'hidden' => $fr ? "Vos annonces sont masquées sur RENTS.ma - {$name}" : "Your listings are hidden on RENTS.ma - {$name}",
-            default => $fr ? "Paiement reçu, merci ! - {$name}" : "Payment received, thank you! - {$name}",
+            default => $fr ? "Paiement reçu, merci ! - {$name}" : "Payment received, thank you! - {$name}",
         };
 
         return $this->subject($subject)->view('emails.subscription');

@@ -38,7 +38,7 @@ class StoreReviewMail extends Mailable implements ShouldQueue
         $fr = $this->lang === 'fr';
         $name = $this->store->name ?: ($fr ? 'votre boutique' : 'your store');
         $subject = match ($this->event) {
-            'admin_new' => ($this->resubmitted ? ($fr ? 'Demande mise à jour : ' : 'Updated application: ') : ($fr ? 'Nouvelle boutique à valider : ' : 'New store to review: ')) . $name,
+            'admin_new' => ($this->resubmitted ? ($fr ? 'Demande mise à jour : ' : 'Updated application: ') : ($fr ? 'Nouvelle boutique à valider : ' : 'New store to review: ')) . $name,
             'received' => $fr ? 'Votre boutique est en cours de validation - RENTS.ma' : 'Your store is under review - RENTS.ma',
             'approved' => $fr ? "🎉 {$name} est approuvée sur RENTS.ma" : "🎉 {$name} is approved on RENTS.ma",
             'suspended' => $fr ? "Votre boutique {$name} est suspendue - RENTS.ma" : "Your store {$name} is suspended - RENTS.ma",
