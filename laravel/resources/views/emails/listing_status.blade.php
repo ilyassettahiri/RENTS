@@ -184,7 +184,23 @@
 
             <div class="btn-wrapper">
                 @if($status === 'active')
-                    <a href="https://accounts.rents.ma/listing/all" class="btn-blue">{{ $tr('View Public Listing', 'Voir mes annonces') }}</a>
+                    {{-- The button promised the public page but opened the portal list. Same address rule
+                         as the site's listing cards (listingPath in next/src/utils/listing-seo.js). --}}
+                    @php
+                        $citySlug = strtolower(preg_replace('/\s+/', '-', trim((string) $listing->city)));
+                        // Excursions and jobs have no public page (as in ReviewRequestMail::reviewUrl).
+                        $publicUrl = ($listing->url && $citySlug && $listing->category && !in_array($listing->category, ['excursions', 'jobs'], true))
+                            ? 'https://rents.ma/' . ($fr ? 'fr' : 'en') . '/' . (in_array($listing->category, ['services', 'tours', 'activities'], true)
+                                ? "{$listing->category}/{$citySlug}/{$listing->url}"
+                                : "{$citySlug}/{$listing->category}/{$listing->url}")
+                            : null;
+                    @endphp
+                    @if($publicUrl)
+                        <a href="{{ $publicUrl }}" class="btn-blue">{{ $tr('View Public Listing', 'Voir l\'annonce en ligne') }}</a>
+                        <p style="margin:14px 0 0; font-size:13px;"><a href="https://accounts.rents.ma/listing/all" style="color:#2563eb;">{{ $tr('Manage my listings', 'Gérer mes annonces') }}</a></p>
+                    @else
+                        <a href="https://accounts.rents.ma/listing/all" class="btn-blue">{{ $tr('View my listings', 'Voir mes annonces') }}</a>
+                    @endif
                 @else
                     <a href="https://accounts.rents.ma/listing/all" class="btn-dark">{{ $tr('Edit & Resubmit Listing', 'Modifier et renvoyer l\'annonce') }}</a>
                 @endif

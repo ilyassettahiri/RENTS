@@ -19,7 +19,7 @@ export const metadata = {
 export default function ReviewInvitePage({ params, searchParams }) {
   return (
     <MainLayout>
-      <ReviewInviteView id={String(params.id)} exp={searchParams?.exp ? String(searchParams.exp) : ''} sig={searchParams?.sig ? String(searchParams.sig) : ''} />
+      <ReviewInviteView id={String(params.id)} exp={searchParams?.exp ? String(searchParams.exp) : ''} sig={searchParams?.sig ? String(searchParams.sig) : ''} initialRating={Number(searchParams?.rating) || 0} />
     </MainLayout>
   );
 }

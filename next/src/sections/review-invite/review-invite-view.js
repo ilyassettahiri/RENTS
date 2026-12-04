@@ -25,17 +25,23 @@ import Iconify from 'src/components/iconify';
 // guests have an account with a password they never saw, so the old sign-in-first form got no
 // reviews.
 
+// Same minimum as the server (ReviewInviteController: description min:10).
+const MIN_LENGTH = 10;
+
 const IMAGE_BASE = process.env.NEXT_PUBLIC_IMAGE_LISTING_SMALL || 'https://cdn.rents.ma/storage/listingsmall/';
 
-export default function ReviewInviteView({ id, exp, sig }) {
+export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
   const { t, currentLang } = useTranslate();
   const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
   const [state, setState] = useState({ loading: true });
-  const [rating, setRating] = useState(0);
+  // A star tapped in the email arrives as ?rating=1..5 and is chosen already.
+  const [rating, setRating] = useState(Number.isInteger(initialRating) && initialRating >= 1 && initialRating <= 5 ? initialRating : 0);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+
+  const textLength = text.trim().length;
 
   const query = `exp=${encodeURIComponent(exp || '')}&sig=${encodeURIComponent(sig || '')}`;
 
@@ -103,7 +109,15 @@ export default function ReviewInviteView({ id, exp, sig }) {
 
         <Box>
           <Typography variant="subtitle2" sx={{ mb: 1 }}>{t('reviewInviteRating')}</Typography>
-          <Rating size="large" value={rating} onChange={(e, v) => setRating(v || 0)} />
+          {/* Larger stars with space between them: at 28 px a thumb often picked the star next to it */}
+          <Rating
+            size="large"
+            value={rating}
+            onChange={(e, v) => setRating(v || 0)}
+            getLabelText={(v) => t('ratingStars', { count: v })}
+            emptyLabelText={t('ratingEmpty')}
+            sx={{ gap: { xs: 0.75, md: 0.5 }, '& .MuiRating-icon svg': { width: { xs: 44, md: 40 }, height: { xs: 44, md: 40 } } }}
+          />
         </Box>
 
         <TextField
@@ -119,9 +133,16 @@ export default function ReviewInviteView({ id, exp, sig }) {
 
         {error && <Typography color="error" variant="body2">{error}</Typography>}
 
-        <Button size="large" variant="contained" disabled={!rating || text.trim().length < 10 || sending} onClick={send}>
+        <Button size="large" variant="contained" disabled={!rating || textLength < MIN_LENGTH || sending} onClick={send}>
           {sending ? t('reportSending') : t('reviewInviteSend')}
         </Button>
+        {/* Why the button is grey: it waited silently for a rating and 10 characters, so a short
+            "Super !" looked like a broken button (the server needs 10 characters too). */}
+        {(!rating || textLength < MIN_LENGTH) && !sending && (
+          <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center', mt: -1.5 }} aria-live="polite">
+            {!rating ? t('reviewInviteNeedRating') : t('reviewInviteNeedText', { count: MIN_LENGTH - textLength })}
+          </Typography>
+        )}
         <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>{t('reviewInvitePublic')}</Typography>
       </Stack>
     );
@@ -138,7 +159,7 @@ export default function ReviewInviteView({ id, exp, sig }) {
   );
 }
 
-ReviewInviteView.propTypes = { id: PropTypes.string.isRequired, exp: PropTypes.string, sig: PropTypes.string };
+ReviewInviteView.propTypes = { id: PropTypes.string.isRequired, exp: PropTypes.string, sig: PropTypes.string, initialRating: PropTypes.number };
 
 function Message({ icon, color = 'text.secondary', title, text, href, action }) {
   return (

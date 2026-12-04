@@ -16,7 +16,7 @@
         .header { background-color: #1e90ff; padding: 25px 30px; text-align: center; }
         .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; }
         .content { padding: 35px 30px; }
-        .stars { font-size: 30px; letter-spacing: 4px; color: #f59e0b; text-align: center; margin: 10px 0 20px; }
+        .stars { font-size: 36px; letter-spacing: 0; color: #f59e0b; text-align: center; margin: 10px 0 20px; }
         .btn-wrapper { text-align: center; margin: 28px 0 18px; }
         .btn { background-color: #2563eb; color: #ffffff !important; padding: 13px 30px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block; font-size: 15px; }
         .note { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #475569; }
@@ -41,7 +41,13 @@
                 <p>Your review helps other travellers choose, and helps {{ $store ?: 'the company' }} get better. It takes less than a minute.</p>
             @endif
 
-            <div class="stars">★★★★★</div>
+            {{-- Each star opens the review page with that rating already chosen (they were plain text). --}}
+            <p style="text-align:center; color:#64748b; font-size:13px; margin:18px 0 0;">{{ $fr ? 'Touchez une étoile pour noter :' : 'Tap a star to rate:' }}</p>
+            <div class="stars">
+                @for ($n = 1; $n <= 5; $n++)
+                    <a href="{{ $reviewUrl }}&rating={{ $n }}" title="{{ $n }} {{ $fr ? ($n === 1 ? 'étoile' : 'étoiles') : ($n === 1 ? 'star' : 'stars') }}" style="color:#f59e0b; text-decoration:none; padding:0 3px;">★</a>
+                @endfor
+            </div>
 
             <div class="btn-wrapper">
                 <a href="{{ $reviewUrl }}" class="btn">{{ $fr ? 'Laisser un avis' : 'Leave a review' }}</a>
