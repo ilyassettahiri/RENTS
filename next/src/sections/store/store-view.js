@@ -131,6 +131,16 @@ export default function StoreView({ params, storeData: serverStoreData }) {
     filters.state.priceRange.end !== 0;
 
   const notFound = !dataFiltered.length && canReset;
+  // Phone filter panel: active filters on the "Filters" button, live count on its bottom button
+  const activeFilters = [
+    filters.state.rating !== '',
+    filters.state.category !== 'all',
+    filters.state.priceRange.start !== 0 || filters.state.priceRange.end !== 0,
+  ].filter(Boolean).length;
+  // No button for a shop without listings ("no offers with these filters" with no filter on)
+  let resultLabel;
+  if (dataFiltered.length) resultLabel = t('showResults', { count: dataFiltered.length });
+  else if (canReset) resultLabel = t('showResultsNone');
 
   const handleSortBy = useCallback((newValue) => {
     setSortBy(newValue);
@@ -164,6 +174,7 @@ export default function StoreView({ params, storeData: serverStoreData }) {
               onClose={mobileOpen.onFalse}
               options={opts}
               availableCategories={availableCategories}
+              resultLabel={resultLabel}
             />
           </Box>
 
@@ -193,11 +204,12 @@ export default function StoreView({ params, storeData: serverStoreData }) {
                   sx={{
                     display: { md: 'none' },
                     borderRadius: '10px',
-                    borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
+                    borderColor: (theme) => (activeFilters ? theme.palette.text.primary : alpha(theme.palette.grey[500], 0.2)),
                     fontWeight: 600,
                   }}
                 >
                   {t('Filters')}
+                  {activeFilters > 0 && ` (${activeFilters})`}
                 </Button>
 
                 <ToggleButtonGroup

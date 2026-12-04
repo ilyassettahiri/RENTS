@@ -27,6 +27,7 @@ export default function ProductFilters({
   filters,
   options,
   availableCategories,
+  resultLabel,
 }) {
   const { t } = useTranslate();
   // Prices are filtered in MAD, the currency shown first on the cards (was € / $).
@@ -220,6 +221,16 @@ export default function ProductFilters({
         </div>
 
               <div className={styles.scroll}>{panels}</div>
+
+              {/* Phones: the drawer covers the results, so nothing showed what a filter did until
+                  it was closed with the small X. The button gives the count and closes it. */}
+              {resultLabel && (
+                <div className={styles.drawerFoot}>
+                  <button type="button" className={styles.showButton} onClick={onClose}>
+                    {resultLabel}
+                  </button>
+                </div>
+              )}
             </aside>
           </>,
           document.body
@@ -253,6 +264,8 @@ ProductFilters.propTypes = {
   }).isRequired,
   // Categories present in this store; when given, only those are offered.
   availableCategories: PropTypes.arrayOf(PropTypes.string),
+  // Phone drawer: text of the bottom button that closes it ("Show 12 offers"); none if not given.
+  resultLabel: PropTypes.string,
 };
 
 function Block({ title, icon, children }) {

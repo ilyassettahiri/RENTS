@@ -288,6 +288,24 @@
     padding: 0 20px 24px;
   }
 
+  .drawerFoot {
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(145, 158, 171, 0.2);
+  }
+
+  .showButton {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: #212b36;
+    cursor: pointer;
+  }
+
   .backdrop {
     position: fixed;
     inset: 0;

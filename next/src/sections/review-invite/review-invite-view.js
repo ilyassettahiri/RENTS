@@ -83,7 +83,27 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
     );
   } else if (state.invalid) {
     body = (
-      <Message icon="solar:link-broken-bold-duotone" title={t('reviewInviteInvalidTitle')} text={t('reviewInviteInvalidText')} href={`/${lang}`} action={t('Back Home')} />
+      <Message
+        icon="solar:link-broken-bold-duotone"
+        title={t('reviewInviteInvalidTitle')}
+        text={t('reviewInviteInvalidText')}
+        href={`/${lang}`}
+        action={t('Back Home')}
+        // The text said "write to us on WhatsApp" with nothing to tap: the button opens the chat
+        // with the booking number already written, so the team can send a new link.
+        extra={
+          <Button
+            variant="contained"
+            color="success"
+            startIcon={<Iconify icon="ic:baseline-whatsapp" />}
+            href={`https://wa.me/212673044836?text=${encodeURIComponent(t('reviewInviteWhatsappText', { id }))}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('reviewInviteWhatsapp')}
+          </Button>
+        }
+      />
     );
   } else if (done || data?.reason === 'already_reviewed') {
     body = (
@@ -161,15 +181,18 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
 
 ReviewInviteView.propTypes = { id: PropTypes.string.isRequired, exp: PropTypes.string, sig: PropTypes.string, initialRating: PropTypes.number };
 
-function Message({ icon, color = 'text.secondary', title, text, href, action }) {
+function Message({ icon, color = 'text.secondary', title, text, href, action, extra }) {
   return (
     <Stack spacing={2} alignItems="center" sx={{ textAlign: 'center', py: 2 }}>
       <Iconify icon={icon} width={56} sx={{ color }} />
       <Typography variant="h6">{title}</Typography>
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>{text}</Typography>
-      <Button variant="outlined" href={href}>{action}</Button>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ width: { xs: 1, sm: 'auto' } }}>
+        {extra}
+        <Button variant="outlined" href={href}>{action}</Button>
+      </Stack>
     </Stack>
   );
 }
 
-Message.propTypes = { icon: PropTypes.string, color: PropTypes.string, title: PropTypes.string, text: PropTypes.string, href: PropTypes.string, action: PropTypes.string };
+Message.propTypes = { icon: PropTypes.string, color: PropTypes.string, title: PropTypes.string, text: PropTypes.string, href: PropTypes.string, action: PropTypes.string, extra: PropTypes.node };

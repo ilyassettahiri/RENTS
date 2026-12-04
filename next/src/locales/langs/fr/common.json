@@ -1002,5 +1002,13 @@
   "This booking is not in this account": "Cette réservation n'est pas dans ce compte",
   "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.": "Vous êtes connecté avec {{email}}. Une réservation est liée à l'e-mail utilisé pour réserver : connectez-vous avec cet e-mail pour la voir.",
   "A booking belongs to the email used to book it: sign in with that email to see it.": "Une réservation est liée à l'e-mail utilisé pour réserver : connectez-vous avec cet e-mail pour la voir.",
-  "See my bookings": "Voir mes réservations"
+  "See my bookings": "Voir mes réservations",
+  "reviewInviteWhatsapp": "Demander sur WhatsApp",
+  "reviewInviteWhatsappText": "Bonjour RENTS.ma, mon lien d'avis pour la réservation n° {{id}} ne fonctionne pas. Pouvez-vous m'en envoyer un nouveau ?",
+  "showResults_one": "Voir 1 offre",
+  "showResults_other": "Voir {{count}} offres",
+  "showResultsNone": "Aucune offre avec ces filtres",
+  "showCompanies_one": "Voir 1 loueur",
+  "showCompanies_other": "Voir {{count}} loueurs",
+  "showCompaniesNone": "Aucun loueur avec ces filtres"
 }

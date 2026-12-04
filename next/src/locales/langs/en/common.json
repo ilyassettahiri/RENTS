@@ -390,5 +390,13 @@
   "This booking is not in this account": "This booking is not in this account",
   "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.": "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.",
   "A booking belongs to the email used to book it: sign in with that email to see it.": "A booking belongs to the email used to book it: sign in with that email to see it.",
-  "See my bookings": "See my bookings"
+  "See my bookings": "See my bookings",
+  "reviewInviteWhatsapp": "Ask on WhatsApp",
+  "reviewInviteWhatsappText": "Hello RENTS.ma, my review link for booking #{{id}} doesn't work. Could you send me a new one?",
+  "showResults_one": "Show 1 offer",
+  "showResults_other": "Show {{count}} offers",
+  "showResultsNone": "No offers with these filters",
+  "showCompanies_one": "Show 1 company",
+  "showCompanies_other": "Show {{count}} companies",
+  "showCompaniesNone": "No companies with these filters"
 }

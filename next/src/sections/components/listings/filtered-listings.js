@@ -219,12 +219,21 @@ export default function FilteredListings({
   };
 
   const count = filtering ? items.length : pagination?.total ?? items.length;
+  // Filters in use, shown on the phone "Filters" button (it looked the same with or without).
+  const activeFilters = [
+    state.rating,
+    state.city,
+    state.saved,
+    state.priceRange.start || state.priceRange.end,
+    state.category && state.category !== 'all',
+  ].filter(Boolean).length;
+  const resultLabel = count === 0 ? t('showResultsNone') : t('showResults', { count });
   const handleSort = useCallback((value) => setSortBy(value), []);
 
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 0, md: 4 }} sx={{ py: { xs: 3, md: 5 } }}>
       <Box sx={{ width: { xs: 1, md: 280 }, flexShrink: 0 }}>
-        <SidebarFilters filters={filters} canReset={canReset} open={drawer.value} onClose={drawer.onFalse} options={options} />
+        <SidebarFilters filters={filters} canReset={canReset} open={drawer.value} onClose={drawer.onFalse} options={options} resultLabel={resultLabel} />
       </Box>
 
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -251,12 +260,13 @@ export default function FilteredListings({
               sx={{
                 display: { md: 'none' },
                 borderRadius: '10px',
-                borderColor: (theme) => alpha(theme.palette.grey[500], 0.2),
+                borderColor: (theme) => (activeFilters ? theme.palette.text.primary : alpha(theme.palette.grey[500], 0.2)),
                 fontWeight: 600,
                 flexShrink: 0,
               }}
             >
               {t('Filters')}
+              {activeFilters > 0 && ` (${activeFilters})`}
             </Button>
             <Typography variant="body2" sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'block' } }} noWrap>
               {t('{{count}} results', { count })}

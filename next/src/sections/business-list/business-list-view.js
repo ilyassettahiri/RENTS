@@ -247,6 +247,16 @@ export default function BusinessListView({ heroTitle, initialStores }) {
     [business, filters, sortBy, searchParamsState]
   );
 
+  // Offer only the categories some company on the list has (all 15 were listed, most empty).
+  const availableCategories = useMemo(() => {
+    const found = new Set();
+    business.forEach((item) => {
+      Object.entries(item.attributes?.listingCategories || {}).forEach(([key, n]) => n > 0 && found.add(key));
+      if (item.attributes?.category) found.add(item.attributes.category);
+    });
+    return [...found];
+  }, [business]);
+
   const canReset =
 
 
@@ -254,6 +264,9 @@ export default function BusinessListView({ heroTitle, initialStores }) {
      filters.state.category !== 'all';
 
     const notFound = !dataFiltered.length && canReset;
+  // Phone filter panel: active filters on the "Filters" button, live count on its bottom button
+  const activeFilters = [filters.state.rating !== '', filters.state.category !== 'all'].filter(Boolean).length;
+  const resultLabel = dataFiltered.length ? t('showCompanies', { count: dataFiltered.length }) : t('showCompaniesNone');
 
   const handleSortBy = useCallback((newValue) => {
     setSortBy(newValue);
@@ -406,6 +419,7 @@ export default function BusinessListView({ heroTitle, initialStores }) {
                             sx={{ display: { xs: 'flex', md: 'none' } }}
                           >
                             {t('Filters')}
+                            {activeFilters > 0 && ` (${activeFilters})`}
                           </Button>
                           <Typography
 
@@ -437,6 +451,8 @@ export default function BusinessListView({ heroTitle, initialStores }) {
                               open={mobileOpen.value}
                               onClose={mobileOpen.onFalse}
                               options={opts}
+                              availableCategories={availableCategories}
+                              resultLabel={resultLabel}
                             />
 
                           )}
@@ -526,8 +542,18 @@ function applyFilter({ inputData, filters, sortBy, searchParams }) {
         if (value === 'up2Star') return 2;
         return 1;
       };
-      return product.totalRatings > convertRating(rating);
+      // Was product.totalRatings, which the API doesn't send: any rating hid every company.
+      return (Number(product.attributes?.averageRating) || 0) >= convertRating(rating);
     });
+  }
+
+  // Category from the filter panel: companies with at least one listing in it. It was never
+  // applied, so picking "Voitures" still showed every company.
+  if (category && category !== 'all') {
+    inputData = inputData.filter(
+      (product) =>
+        Number(product.attributes?.listingCategories?.[category]) > 0 || product.attributes?.category === category
+    );
   }
 
 

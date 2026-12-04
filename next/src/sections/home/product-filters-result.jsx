@@ -28,9 +28,12 @@ const chipStyle = {
 };
 
 export function ProductFiltersResult({ filters, totalResults, sx }) {
-  const { t, currentLang } = useTranslate();
-  // Price filter values are in the currency shown on the page.
-  const cur = currentLang?.value === 'fr' ? '€' : '$';
+  const { t } = useTranslate();
+  // Prices are filtered in MAD (product-filters.jsx); the chip said € on French pages, $ in English.
+  const cur = 'MAD';
+  // The companies list has no price filter (no priceRange in its state): reading .start crashed
+  // the page as soon as a category or rating was picked.
+  const priceRange = filters.state.priceRange || { start: 0, end: 0 };
   const ratingCutoff =
     { up4Star: 4, up3Star: 3, up2Star: 2, up1Star: 1 }[filters.state.rating] || filters.state.rating;
 
@@ -47,7 +50,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
   };
 
   const priceLabel = (() => {
-    const { start, end } = filters.state.priceRange;
+    const { start, end } = priceRange;
     if (start !== 0 && end !== 0) {
       return `${start} ${cur} - ${end} ${cur}`;
     }
@@ -64,7 +67,7 @@ export function ProductFiltersResult({ filters, totalResults, sx }) {
     <FiltersResult totalResults={totalResults} onReset={filters.onResetState} sx={sx}>
       <FiltersBlock
         label={t('Price:')}
-        isShow={filters.state.priceRange.start !== 0 || filters.state.priceRange.end !== 0}
+        isShow={priceRange.start !== 0 || priceRange.end !== 0}
       >
         <Chip
           sx={chipStyle}
@@ -89,9 +92,9 @@ ProductFiltersResult.propTypes = {
     state: PropTypes.shape({
       category: PropTypes.string.isRequired,
       priceRange: PropTypes.shape({
-        start: PropTypes.number.isRequired,
-        end: PropTypes.number.isRequired,
-      }).isRequired,
+        start: PropTypes.number,
+        end: PropTypes.number,
+      }),
       rating: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     }).isRequired,
     setState: PropTypes.func.isRequired,
