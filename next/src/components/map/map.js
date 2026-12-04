@@ -19,6 +19,7 @@ import PhoneIcon from 'src/assets/icons/PhoneIcon';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
 import { useTranslate } from 'src/locales/use-locales';
+import { formatLabel } from 'src/utils/listing-seo';
 
 // No extra Google Maps libraries: "places" was loaded on every map but nothing uses it.
 const LIBRARIES = [];
@@ -63,6 +64,7 @@ export default function Map({ offices, sx, ...other }) {
   const [geocoded, setGeocoded] = useState(false);
 
   const attributes = offices?.attributes || {};
+  const city = String(attributes.city || '').trim().toLowerCase();
   const fullAddress = [attributes.address, attributes.city, attributes.zip, attributes.country]
     .filter(Boolean)
     .join(', ');
@@ -214,10 +216,11 @@ export default function Map({ offices, sx, ...other }) {
                 noWrap
                 sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.875rem' }}
               >
-                {attributes.address || attributes.city}
+                {attributes.address || (city && formatLabel(city)) || t('Morocco')}
               </Typography>
               <Typography variant="caption" noWrap sx={{ color: 'text.secondary', display: 'block' }}>
-                {attributes.city}, {t('Morocco')}
+                {/* Cities are stored in lowercase ("taghazout, Maroc") */}
+                {city && city !== 'morocco' ? `${formatLabel(city)}, ${t('Morocco')}` : t('Morocco')}
               </Typography>
             </Box>
           </Stack>
@@ -298,7 +301,7 @@ function MapPopup({ offices, directionsUrl, t }) {
           <Stack direction="row" spacing={1} alignItems="flex-start">
             <LocationIcon width={16} height={16} sx={{ mt: 0.2, color: 'primary.main', flexShrink: 0 }} />
             <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', lineHeight: 1.3 }}>
-              {`${attributes.address}, ${attributes.city}`}
+              {[attributes.address, attributes.city && formatLabel(String(attributes.city).trim().toLowerCase())].filter(Boolean).join(', ')}
             </Typography>
           </Stack>
         )}

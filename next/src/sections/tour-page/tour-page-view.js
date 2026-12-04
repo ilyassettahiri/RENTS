@@ -120,7 +120,8 @@ export default function TourPageView({ params, serviceData: serverData}) {
     return {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
-      recentListings: attributes.recentlistings || [],
+      // Not the offer being viewed: it was the first "similar" one.
+      recentListings: (attributes.recentlistings || []).filter((item) => (item?.attributes?.url ?? item?.url) !== url),
       expect: attributes.expect || {},
 
       reviewsListings: attributes.reviewslistings || [],
@@ -128,7 +129,7 @@ export default function TourPageView({ params, serviceData: serverData}) {
       seller: attributes.seller || {},
 
     };
-  }, [serviceData]);
+  }, [serviceData, url]);
 
 
 
@@ -271,7 +272,7 @@ export default function TourPageView({ params, serviceData: serverData}) {
                       <Itenirary
 
                         iteniraries= {memoizedserviceData.expect}
-                        titleb="Itinerary"
+                        titleb={t('Itinerary')}
                       />
 
 

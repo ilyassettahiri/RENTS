@@ -9,6 +9,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import frLocale from "@fullcalendar/core/locales/fr";
+import enGbLocale from "@fullcalendar/core/locales/en-gb";
 
 import Card from "@mui/material/Card";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -162,7 +163,7 @@ export default function ReservationCalendar() {
                   ? { left: "prev", center: "title", right: "next" }
                   : { left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek" }
               }
-              locales={[frLocale]}
+              locales={[frLocale, enGbLocale]}
               locale={i18n.language === "fr" ? "fr" : "en-gb"}
               events={events}
               eventClick={(info) => navigate(`/reservation/detail-reservation/${info.event.id}`)}

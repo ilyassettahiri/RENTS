@@ -399,5 +399,7 @@
   "showCompanies_one": "Show 1 company",
   "showCompanies_other": "Show {{count}} companies",
   "showCompaniesNone": "No companies with these filters",
-  "accountTabProfile": "My profile"
+  "accountTabProfile": "My profile",
+  "What to expect": "What to expect",
+  "Itinerary": "Itinerary"
 }

@@ -249,7 +249,7 @@ function Activities({ onDataChange, initialState, isOpen }) {
             
             type="text"
             name="duration"
-            placeholder={t("Eg: bike tours")}
+            placeholder={t("Eg: 4 hours")}
             value={initiallistingsData.duration}
             onChange={(e) => handleSelectChange("duration", e.target.value)}
           />

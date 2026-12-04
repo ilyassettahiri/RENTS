@@ -217,7 +217,7 @@ export default function ServicesListView({ listingData, heroTitle }) {
                     }}
           >
 
-                    <Stack sx={{ py: 4,   }}/>
+                    <Stack sx={{ py: { xs: 1.5, md: 4 } }} />
 
                     {/* The page H1 is rendered by app/(lang)/en|fr/services/page.js */}
 

@@ -382,7 +382,7 @@ export default function HomeViewCity({ listingData, params, heroTitle, listedCat
         }}
       >
 
-        <Stack sx={{ py: 4,   }}/>
+        <Stack sx={{ py: { xs: 1.5, md: 4 } }} />
 
         {/* A search looked like the normal page (no "results for", no way back), and no match
             showed an empty area. */}

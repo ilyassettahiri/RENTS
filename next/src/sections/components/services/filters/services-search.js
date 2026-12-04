@@ -337,6 +337,9 @@ export default function ServiceSearch({
             borderColor: (th) => alpha(th.palette.divider, 0.2),
             typography: 'body1',
             fontWeight: 600,
+            // The theme's hover for this button is dark grey, the same grey as its text: on hover,
+            // and after a tap on phones (where hover stays), the bar went blank.
+            '&:hover': { bgcolor: (th) => th.palette.background.paper },
             ...sx,
           }}
         >

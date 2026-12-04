@@ -50,10 +50,10 @@ const ICON_ALIASES = {
 };
 
 export default function ListingSummary({ specifications, description, category }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const renderedSpecs = specifications
-    ? renderSpecificationsByCategory(category, specifications)
+    ? renderSpecificationsByCategory(category, specifications, i18n.language)
     : null;
 
   return (
@@ -104,7 +104,7 @@ ListingSummary.propTypes = {
 
 // ----------------------------------------------------------------------
 
-function renderSpecificationsByCategory(category, specifications) {
+function renderSpecificationsByCategory(category, specifications, lang) {
   const imageBaseUrl = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
   const folder = CATEGORY_ICON_FOLDERS[category];
 
@@ -119,9 +119,45 @@ function renderSpecificationsByCategory(category, specifications) {
       key={key}
       icon={`${imageBaseUrl}/categoryicons/${folder}/${ICON_ALIASES[folder]?.[key] || key}.svg`}
       label={formatLabel(key)}
-      text={withUnit(key, category, formatLabel(value))}
+      text={(key === 'duration' && durationText(value, lang)) || withUnit(key, category, formatLabel(value))}
     />
   ));
+}
+
+// Durations are typed freely ("4h", "4 Hours", "3 days 2 nights"): shown as "4 H" and in English on
+// French pages. Numbers with a known unit are written out in the page language; anything else is
+// shown as typed.
+const DURATION_UNITS = [
+  [/^(h|hr|hrs|hour|hours|heure|heures)$/i, ['hour', 'hours', 'heure', 'heures']],
+  [/^(min|mins|minute|minutes)$/i, ['minute', 'minutes', 'minute', 'minutes']],
+  [/^(d|day|days|jour|jours)$/i, ['day', 'days', 'jour', 'jours']],
+  [/^(night|nights|nuit|nuits)$/i, ['night', 'nights', 'nuit', 'nuits']],
+  [/^(week|weeks|semaine|semaines)$/i, ['week', 'weeks', 'semaine', 'semaines']],
+];
+
+function durationText(value, lang) {
+  if (typeof value !== 'string') return null;
+  const fr = String(lang || '').startsWith('fr');
+  const parts = [];
+  const marked = value
+    .trim()
+    .replace(/(\d+(?:[.,]\d+)?)\s*([a-zA-Zéè]+)/g, (match, number, unit) => {
+      const found = DURATION_UNITS.find(([pattern]) => pattern.test(unit));
+      if (!found) return match;
+      const amount = parseFloat(number.replace(',', '.'));
+      const [one, many, oneFr, manyFr] = found[1];
+      let word = amount === 1 ? one : many;
+      if (fr) word = amount < 2 ? oneFr : manyFr;
+      parts.push(`${fr ? number.replace('.', ',') : number.replace(',', '.')} ${word}`);
+      return `§${parts.length - 1}§`;
+    });
+  // Only when every part was understood ("2 hours and a half" stays as typed)
+  const rest = marked.replace(/§\d+§/g, '');
+  if (!parts.length || rest.replace(/\b(and|et)\b|[+,&\s-]/gi, '')) return null;
+  return marked
+    .replace(/§(\d+)§/g, (m, i) => parts[Number(i)])
+    .replace(/\band\b/gi, fr ? 'et' : 'and')
+    .replace(/\bet\b/gi, fr ? 'et' : 'and');
 }
 
 // Units for specs that sellers enter as bare numbers ("100" range showed without "km").
@@ -152,8 +188,9 @@ function formatLabel(label) {
 function OverviewItem({ icon, label, text = '-' }) {
   const { t } = useTranslation();
   // Multi-select values arrive as "ABS,Traction Control": translate each option, not the whole list.
+  // (not a decimal comma: "1,5 heure")
   const translatedText = text
-    .split(',')
+    .split(/,(?!\d)/)
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => t(part))

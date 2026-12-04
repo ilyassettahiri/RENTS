@@ -128,14 +128,15 @@ export default function ServicePageView({ params, serviceData: serverData}) {
     return {
       images: attributes.images || [],
       specifications: attributes.specifications || [],
-      recentListings: attributes.recentlistings || [],
+      // Not the offer being viewed: it was the first "similar" one.
+      recentListings: (attributes.recentlistings || []).filter((item) => (item?.attributes?.url ?? item?.url) !== url),
 
       reviewsListings: attributes.reviewslistings || [],
       description: attributes.description || '',
       seller: attributes.seller || {},
 
     };
-  }, [serviceData]);
+  }, [serviceData, url]);
 
 
 
@@ -274,7 +275,7 @@ export default function ServicePageView({ params, serviceData: serverData}) {
                         <Itenirary
 
                           iteniraries={serviceData.data}
-                          titleb="What to expect"
+                          titleb={t('What to expect')}
                         />
 
                         <Qa

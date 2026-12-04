@@ -6,6 +6,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import frLocale from "@fullcalendar/core/locales/fr";
+import enGbLocale from "@fullcalendar/core/locales/en-gb";
 import { useTranslation } from "react-i18next";
 
 // @mui material components
@@ -59,7 +60,7 @@ function EventCalendar({ header, ...rest }) {
       {/* Full Calendar Context Frame Container */}
       <CalendarRoot p={3}>
         <FullCalendar
-          locales={[frLocale]}
+          locales={[frLocale, enGbLocale]}
           locale={fr ? "fr" : "en-gb"}
           {...rest}
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
