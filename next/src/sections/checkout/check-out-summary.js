@@ -133,6 +133,10 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
 
   const renderFinancials = (
     <Stack spacing={2} sx={{ pt: 2 }}>
+      {/* Subtotal and discount only once a code is applied: without one they repeated the total
+          and showed an empty "Discount —" line. */}
+      {!!discountValue && (
+        <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {t('Subtotal')}
@@ -151,6 +155,8 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
       </Stack>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
+        </>
+      )}
 
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>

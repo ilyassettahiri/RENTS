@@ -279,6 +279,23 @@ export default function FilterTime({
           }}
           slotProps={{
             ...sharedSlotProps,
+            // The pickup day was crossed out like a day that isn't available: show it as the
+            // start of the rental so the visitor sees where it begins.
+            day: ({ day }) =>
+              startDate && day && new Date(day).toDateString() === startDate.toDateString()
+                ? {
+                    title: t('Pickup date'),
+                    sx: {
+                      '&&&.Mui-disabled': {
+                        bgcolor: (th) => alpha(th.palette.primary.main, 0.14),
+                        color: 'primary.main',
+                        textDecoration: 'none',
+                        fontWeight: 700,
+                        opacity: 1,
+                      },
+                    },
+                  }
+                : {},
             field: {
               clearable: false,
             },
