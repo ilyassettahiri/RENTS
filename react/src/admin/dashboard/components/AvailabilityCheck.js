@@ -118,7 +118,7 @@ export default function AvailabilityCheck() {
         {valid && !loading && (
           <SoftBox mt={2}>
             <SoftTypography variant="button" fontWeight="bold" display="block" mb={0.5}>
-              {t("{{free}} free · {{busy}} booked", { free: result.free.length, busy: result.busy.length })}
+              {t("{{count}} free", { count: result.free.length })} · {t("{{count}} booked", { count: result.busy.length })}
               <SoftTypography component="span" variant="caption" color="text">
                 {" "}
                 ({days} {days === 1 ? t("day") : t("days")})

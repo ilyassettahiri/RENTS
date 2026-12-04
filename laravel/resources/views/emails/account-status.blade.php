@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -109,7 +109,7 @@
         @if($event === 'suspended')
             <span class="badge-bad">{{ $tr('Account suspended', 'Compte suspendu') }}</span>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
-            <p>{{ $tr('Your Rents.ma account has been suspended by the Rents.ma team. You can no longer sign in.', "Votre compte Rents.ma a été suspendu par l'équipe Rents.ma. Vous ne pouvez plus vous connecter.") }}</p>
+            <p>{{ $tr('Your RENTS.ma account has been suspended by the RENTS.ma team. You can no longer sign in.', "Votre compte RENTS.ma a été suspendu par l'équipe RENTS.ma. Vous ne pouvez plus vous connecter.") }}</p>
             @if($reason)
             <div class="reason-box">{!! nl2br(e($reason)) !!}</div>
             @endif
@@ -117,11 +117,11 @@
         @else
             <span class="badge-ok">{{ $tr('Account active', 'Compte actif') }}</span>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
-            <p>{{ $tr('Your Rents.ma account is active again. You can sign in as before.', 'Votre compte Rents.ma est de nouveau actif. Vous pouvez vous connecter comme avant.') }}</p>
+            <p>{{ $tr('Your RENTS.ma account is active again. You can sign in as before.', 'Votre compte RENTS.ma est de nouveau actif. Vous pouvez vous connecter comme avant.') }}</p>
         @endif
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -117,7 +117,7 @@
             <span class="badge-ok">{{ $tr('Payment received', 'Paiement reçu') }}</span>
             <h2>{{ $tr('Thank you!', 'Merci !') }}</h2>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
-            <p>{{ $tr('We have received your payment for', 'Nous avons bien reçu votre paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Your listings stay online on rents.ma.', 'Vos annonces restent en ligne sur rents.ma.') }}</p>
+            <p>{{ $tr('We have received your payment for', 'Nous avons bien reçu votre paiement pour') }} <strong>{{ $name }}</strong>. {{ $tr('Your listings stay online on RENTS.ma.', 'Vos annonces restent en ligne sur RENTS.ma.') }}</p>
             <div class="details-box">
                 @if($payment)
                 <div class="details-row"><span class="label">{{ $tr('Amount:', 'Montant :') }}</span><span class="value">{{ number_format((float) $payment->amount, fmod((float) $payment->amount, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',') }} MAD</span></div>
@@ -131,7 +131,7 @@
         @else
             @if($event === 'hidden')
                 <span class="badge-bad">{{ $tr('Listings hidden', 'Annonces masquées') }}</span>
-                <h2>{{ $tr('Your listings are no longer visible on rents.ma', 'Vos annonces ne sont plus visibles sur rents.ma') }}</h2>
+                <h2>{{ $tr('Your listings are no longer visible on RENTS.ma', 'Vos annonces ne sont plus visibles sur RENTS.ma') }}</h2>
             @elseif($event === 'overdue')
                 <span class="badge-bad">{{ $tr('Payment due', 'Paiement en attente') }}</span>
                 <h2>{{ $trial ? $tr('Your free month has ended', 'Votre mois offert est terminé') : $tr('Your subscription has ended', 'Votre abonnement est terminé') }}</h2>
@@ -161,7 +161,7 @@
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/listing/all" class="btn">{{ $tr('Open my store', 'Ouvrir ma boutique') }}</a></div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

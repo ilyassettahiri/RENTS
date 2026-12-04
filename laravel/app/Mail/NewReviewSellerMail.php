@@ -36,8 +36,8 @@ class NewReviewSellerMail extends Mailable implements ShouldQueue
         $fr = $this->lang === 'fr';
         $listingTitle = $this->review->listing->title ?? ($fr ? 'votre annonce' : 'your listing');
         $subject = $fr
-            ? "⭐ Nouvel avis {$rating}/5 pour \"{$listingTitle}\" - Rents.ma"
-            : "⭐ New {$rating}-Star Review for \"{$listingTitle}\" - Rents.ma";
+            ? "⭐ Nouvel avis {$rating}/5 pour \"{$listingTitle}\" - RENTS.ma"
+            : "⭐ New {$rating}-Star Review for \"{$listingTitle}\" - RENTS.ma";
 
         return $this->subject($subject)
                     ->view('emails.new_review_seller');

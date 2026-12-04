@@ -36,8 +36,8 @@ class ReservationCancelledMail extends Mailable implements ShouldQueue
     public function build()
     {
         $subject = $this->lang === 'fr'
-            ? 'Réservation n°' . $this->reservation->id . ' annulée - Rents.ma'
-            : 'Booking #' . $this->reservation->id . ' Cancelled - Rents.ma';
+            ? 'Réservation n°' . $this->reservation->id . ' annulée - RENTS.ma'
+            : 'Booking #' . $this->reservation->id . ' Cancelled - RENTS.ma';
 
         return $this->subject($subject)
                     ->view('emails.reservation_cancelled');

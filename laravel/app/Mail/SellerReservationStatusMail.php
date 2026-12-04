@@ -49,7 +49,7 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
         ];
         $fallback = $this->lang === 'fr' ? 'Mise à jour de la réservation n°' . $id : 'Booking Status Update #' . $id;
 
-        $subject = ($subjects[$this->status] ?? $fallback) . ' | Rents.ma';
+        $subject = ($subjects[$this->status] ?? $fallback) . ' | RENTS.ma';
 
         return $this->subject($subject)
                     ->view('emails.seller_reservation_status');

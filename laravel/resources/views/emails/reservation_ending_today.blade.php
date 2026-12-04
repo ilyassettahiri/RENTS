@@ -137,7 +137,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. All rights reserved.</p>
         </div>
     </div>
 </body>

@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-/** Morning summary for the rents.ma team (admin:daily-summary). */
+/** Morning summary for the RENTS.ma team (admin:daily-summary). */
 class AdminDailySummaryMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
@@ -21,7 +21,7 @@ class AdminDailySummaryMail extends Mailable implements ShouldQueue
         $fr = $this->lang === 'fr';
         $n = count($this->summary['action']['documents'] ?? []) + count($this->summary['action']['receipts'] ?? []) + count($this->summary['action']['pending']) + count($this->summary['action']['overdue']) + count($this->summary['action']['hidden']) + count($this->summary['action']['low_reviews']);
         $day = \Illuminate\Support\Carbon::parse($this->summary['day'])->locale($fr ? 'fr' : 'en')->translatedFormat('j F');
-        $subject = $fr ? "Rents.ma - résumé du {$day}" : "Rents.ma - summary for {$day}";
+        $subject = $fr ? "RENTS.ma - résumé du {$day}" : "RENTS.ma - summary for {$day}";
         if ($n > 0) {
             $subject .= $fr ? " ({$n} à traiter)" : " ({$n} to handle)";
         }

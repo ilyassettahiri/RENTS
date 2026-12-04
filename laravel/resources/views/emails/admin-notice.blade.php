@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -107,7 +107,7 @@
             <p style="font-size:15px;line-height:1.6;">{!! nl2br(e($noticeText)) !!}</p>
             <div class="btn-wrapper"><a href="{{ $link }}" class="btn">{{ $fr ? 'Ouvrir le tableau de bord' : 'Open the dashboard' }}</a></div>
         </div>
-        <div class="footer"><p>&copy; {{ date('Y') }} Rents.ma</p></div>
+        <div class="footer"><p>&copy; {{ date('Y') }} RENTS.ma</p></div>
     </div>
 </body>
 </html>

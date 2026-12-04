@@ -45,9 +45,9 @@ class SubscriptionMail extends Mailable implements ShouldQueue
                               : ($trial ? "Your free month ends in 7 days - {$name}" : "Your subscription ends in 7 days - {$name}"),
             'remind_1' => $fr ? "Dernier jour : renouvelez l'abonnement de {$name}" : "Last day: renew the subscription of {$name}",
             // sent by hand from the admin dashboard, any time before the end
-            'remind' => $fr ? "Rappel : abonnement de {$name} - Rents.ma" : "Reminder: subscription of {$name} - Rents.ma",
+            'remind' => $fr ? "Rappel : abonnement de {$name} - RENTS.ma" : "Reminder: subscription of {$name} - RENTS.ma",
             'overdue' => $fr ? "Paiement en attente pour {$name} - vos annonces restent en ligne quelques jours" : "Payment due for {$name} - your listings stay online a few more days",
-            'hidden' => $fr ? "Vos annonces sont masquées sur Rents.ma - {$name}" : "Your listings are hidden on Rents.ma - {$name}",
+            'hidden' => $fr ? "Vos annonces sont masquées sur RENTS.ma - {$name}" : "Your listings are hidden on RENTS.ma - {$name}",
             default => $fr ? "Paiement reçu, merci ! - {$name}" : "Payment received, thank you! - {$name}",
         };
 

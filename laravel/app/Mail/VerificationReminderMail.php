@@ -26,8 +26,8 @@ class VerificationReminderMail extends Mailable implements ShouldQueue
         $fr = $this->lang === 'fr';
         $subject = match ($this->state) {
             'changes_requested' => $fr ? 'Un document à remplacer pour publier votre boutique' : 'One document to replace to publish your store',
-            'ready' => $fr ? 'Dernière étape : envoyez votre demande à Rents.ma' : 'Last step: send your application to Rents.ma',
-            default => $fr ? 'Terminez la vérification de votre société sur Rents.ma' : 'Finish verifying your company on Rents.ma',
+            'ready' => $fr ? 'Dernière étape : envoyez votre demande à RENTS.ma' : 'Last step: send your application to RENTS.ma',
+            default => $fr ? 'Terminez la vérification de votre société sur RENTS.ma' : 'Finish verifying your company on RENTS.ma',
         };
         return $this->subject($subject)->view('emails.verification-reminder');
     }

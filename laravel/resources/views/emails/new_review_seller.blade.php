@@ -164,14 +164,14 @@
                 </div>
             </div>
 
-            <p>{{ $tr('Maintaining high ratings increases your listing visibility and booking rates on Rents.ma!', 'De bonnes notes rendent votre annonce plus visible et vous apportent plus de réservations sur Rents.ma !') }}</p>
+            <p>{{ $tr('Maintaining high ratings increases your listing visibility and booking rates on RENTS.ma!', 'De bonnes notes rendent votre annonce plus visible et vous apportent plus de réservations sur RENTS.ma !') }}</p>
 
             <div class="btn-wrapper">
                 <a href="https://accounts.rents.ma/review/detail-review/{{ $review->id }}" class="btn">{{ $tr('View & Reply to Review', 'Voir et répondre à l\'avis') }}</a>
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

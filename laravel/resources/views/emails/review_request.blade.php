@@ -56,7 +56,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma · {{ $fr ? 'Réservation' : 'Booking' }} #{{ $reservation->id }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma · {{ $fr ? 'Réservation' : 'Booking' }} #{{ $reservation->id }}</p>
         </div>
     </div>
 </body>

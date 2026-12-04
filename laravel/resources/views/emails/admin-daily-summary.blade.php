@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -146,7 +146,7 @@
             @endforeach
             @endif
 
-            <div class="section">{{ $tr('Yesterday on rents.ma', 'Hier sur rents.ma') }}</div>
+            <div class="section">{{ $tr('Yesterday on RENTS.ma', 'Hier sur RENTS.ma') }}</div>
             <table class="stats">
                 <tr><td>{{ $tr('New bookings', 'Nouvelles réservations') }}</td><td class="v"><a href="{{ $admin }}/bookings/">{{ $y['bookings'] }}</a> · {{ $dh($y['booking_value']) }}</td></tr>
                 <tr><td>{{ $tr('Cancellations', 'Annulations') }}</td><td class="v">{{ $y['cancellations'] }}</td></tr>

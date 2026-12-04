@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -109,21 +109,21 @@
         <div class="content">
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
             @if($state === 'ready')
-                <p>{{ $tr('Your company details and documents for', 'Les informations et documents de votre société pour') }} <strong>{{ $name }}</strong> {{ $tr('are complete. One click is left: send them to Rents.ma so we can check them and publish your store.', 'sont complets. Il ne reste qu\'un clic : envoyez-les à Rents.ma pour que nous les vérifiions et publiions votre boutique.') }}</p>
+                <p>{{ $tr('Your company details and documents for', 'Les informations et documents de votre société pour') }} <strong>{{ $name }}</strong> {{ $tr('are complete. One click is left: send them to RENTS.ma so we can check them and publish your store.', 'sont complets. Il ne reste qu\'un clic : envoyez-les à RENTS.ma pour que nous les vérifiions et publiions votre boutique.') }}</p>
             @else
-                <p>{{ $tr('Rents.ma only works with registered rental companies, so travellers can book with confidence. To publish', 'Rents.ma travaille uniquement avec des sociétés de location enregistrées, pour que les voyageurs réservent en toute confiance. Pour publier') }} <strong>{{ $name }}</strong>{{ $tr(', we still need:', ', il nous manque encore :') }}</p>
+                <p>{{ $tr('RENTS.ma only works with registered rental companies, so travellers can book with confidence. To publish', 'RENTS.ma travaille uniquement avec des sociétés de location enregistrées, pour que les voyageurs réservent en toute confiance. Pour publier') }} <strong>{{ $name }}</strong>{{ $tr(', we still need:', ', il nous manque encore :') }}</p>
                 <div class="details-box">
                     @foreach($missing as $item)
                         <div style="font-size:14px;padding:4px 0;">• {{ $item }}</div>
                     @endforeach
                 </div>
             @endif
-            <p class="muted" style="color:#64748b;font-size:13px;">{{ $tr('It takes about 5 minutes. Your documents stay private: only you and the Rents.ma team can see them.', 'Cela prend environ 5 minutes. Vos documents restent privés : seuls vous et l\'équipe Rents.ma pouvez les voir.') }}</p>
+            <p class="muted" style="color:#64748b;font-size:13px;">{{ $tr('It takes about 5 minutes. Your documents stay private: only you and the RENTS.ma team can see them.', 'Cela prend environ 5 minutes. Vos documents restent privés : seuls vous et l\'équipe RENTS.ma pouvez les voir.') }}</p>
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/store/verification" class="btn">{{ $tr('Verify my company', 'Vérifier ma société') }}</a></div>
         </div>
         <div class="footer">
             <p>{{ $tr('Questions? Reply to this email.', 'Une question ? Répondez à cet e-mail.') }}</p>
-            <p>&copy; {{ date('Y') }} Rents.ma</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma</p>
         </div>
     </div>
 </body>

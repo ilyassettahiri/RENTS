@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rents.ma</title>
+    <title>RENTS.ma</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -109,14 +109,14 @@
             <h2>{{ $messageSubject }}</h2>
             <p style="font-size:15px;line-height:1.6;">{!! nl2br(e($messageText)) !!}</p>
             <p style="color:#64748b;font-size:13px;margin-top:28px;">
-                {{ $tr('The rents.ma team', "L'équipe rents.ma") }}<br>
+                {{ $tr('The RENTS.ma team', "L'équipe RENTS.ma") }}<br>
                 {{ $tr('You can reply to this email.', 'Vous pouvez répondre à cet e-mail.') }}
             </p>
             <div class="btn-wrapper"><a href="https://accounts.rents.ma/listing/all" class="btn">{{ $tr('Open my store', 'Ouvrir ma boutique') }}</a></div>
         </div>
         <div class="footer">
             <p>{{ $tr('Message about your store', 'Message concernant votre boutique') }} {{ $store->name }}</p>
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

@@ -38,8 +38,8 @@ class ReservationConfirmationMail extends Mailable implements ShouldQueue
     public function build()
     {
         $subject = $this->lang === 'fr'
-            ? 'Confirmation de réservation n°' . $this->reservation->id . ' - Rents.ma'
-            : 'Booking Confirmation #' . $this->reservation->id . ' - Rents.ma';
+            ? 'Confirmation de réservation n°' . $this->reservation->id . ' - RENTS.ma'
+            : 'Booking Confirmation #' . $this->reservation->id . ' - RENTS.ma';
 
         // Replies go to the company of the booking (see App\Support\BookingReplyTo)
         if ($replyTo = \App\Support\BookingReplyTo::company($this->reservation)) {

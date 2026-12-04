@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-/** A short notice to the rents.ma team (e.g. a payment receipt to confirm), with a link. */
+/** A short notice to the RENTS.ma team (e.g. a payment receipt to confirm), with a link. */
 class AdminNoticeMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
@@ -18,6 +18,6 @@ class AdminNoticeMail extends Mailable implements ShouldQueue
 
     public function build()
     {
-        return $this->subject($this->noticeSubject . ' - Rents.ma')->view('emails.admin-notice');
+        return $this->subject($this->noticeSubject . ' - RENTS.ma')->view('emails.admin-notice');
     }
 }

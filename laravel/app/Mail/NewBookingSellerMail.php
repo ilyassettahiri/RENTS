@@ -32,8 +32,8 @@ class NewBookingSellerMail extends Mailable implements ShouldQueue
     public function build()
     {
         $subject = $this->lang === 'fr'
-            ? '🔔 Nouvelle réservation n°' . $this->reservation->id . ' - Rents.ma'
-            : '🔔 New Booking Received #' . $this->reservation->id . ' - Rents.ma';
+            ? '🔔 Nouvelle réservation n°' . $this->reservation->id . ' - RENTS.ma'
+            : '🔔 New Booking Received #' . $this->reservation->id . ' - RENTS.ma';
 
         // Replies go to the traveller who booked (see App\Support\BookingReplyTo)
         if ($replyTo = \App\Support\BookingReplyTo::traveller($this->reservation)) {

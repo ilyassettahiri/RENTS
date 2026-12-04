@@ -32,7 +32,7 @@ class WelcomeMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject($this->lang === 'fr' ? 'Bienvenue sur Rents.ma ! 🚗🛵' : 'Welcome to Rents.ma! 🚗🛵')
+        return $this->subject($this->lang === 'fr' ? 'Bienvenue sur RENTS.ma ! 🚗🛵' : 'Welcome to RENTS.ma! 🚗🛵')
                     ->view('emails.welcome');
     }
 }

@@ -120,6 +120,7 @@
         @php
             $fr = ($lang ?? 'en') === 'fr';
             $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
             $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             // the rental shop: the reminder said "contact your host" without any contact
             $listing = $reservation->listing;
@@ -159,7 +160,7 @@
                 @if($due > 0)
                 <div class="details-row">
                     <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>
-                    <span class="value">{{ number_format($due, 0, ',', ' ') }} MAD</span>
+                    <span class="value">{{ $money($due) }} MAD</span>
                 </div>
                 @endif
                 @if($pickup)
@@ -215,7 +216,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
         </div>
     </div>
 </body>

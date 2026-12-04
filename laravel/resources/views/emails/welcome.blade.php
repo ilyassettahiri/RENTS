@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ ($lang ?? 'en') === 'fr' ? 'Bienvenue sur Rents.ma' : 'Welcome to Rents.ma' }}</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Bienvenue sur RENTS.ma' : 'Welcome to RENTS.ma' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -100,7 +100,7 @@
         @endphp
         <div class="content">
             <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ $user->first_name ?: ($user->name ?: '') }}{{ $fr ? ' !' : '!' }} 👋</h2>
-            <p>{!! $tr('Thank you for joining <strong>Rents.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>Rents.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
+            <p>{!! $tr('Thank you for joining <strong>RENTS.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>RENTS.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
 
             <div class="features">
                 <ul>
@@ -119,7 +119,7 @@
             </p>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
             <p>{{ ($lang ?? 'en') === 'fr' ? 'La location au Maroc, simplement.' : 'Rentals in Morocco, made simple.' }}</p>
         </div>
     </div>

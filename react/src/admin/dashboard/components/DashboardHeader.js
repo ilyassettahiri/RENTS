@@ -68,7 +68,9 @@ export default function DashboardHeader() {
 
   const a = user?.attributes || {};
   const firstName = (a.first_name || a.name || "").trim().split(" ")[0];
-  const today = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Casablanca" });
+  const todayRaw = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Casablanca" });
+  // First letter only: capitalising every word gave "Jeudi 3 Décembre" (French keeps months lowercase).
+  const today = todayRaw.charAt(0).toUpperCase() + todayRaw.slice(1);
 
   const pickups = d?.pickups_today?.length || 0;
   const returns = d?.returns_today?.length || 0;
@@ -78,7 +80,7 @@ export default function DashboardHeader() {
   return (
     <SoftBox display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="flex-end" gap={2}>
       <SoftBox minWidth={0}>
-        <SoftTypography variant="caption" color="text" fontWeight="medium" textTransform="capitalize" display="block">
+        <SoftTypography variant="caption" color="text" fontWeight="medium" display="block">
           {today}
         </SoftTypography>
         <SoftTypography variant="h4" fontWeight="bold" lineHeight={1.2}>

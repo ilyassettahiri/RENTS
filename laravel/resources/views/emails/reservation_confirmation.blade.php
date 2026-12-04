@@ -107,7 +107,7 @@
         <!-- Content -->
         <div class="content">
             <p>{{ $tr('Hello', 'Bonjour') }} <strong>{{ $reservation->first_name }}</strong>,</p>
-            <p>{!! $tr('Thank you for your reservation with <strong>Rents.ma</strong>. Your booking has been successfully recorded.', 'Merci pour votre réservation sur <strong>Rents.ma</strong>. Elle a bien été enregistrée.') !!}</p>
+            <p>{!! $tr('Thank you for your reservation with <strong>RENTS.ma</strong>. Your booking has been successfully recorded.', 'Merci pour votre réservation sur <strong>RENTS.ma</strong>. Elle a bien été enregistrée.') !!}</p>
 
             <!-- WhatsApp / Contact Info Box -->
             <div class="notice-box">
@@ -187,7 +187,7 @@
 
         <!-- Footer -->
         <div class="footer">
-            &copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}
+            &copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}
         </div>
     </div>
 </body>

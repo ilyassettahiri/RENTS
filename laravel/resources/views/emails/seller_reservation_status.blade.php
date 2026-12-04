@@ -138,7 +138,7 @@
             @elseif($status === 'completed')
                 <h2>{{ $tr('Rental Completed 🎉', 'Location terminée 🎉') }}</h2>
                 <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('is successfully completed! Thank you for hosting on Rents.ma.', 'est terminée ! Merci de proposer vos locations sur Rents.ma.') }}</p>
+                <p>{{ $tr('Booking', 'La réservation') }} <strong>{{ $tr('#', 'n°') }}{{ $reservation->id }}</strong> {{ $tr('is successfully completed! Thank you for hosting on RENTS.ma.', 'est terminée ! Merci de proposer vos locations sur RENTS.ma.') }}</p>
 
             @else
                 <h2>{{ $tr('Booking Status Updated', 'Statut de la réservation mis à jour') }}</h2>
@@ -171,7 +171,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * A message written by the rents.ma team to one company, from its page in the admin dashboard
+ * A message written by the RENTS.ma team to one company, from its page in the admin dashboard
  * (POST admin/stores/{id}/message). Plain text: line breaks kept, no HTML. Replies go to the
  * address emails are sent from.
  */
@@ -27,6 +27,6 @@ class CompanyMessageMail extends Mailable implements ShouldQueue
 
     public function build()
     {
-        return $this->subject($this->messageSubject . ' - Rents.ma')->view('emails.company-message');
+        return $this->subject($this->messageSubject . ' - RENTS.ma')->view('emails.company-message');
     }
 }

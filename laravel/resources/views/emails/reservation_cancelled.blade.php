@@ -103,6 +103,7 @@
         @php
             $fr = ($lang ?? 'en') === 'fr';
             $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
             $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             // the dashboard's default reasons in French; a reason typed by the seller is shown as written
             $reasonText = $fr
@@ -146,7 +147,7 @@
                 $shopName = optional($shop)->name ?: optional(optional($listing)->user)->name;
                 $shopPhone = optional($shop)->phone ?: optional(optional($listing)->user)->phone_number;
             @endphp
-            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ number_format((float) $reservation->total_paid, 0, ',', ' ') }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
+            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ $money($reservation->total_paid) }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
             @if($shopPhone)
                 <br><strong>{{ $shopName }}</strong> · <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}">{{ $shopPhone }}</a>
             @endif
@@ -161,7 +162,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ ($lang ?? 'en') === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.' }}</p>
         </div>
     </div>
 </body>

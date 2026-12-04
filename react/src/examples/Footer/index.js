@@ -56,7 +56,7 @@ function Footer({ company = DEFAULT_COMPANY, links = DEFAULT_LINKS }) {
         fontSize={size.sm}
         px={1.5}
       >
-        &copy; {new Date().getFullYear()},{" "}
+        &copy; {new Date().getFullYear()},&nbsp;
         <Link href={href} target="_blank" rel="noreferrer">
           {name}
         </Link>

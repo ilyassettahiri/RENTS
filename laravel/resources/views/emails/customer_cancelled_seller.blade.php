@@ -145,7 +145,7 @@
             </div>
 
             <div class="info-alert">
-                💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'Les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
+                💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
             </div>
 
             <div class="btn-wrapper">
@@ -153,7 +153,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Rents.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
+            <p>&copy; {{ date('Y') }} RENTS.ma. {{ $tr('All rights reserved.', 'Tous droits réservés.') }}</p>
         </div>
     </div>
 </body>

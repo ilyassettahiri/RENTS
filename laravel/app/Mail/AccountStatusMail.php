@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-/** The account was suspended (with the reason) or reactivated by rents.ma (admin dashboard). */
+/** The account was suspended (with the reason) or reactivated by RENTS.ma (admin dashboard). */
 class AccountStatusMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
@@ -24,8 +24,8 @@ class AccountStatusMail extends Mailable implements ShouldQueue
     {
         $fr = $this->lang === 'fr';
         $subject = $this->event === 'suspended'
-            ? ($fr ? 'Votre compte Rents.ma est suspendu' : 'Your Rents.ma account is suspended')
-            : ($fr ? 'Votre compte Rents.ma est de nouveau actif' : 'Your Rents.ma account is active again');
+            ? ($fr ? 'Votre compte RENTS.ma est suspendu' : 'Your RENTS.ma account is suspended')
+            : ($fr ? 'Votre compte RENTS.ma est de nouveau actif' : 'Your RENTS.ma account is active again');
 
         return $this->subject($subject)->view('emails.account-status');
     }
