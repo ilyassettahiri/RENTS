@@ -39,6 +39,8 @@ const FR_GRID_TEXT = {
 };
 
 export default function ResponsiveDataGrid(props) {
+  // onCardClick: phones only (a tap on a card opens the item); the desktop table doesn't know it
+  const { onCardClick, ...gridProps } = props;
   const theme = useTheme();
   const { t, i18n } = useTranslation();
   const isFrench = String(i18n.language || "").startsWith("fr");
@@ -98,7 +100,7 @@ export default function ResponsiveDataGrid(props) {
       ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
     ].filter(Boolean);
     const localeText = isFrench ? { ...FR_GRID_TEXT, ...props.localeText } : props.localeText;
-    return <DataGrid {...props} columns={columns} sx={sx} localeText={localeText} />;
+    return <DataGrid {...gridProps} columns={columns} sx={sx} localeText={localeText} />;
   }
   return <CardList {...props} />;
 }
@@ -136,7 +138,7 @@ function rowMatches(row, query) {
   return Object.values(row).some((v) => typeof v === "string" && /\d{6,}/.test(v.replace(/\D/g, "")) && localDigits(v).includes(digits));
 }
 
-function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibilityModel = {} }) {
+function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibilityModel = {}, onCardClick }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -213,6 +215,7 @@ function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibili
               blockColumns={blockColumns}
               pairColumns={pairColumns}
               actionsColumn={actionsColumn}
+              onCardClick={onCardClick}
             />
           ))}
         </SoftBox>
@@ -229,7 +232,7 @@ function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibili
   );
 }
 
-function RowCard({ row, blockColumns, pairColumns, actionsColumn }) {
+function RowCard({ row, blockColumns, pairColumns, actionsColumn, onCardClick }) {
   const { t } = useTranslation();
   const [menuEl, setMenuEl] = useState(null);
 
@@ -237,7 +240,27 @@ function RowCard({ row, blockColumns, pairColumns, actionsColumn }) {
   const actions = actionsColumn?.getActions ? actionsColumn.getActions(cellParams(row, actionsColumn)) : [];
 
   return (
-    <Card sx={{ p: 1.5, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid #eef0f3" }}>
+    <Card
+      // The whole card opens the item (only the small title text did, which was hard to hit);
+      // buttons, links and the "⋮" menu inside keep their own action.
+      {...(onCardClick && {
+        role: "link",
+        tabIndex: 0,
+        onClick: (e) => {
+          if (e.target.closest("button, a, input, [role='menuitem'], .MuiMenu-root")) return;
+          onCardClick(row);
+        },
+        onKeyDown: (e) => {
+          if (e.key === "Enter" && e.target === e.currentTarget) onCardClick(row);
+        },
+      })}
+      sx={{
+        p: 1.5,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+        border: "1px solid #eef0f3",
+        ...(onCardClick && { cursor: "pointer", "&:active": { bgcolor: "#f8f9fb" } }),
+      }}
+    >
       <SoftBox position="relative" pr={actions.length ? 4 : 0}>
         {blockColumns.map((column) => (
           <SoftBox key={column.field} sx={{ "& > *": { py: "4px !important" } }}>
@@ -272,7 +295,11 @@ function RowCard({ row, blockColumns, pairColumns, actionsColumn }) {
               <SoftTypography variant="caption" color="secondary" display="block" lineHeight={1.4}>
                 {t(column.headerName || column.field)}
               </SoftTypography>
-              <SoftBox sx={{ fontSize: 13, "& .MuiTypography-root": { fontSize: 13 } }}>
+              <SoftBox
+                // table-cell padding (16px above and below, e.g. the "Created" date) left the
+                // value far below its label in the card
+                sx={{ fontSize: 13, "& .MuiTypography-root": { fontSize: 13 }, "& > *": { py: "0 !important" } }}
+              >
                 {renderValue(row, column)}
               </SoftBox>
             </SoftBox>

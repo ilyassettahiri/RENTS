@@ -426,6 +426,7 @@ function ListReview() {
             <Card>
 
               <ResponsiveDataGrid
+            onCardClick={(row) => handleViewRow(row.listingId)}
                 checkboxSelection
                 disableRowSelectionOnClick
                 rows={dataFiltered}

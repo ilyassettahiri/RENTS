@@ -248,6 +248,7 @@ function ListCompleted() {
 
         <Card>
           <ResponsiveDataGrid
+            onCardClick={(row) => handleViewRow(row.reservationId)}
             checkboxSelection
             disableRowSelectionOnClick
             rows={dataFiltered}

@@ -243,7 +243,8 @@ export default function DetailCustomer() {
         {/* Left Column: Stacked Reservation History */}
         <Grid item xs={12} lg={8}>
           <Card sx={{ p: 2 }}>
-            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1} mb={2}>
+            {/* Wraps on phones: the button ran off the right edge of the card */}
+            <SoftBox display="flex" justifyContent="space-between" alignItems="center" p={1} mb={2} sx={{ flexWrap: "wrap", gap: 1 }}>
               <SoftTypography variant="h6" fontWeight="bold">
                 {t("Reservation History")}
               </SoftTypography>

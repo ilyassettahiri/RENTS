@@ -534,6 +534,7 @@ function ListReservation() {
             )}
           </SoftBox>
           <ResponsiveDataGrid
+            onCardClick={(row) => handleViewRow(row.reservationId)}
             checkboxSelection
             disableRowSelectionOnClick
             rows={dataFiltered}

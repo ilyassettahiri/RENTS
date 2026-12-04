@@ -13,7 +13,7 @@ import {
   listingLargeImageUrl,
   PLURAL_TO_SINGULAR,
   metaDescription, categoryHeading, shareImageUrl, canonicalSlug, sectionListingRedirect, citySlug,
-  offerValidUntil,
+  offerValidUntil, englishTitle,
 } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
@@ -71,10 +71,10 @@ export async function generateMetadata({ params }) {
   // that redirect from its cache without the address to go to.)
   const city = citySlug(attributes.city) || params.city;
   const cityName = formatLabel(city);
-  const { label } = getCategoryInfo(category, city);
+  const { label, heading } = getCategoryInfo(category, city);
 
   const listingTitle = attributes.title?.trim() || `${label} for rent in ${cityName}`;
-  const title = `${listingTitle} | RENTS.ma`;
+  const title = englishTitle(listingTitle, `${heading} in ${cityName}`);
   const description = getDescription(
     attributes,
     `${label} for rent in ${cityName}, Morocco from a verified local partner on RENTS.ma.`

@@ -272,6 +272,7 @@ function ListEndingToday() {
         <Card>
           {cancelReservation.dialog}
           <ResponsiveDataGrid
+            onCardClick={(row) => handleViewRow(row.reservationId)}
             checkboxSelection
             disableRowSelectionOnClick
             rows={dataFiltered}

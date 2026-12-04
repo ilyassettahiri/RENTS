@@ -123,6 +123,16 @@ export function frenchTitle(sellerTitle = '', lead = '') {
   return `${lead} – ${own} | RENTS.ma`;
 }
 
+// English page title, the mirror of frenchTitle: a seller title written in French made the
+// English page's title the same as the French page's (SEO check of the sitemap, 2026-12-04).
+// "Location de Moto à Agadir…" -> "Motorcycle & Scooter Rentals in Agadir – Location de Moto à Agadir… | RENTS.ma".
+export function englishTitle(sellerTitle = '', lead = '') {
+  const own = String(sellerTitle).trim();
+  if (!own) return `${lead} | RENTS.ma`;
+  if (!lead || !FRENCH_TITLE.test(own)) return `${own} | RENTS.ma`;
+  return `${lead} – ${own} | RENTS.ma`;
+}
+
 // French meta description: the seller's text when it reads as French, otherwise
 // "<lead> : 100 MAD / jour. Partenaire local vérifié. Réservation en ligne, paiement au loueur sur place."
 export function frenchSnippet({ attributes = {}, lead }) {

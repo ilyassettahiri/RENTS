@@ -278,6 +278,7 @@ function ListUpcoming() {
         <Card>
           {cancelReservation.dialog}
           <ResponsiveDataGrid
+            onCardClick={(row) => handleViewRow(row.reservationId)}
             checkboxSelection
             disableRowSelectionOnClick
             rows={dataFiltered}

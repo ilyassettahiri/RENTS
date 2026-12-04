@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { notFound } from 'next/navigation';
 
-import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug, citySlug, offerValidUntil } from 'src/utils/listing-seo';
+import { SITE_URL, toJsonLd, stripHtml, formatLabel, fetchApiOrThrow, listingImageUrl, listingLargeImageUrl, metaDescription, shareImageUrl, canonicalSlug, citySlug, offerValidUntil, englishTitle } from 'src/utils/listing-seo';
 
 import MainLayout from 'src/layouts/main';
 
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
   const city = citySlug(attributes.city) || params.city;
   const cityName = formatLabel(city);
   const activityTitle = attributes.title?.trim() || `Activity in ${cityName}`;
-  const title = `${activityTitle} | RENTS.ma`;
+  const title = englishTitle(activityTitle, `Activity in ${cityName}`);
   const description = getDescription(
     attributes,
     `Book this activity in ${cityName}, Morocco with a verified local partner on RENTS.ma.`
