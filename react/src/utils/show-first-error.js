@@ -8,12 +8,19 @@ import { toast } from "components/snackbar";
 // Call it after the errors are set; it waits for them to be drawn. Returns nothing.
 const ERROR_COLOR = "rgb(234, 6, 6)"; // theme error colour (#ea0606) of the field error messages
 
-export default function showFirstError(form, { message = "Please fix the highlighted field." } = {}) {
+export default function showFirstError(formOrInside, { message = "Please fix the highlighted field." } = {}) {
+  // Some Save buttons call the handler from their onClick: the event target is then the button.
+  const form = formOrInside?.closest?.("form") || formOrInside;
   setTimeout(() => {
     if (!form || !form.isConnected) return; // saved: we left the page
     const invalidInput = form.querySelector('[aria-invalid="true"]');
     const errorText = [...form.querySelectorAll("span, p, div")].find(
-      (el) => el.childElementCount === 0 && el.textContent.trim() && getComputedStyle(el).color === ERROR_COLOR
+      (el) =>
+        el.childElementCount === 0 &&
+        el.textContent.trim() &&
+        // a summary message above the form (marked data-form-message) is not a field error
+        !el.closest("[data-form-message]") &&
+        getComputedStyle(el).color === ERROR_COLOR
     );
     // Whichever comes first on the page.
     const target =

@@ -218,7 +218,13 @@ function OverviewItem({ icon, label, text = '-' }) {
             letterSpacing: 0.5,
             lineHeight: 1.4,
             fontSize: { xs: '0.65rem', sm: '0.7rem' },
-            overflowWrap: 'anywhere',
+            // Break long words at a syllable with a dash ("Responsabi-lité"); 'anywhere' cut them
+            // at any letter ("Responsabilit / é civile"). break-word stays as the last resort.
+            overflowWrap: 'break-word',
+            hyphens: 'auto',
+            WebkitHyphens: 'auto', // iPhone Safari
+            // Only long words (12+ letters): "Bluetooth" and "Ordinateur" stay whole
+            hyphenateLimitChars: '12 5 4',
           }}
         >
           {translatedLabel}
@@ -233,7 +239,13 @@ function OverviewItem({ icon, label, text = '-' }) {
             color: 'text.primary',
             fontSize: { xs: '0.825rem', sm: '0.925rem' },
             lineHeight: 1.35,
-            overflowWrap: 'anywhere',
+            // Break long words at a syllable with a dash ("Responsabi-lité"); 'anywhere' cut them
+            // at any letter ("Responsabilit / é civile"). break-word stays as the last resort.
+            overflowWrap: 'break-word',
+            hyphens: 'auto',
+            WebkitHyphens: 'auto', // iPhone Safari
+            // Only long words (12+ letters): "Bluetooth" and "Ordinateur" stay whole
+            hyphenateLimitChars: '12 5 4',
           }}
         >
           {translatedText}

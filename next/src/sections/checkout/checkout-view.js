@@ -169,6 +169,8 @@ export default function CheckoutView({ params }) {
     }
   }, []);
 
+  const datesValid = Boolean(datesChosen && departureDay?.[0] && departureDay?.[1] && departureDay[1] > departureDay[0]);
+
   const methods = useForm({
     resolver: yupResolver(CheckoutSchema),
     defaultValues,
@@ -340,8 +342,10 @@ export default function CheckoutView({ params }) {
         </Stack>
         <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
           {[t('Choose dates'), t('Your details'), t('Confirmation')].map((label, index) => {
-            const done = index === 0;
-            const active = index === 1;
+            // "Choose dates" showed a check mark even when the traveller arrived without dates
+            // (the summary then asks for them): the steps follow the real state.
+            const done = datesValid && index === 0;
+            const active = datesValid ? index === 1 : index === 0;
             return (
               <Stack key={label} direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }}>
                 {index > 0 && <Box sx={{ width: { xs: 16, sm: 32 }, height: 2, borderRadius: 1, bgcolor: done || active ? 'primary.main' : 'divider' }} />}
@@ -476,7 +480,7 @@ export default function CheckoutView({ params }) {
                 <CheckOutSummary
                   tour={memoizedReservationData}
                   departureDay={departureDay}
-                  datesValid={datesChosen && departureDay?.[0] && departureDay?.[1] && departureDay[1] > departureDay[0]}
+                  datesValid={datesValid}
                   guests={guests}
                   isSubmitting={isSubmitting}
                 />

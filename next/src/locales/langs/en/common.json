@@ -384,5 +384,7 @@
   "Password must be at least 8 characters": "Password must be at least 8 characters",
   "Remembered your password?": "Remembered your password?",
   "The email could not be sent. Please try again in a few minutes.": "The email could not be sent. Please try again in a few minutes.",
-  "Your password could not be changed. Please try again in a few minutes.": "Your password could not be changed. Please try again in a few minutes."
+  "Your password could not be changed. Please try again in a few minutes.": "Your password could not be changed. Please try again in a few minutes.",
+  "No favourites yet": "No favourites yet",
+  "Tap the heart on a listing or a company to save it here and find it again later.": "Tap the heart on a listing or a company to save it here and find it again later."
 }

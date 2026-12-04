@@ -1,17 +1,24 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
 import dynamic from 'next/dynamic';
+import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
+import Card from '@mui/material/Card';
 import Tabs from '@mui/material/Tabs';
-import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+
+import { RouterLink } from 'src/routes/components';
 
 import CrudService from 'src/services/cruds-service';
+
+import Iconify from 'src/components/iconify';
+
 import ListingList from 'src/sections/components/listings/list/listings-list';
 import BusinessList from 'src/sections/components/business/list/business-list';
 import ListingsItemSkeleton from 'src/sections/components/listings/list/listings-item-skeleton';
@@ -65,7 +72,7 @@ const CATEGORIES = [
 ];
 
 export default function DashboardWishlistView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [tab, setTab] = useState('All categories');
 
   const [favorites, setFavorites] = useState([]);
@@ -197,6 +204,44 @@ export default function DashboardWishlistView() {
       />
     );
   };
+
+  // No favourites at all: only an "All categories (0)" tab was shown, with nothing to explain it.
+  const isEmpty =
+    !isFavoritesLoading &&
+    !isStoresLoading &&
+    (favoriteListingsData?.data || []).length === 0 &&
+    (favoriteStoresData?.data || []).length === 0;
+  if (isEmpty) {
+    const lang = i18n?.language?.startsWith('fr') ? 'fr' : 'en';
+    return (
+      <Box sx={{ pb: 5 }}>
+        <Typography variant="h4" component="h1" sx={{ mb: 3, fontWeight: 700 }}>
+          {t('Wishlist')}
+        </Typography>
+        <Card
+          elevation={0}
+          sx={{
+            py: { xs: 6, md: 8 },
+            px: 3,
+            textAlign: 'center',
+            borderRadius: 3,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.12)}`,
+          }}
+        >
+          <Iconify icon="solar:heart-bold-duotone" width={56} sx={{ color: 'error.main', mb: 2 }} />
+          <Typography variant="h6" component="p" sx={{ mb: 1 }}>
+            {t('No favourites yet')}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, mx: 'auto', mb: 3 }}>
+            {t('Tap the heart on a listing or a company to save it here and find it again later.')}
+          </Typography>
+          <Button component={RouterLink} href={`/${lang}`} variant="contained" size="large" sx={{ textTransform: 'none' }}>
+            {t('Browse rentals')}
+          </Button>
+        </Card>
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ pb: 5 }}>

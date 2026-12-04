@@ -44,7 +44,7 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
   // The accepted code is kept in the checkout form so it is sent with the booking (it wasn't:
   // the customer saw the reduced total and the booking was saved at full price).
   const formContext = useFormContext();
-  let discountLabel = '-';
+  let discountLabel = '—';
   if (discountValue) {
     discountLabel = discountType === 'fixed' ? `-${formatMad(discountValue, lang)}` : `-${discountValue}%`;
   }
@@ -144,7 +144,8 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {t('Discount')}
         </Typography>
-        <Typography variant="subtitle2" sx={{ color: discountValue ? 'success.main' : 'text.primary' }}>
+        {/* No code: the same grey dash as the empty prices (a black "-" read like a minus sign) */}
+        <Typography variant="subtitle2" sx={{ color: discountValue ? 'success.main' : 'text.disabled' }}>
           {discountLabel}
         </Typography>
       </Stack>
@@ -162,6 +163,9 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         <TextField
           fullWidth
           size="small"
+          // No label: without this the filled field kept the label's room and the text sat low,
+          // below the "Apply" button
+          hiddenLabel
           placeholder={t('Discount code')} // "Discount code / Coupon" was cut off on phones
           inputProps={{ 'aria-label': t('Discount code') }}
           value={discountCode}

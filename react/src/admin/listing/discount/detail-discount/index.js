@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import showFirstError from "utils/show-first-error";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
@@ -329,6 +330,8 @@ const DetailDiscount = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    // Bring the first error into view (Save is far below the fields on a phone).
+    const form = e.currentTarget;
     setIsSubmitting(true);
 
     
@@ -343,6 +346,7 @@ const DetailDiscount = () => {
               error: true,
               textError: "Applies to must be selected",
             }));
+            showFirstError(form);
             return;
         }
 
@@ -355,6 +359,7 @@ const DetailDiscount = () => {
                   error: true,
                   textError: "Minimum purchase requirements must be selected",
                 }));
+                showFirstError(form);
                 return;
         }
 
@@ -367,6 +372,7 @@ const DetailDiscount = () => {
             error: true,
             textError: "The Code is required.",
           });
+          showFirstError(form);
           return;
         } else if (code.text.length > 255) {
           setIsSubmitting(false);
@@ -375,6 +381,7 @@ const DetailDiscount = () => {
             error: true,
             textError: "The Code cannot exceed 255 characters.",
           });
+          showFirstError(form);
           return;
         } else if (/https?:\/\/[^\s]+/.test(code.text)) {
           setIsSubmitting(false);
@@ -383,6 +390,7 @@ const DetailDiscount = () => {
             error: true,
             textError: "The Code cannot contain a URL.",
           });
+          showFirstError(form);
           return;
         } else {
           setCode({ ...code, error: false, textError: "" });
@@ -397,6 +405,7 @@ const DetailDiscount = () => {
             error: true,
             textError: "The Discount Value is required.",
           });
+          showFirstError(form);
           return;
         } else if (!isValidPercentage) {
           setIsSubmitting(false);
@@ -405,6 +414,7 @@ const DetailDiscount = () => {
             error: true,
             textError: "The Discount Value must be a percentage between 1 and 99.",
           });
+          showFirstError(form);
           return;
         } else {
           setDiscountValue({ ...discountValue, error: false, textError: "" });
@@ -420,6 +430,7 @@ const DetailDiscount = () => {
                 error: true,
                 textError: "A Collection must be selected",
               }));
+              showFirstError(form);
               return;
             }
 
@@ -432,6 +443,7 @@ const DetailDiscount = () => {
                   error: true,
                   textError: "A Listing must be selected",
                 }));
+                showFirstError(form);
                 return;
               }
 
@@ -447,6 +459,7 @@ const DetailDiscount = () => {
                   error: true,
                   textError: "The Purchase Amount is required.",
                 });
+                showFirstError(form);
                 return;
               } else if (isNaN(purchaseAmount.value)) {
                 setIsSubmitting(false);
@@ -455,6 +468,7 @@ const DetailDiscount = () => {
                   error: true,
                   textError: "The Purchase Amount must be a number.",
                 });
+                showFirstError(form);
                 return;
               } else if (purchaseAmount.value.length > 255) {
                 setIsSubmitting(false);
@@ -463,6 +477,7 @@ const DetailDiscount = () => {
                   error: true,
                   textError: "The Purchase Amount cannot exceed 255 characters.",
                 });
+                showFirstError(form);
                 return;
               } else {
                 setPurchaseAmount({ ...purchaseAmount, error: false, textError: "" });

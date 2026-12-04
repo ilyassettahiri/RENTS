@@ -118,6 +118,19 @@
   color: rgba(69, 79, 91, 0.8);
 }
 
+/* Phones: the rating wraps under "Member since", which left the dot alone at the end of the
+   first line ("Membre depuis 2026 •"). One item per line there, no dot. */
+@media (max-width: 599px) {
+  .dot {
+    display: none;
+  }
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
 .rating {
   display: flex;
   align-items: center;

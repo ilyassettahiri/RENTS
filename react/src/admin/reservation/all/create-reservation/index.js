@@ -16,6 +16,7 @@ import SoftTypography from "components/SoftTypography";
 import SoftAlert from "components/SoftAlert";
 import FormField from "admin/components/FormField";
 
+import showFirstError from "utils/show-first-error";
 import { toast } from "components/snackbar";
 import CrudService from "services/cruds-service";
 import { withBookingTime } from "utils/booking-time";
@@ -171,6 +172,7 @@ function CreateReservation() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const formEl = e.currentTarget; // (null after the await)
     setMessage(null);
     setSaving(true);
     try {
@@ -196,7 +198,11 @@ function CreateReservation() {
       if (err?.errors) {
         setErrors(Object.fromEntries(Object.entries(err.errors).map(([k, v]) => [k, [].concat(v)[0]])));
       }
-      setMessage(err?.message ? t(err.message) : t("The reservation could not be created. Please try again."));
+      const text = err?.message ? t(err.message) : t("The reservation could not be created. Please try again.");
+      setMessage(text);
+      // The message is at the top and Save at the bottom: bring the problem into view.
+      if (err?.errors) showFirstError(formEl, { message: text });
+      else toast.error(text);
     } finally {
       setSaving(false);
     }

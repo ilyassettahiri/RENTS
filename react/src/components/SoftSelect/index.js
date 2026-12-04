@@ -19,9 +19,13 @@ const IconOption = (props) => (
 
 const SoftSelect = forwardRef(({ size, error, success, ...rest }, ref) => {
   const { light } = colors;
+  const { t } = useTranslation();
 
   return (
     <Select
+      // react-select's own texts are English ("Select...", "No options"): in the portal language
+      placeholder={t("Select...")}
+      noOptionsMessage={() => t("No options")}
       {...rest}
       ref={ref}
       styles={styles(size, error, success)}

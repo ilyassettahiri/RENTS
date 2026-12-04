@@ -996,5 +996,7 @@
   "Saved. We sent a confirmation link to {{email}}: open it to confirm your new address.": "Enregistré. Nous avons envoyé un lien de confirmation à {{email}} : ouvrez-le pour confirmer votre nouvelle adresse.",
   "Password must be at least 8 characters": "Le mot de passe doit contenir au moins 8 caractères",
   "Remembered your password?": "Vous vous souvenez de votre mot de passe ?",
-  "Your password could not be changed. Please try again in a few minutes.": "Votre mot de passe n'a pas pu être modifié. Réessayez dans quelques minutes."
+  "Your password could not be changed. Please try again in a few minutes.": "Votre mot de passe n'a pas pu être modifié. Réessayez dans quelques minutes.",
+  "No favourites yet": "Aucun favori pour le moment",
+  "Tap the heart on a listing or a company to save it here and find it again later.": "Touchez le cœur sur une annonce ou une société pour l'enregistrer ici et la retrouver plus tard."
 }

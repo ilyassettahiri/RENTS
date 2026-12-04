@@ -13,6 +13,7 @@ import SoftTypography from "components/SoftTypography";
 import FormField from "admin/components/FormField";
 
 import { toast } from "components/snackbar";
+import showFirstError from "utils/show-first-error";
 import HttpService from "services/http.service";
 
 // "New Customer": add a customer to the seller's list (POST seller-customers).
@@ -36,6 +37,7 @@ function CreateCustomer() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const formEl = e.currentTarget; // (null after the await)
     setSaving(true);
     setMessage(null);
     try {
@@ -48,7 +50,11 @@ function CreateCustomer() {
       if (err?.errors) {
         setErrors(Object.fromEntries(Object.entries(err.errors).map(([k, v]) => [k, [].concat(v)[0]])));
       }
-      setMessage(err?.message ? t(err.message) : t("The customer could not be added. Please try again."));
+      const text = err?.message ? t(err.message) : t("The customer could not be added. Please try again.");
+      setMessage(text);
+      // The message is above the form, out of view on a phone: bring the problem into view.
+      if (err?.errors) showFirstError(formEl, { message: text });
+      else toast.error(text);
     } finally {
       setSaving(false);
     }
@@ -71,7 +77,7 @@ function CreateCustomer() {
           </SoftTypography>
 
           {message && (
-            <SoftTypography variant="button" color="error" display="block" mt={2}>
+            <SoftTypography variant="button" color="error" display="block" mt={2} data-form-message>
               {message}
             </SoftTypography>
           )}

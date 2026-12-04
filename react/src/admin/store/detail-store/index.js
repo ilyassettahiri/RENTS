@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import showFirstError from "utils/show-first-error";
 import { useNavigate } from "react-router-dom";
 
 // @mui material components
@@ -444,6 +445,8 @@ function DetailStore() {
  
    const submitHandler = async (e) => {
      e.preventDefault();
+    // Bring the first error into view (Save is far below the fields on a phone).
+    const form = e.currentTarget;
  
      setIsSubmitting(true);
 
@@ -471,6 +474,7 @@ function DetailStore() {
             ? "The Name cannot exceed 255 characters."
             : "The Store Name cannot contain a URL.",
       });
+      showFirstError(form);
       return;
     }
     
@@ -490,6 +494,7 @@ function DetailStore() {
               ? "The Seo cannot exceed 255 characters."
               : "The Seo cannot contain a URL.",
         });
+        showFirstError(form);
         return;
       }
 
@@ -509,6 +514,7 @@ function DetailStore() {
          error: true,
          textError: "A category must be selected",
        }));
+       showFirstError(form);
        return;
      }
      
@@ -533,6 +539,7 @@ function DetailStore() {
             ? "Invalid phone number. Include country code (e.g. +212 6 12 34 56 78)."
             : "The Phone must be between 8 and 15 digits.",
         });
+        showFirstError(form);
         return;
       }
 
@@ -556,6 +563,7 @@ function DetailStore() {
             ? "The Email format is invalid."
             : "The Email cannot contain URLs.",
       });
+      showFirstError(form);
       return;
     }
     
@@ -578,6 +586,7 @@ function DetailStore() {
             ? "The Description cannot contain URLs."
             : "The Description cannot contain images.",
       }));
+      showFirstError(form);
       return;
     }
     
@@ -605,6 +614,7 @@ function DetailStore() {
                 : "Address cannot contain URLs.",
           },
         }));
+        showFirstError(form);
         return;
       }
 
@@ -626,6 +636,7 @@ function DetailStore() {
                 : "ZIP code cannot contain URLs.",
           },
         }));
+        showFirstError(form);
         return;
       }
 
