@@ -42,7 +42,7 @@ const ListingList = dynamic(() => import('src/sections/components/listings/list/
       sx={{
         columnGap: { xs: 3, md: 3 },
         display: 'grid',
-        rowGap: { xs: 8, md: 8 },
+        rowGap: { xs: 4, md: 8 },
         gridTemplateColumns: {
           xs: 'repeat(1, 1fr)',
           sm: 'repeat(2, 1fr)',

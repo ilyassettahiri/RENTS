@@ -21,6 +21,9 @@ function configs(labels, datasets) {
       },
       scales: {
         y: {
+          // Booking counts: the scale went down to -1 when a month had none, and showed 0.5 steps
+          beginAtZero: true,
+          suggestedMax: 2,
           grid: {
             drawBorder: false,
             display: true,
@@ -30,6 +33,7 @@ function configs(labels, datasets) {
           },
           ticks: {
             display: true,
+            precision: 0,
             padding: 10,
             color: "#b2b9bf",
             font: {

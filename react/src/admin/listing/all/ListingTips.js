@@ -25,7 +25,8 @@ const ISSUE_TEXT = {
   no_price: "No price",
   short_title: "Title too short",
   copy_title: 'Still titled "(copy)"',
-  no_bookings_90d: "No bookings in 90 days",
+  // The backend flags listings older than 30 days, so "in 90 days" could be untrue
+  no_bookings_90d: "No recent bookings",
   long_stay_in_text: "Weekly or monthly rates not set",
 };
 
@@ -126,7 +127,8 @@ export default function ListingTips() {
                       sx={{ fontSize: "0.75rem", bgcolor: "#fff7ed", color: "#9a3412" }}
                     >
                       {t(ISSUE_TEXT[i] || i)}
-                      {i === "few_photos" ? ` (${r.photos})` : ""}
+                      {/* "(2)" read like a second note: it is the photos there are now, out of 3 */}
+                      {i === "few_photos" ? ` · ${r.photos}/3` : ""}
                     </SoftBox>
                   ))}
                 </SoftBox>
@@ -140,11 +142,21 @@ export default function ListingTips() {
                 size="small"
                 variant="outlined"
                 color="info"
-                sx={{ flexShrink: 0 }}
+                // Phones: icon only, so the tips get the full width (they were squeezed into a
+                // narrow column next to the button)
+                aria-label={t("Edit")}
+                sx={{
+                  flexShrink: 0,
+                  minWidth: { xs: 40, sm: 64 },
+                  px: { xs: 1, sm: 2 },
+                  "& .MuiButton-startIcon": { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
+                }}
                 onClick={() => navigate(`/listing/edit-listing/${r.id}`)}
                 startIcon={<Iconify icon="solar:pen-bold" />}
               >
-                {t("Edit")}
+                <SoftBox component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+                  {t("Edit")}
+                </SoftBox>
               </SoftButton>
             </SoftBox>
           ))}

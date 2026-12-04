@@ -15,6 +15,7 @@ import {
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import { useTranslation } from 'react-i18next';
+import countryName from "utils/country-name";
 
 // Phone number in the form WhatsApp links need: digits only, with the country code.
 // "+212 6 12 34 56 78" / "00212612345678" -> "212612345678"; a Moroccan local number
@@ -28,7 +29,7 @@ export function whatsappNumber(phone) {
 }
 
 function RenterInfoCard({ renter, booking = null, store = {} }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const waNumber = whatsappNumber(renter.phone);
   const waText = t("Hello {{name}}, this is about your booking on RENTS.ma.", { name: renter.name || "" });
 
@@ -185,7 +186,7 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
           {t('Nationality')}
         </SoftTypography>
         <SoftTypography variant="body2" fontWeight="medium">
-          {renter.nationality || t('N/A')}
+          {countryName(renter.nationality, i18n.language) || t('N/A')}
         </SoftTypography>
       </SoftBox>
 

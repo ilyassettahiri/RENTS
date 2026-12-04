@@ -81,6 +81,25 @@ import Taxiaeroports from 'admin/listing/all/create-listing/components/ListingDe
 import Transportations from 'admin/listing/all/create-listing/components/ListingDetail/Transportations';
 import Velos from 'admin/listing/all/create-listing/components/ListingDetail/Velos';
 
+// Category key -> the label used in the category list below
+const CATEGORY_LABELS = {
+  motorcycles: "Motorcycles",
+  cars: "Cars",
+  scooters: "Scooters",
+  "airport-taxis": "Airport Taxis",
+  transportation: "Transportation",
+  bicycles: "Bicycles",
+  apartments: "Apartments",
+  riads: "Riads",
+  villas: "Villas",
+  services: "Services",
+  surf: "Surf",
+  activities: "Activities",
+  tours: "Tours",
+  boats: "Boats",
+  caravans: "Caravans",
+};
+
 
 const imagePath = process.env.REACT_APP_IMAGE_PATH || '';
 
@@ -2580,7 +2599,9 @@ function EditListing() {
                                     </SoftBox>
                                     <SoftSelect
 
-                                      value={{ value: selectedCategory.value, label: t(selectedCategory.value) }}
+                                      // The label was t("activities"), the raw category key, so the field showed
+                                      // "activities" instead of "Activités"
+                                      value={{ value: selectedCategory.value, label: t(CATEGORY_LABELS[selectedCategory.value] || selectedCategory.value) }}
                                       options={[
                                                                   
                                                 { value: "motorcycles", label: t("Motorcycles"), icon: MotosIcon },

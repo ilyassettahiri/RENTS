@@ -12,6 +12,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import { alpha } from '@mui/material/styles';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import ServicesHero from 'src/sections/services-list/services-hero';
@@ -399,7 +400,7 @@ export default function BusinessListView({ heroTitle, initialStores }) {
 
 
 
-                      <Stack  sx={{ my: 4 }}/>
+                      <Stack sx={{ my: { xs: 1.5, md: 4 } }} />
 
 
 
@@ -411,12 +412,20 @@ export default function BusinessListView({ heroTitle, initialStores }) {
                       >
                         {/* Left group: Filters + Count */}
                         <Stack direction="row" alignItems="center">
+                          {/* Same button as on the rental lists (it was solid blue here only); the
+                              border darkens when a filter is on */}
                           <Button
-                            color="primary"
-                            variant="contained"
-                            startIcon={<Iconify icon="carbon:filter" width={18} />}
+                            color="inherit"
+                            variant="outlined"
+                            startIcon={<Iconify icon="solar:filter-bold-duotone" width={18} />}
                             onClick={mobileOpen.onTrue}
-                            sx={{ display: { xs: 'flex', md: 'none' } }}
+                            sx={{
+                              display: { xs: 'flex', md: 'none' },
+                              borderRadius: '10px',
+                              borderColor: (theme) => (activeFilters ? theme.palette.text.primary : alpha(theme.palette.grey[500], 0.2)),
+                              fontWeight: 600,
+                              flexShrink: 0,
+                            }}
                           >
                             {t('Filters')}
                             {activeFilters > 0 && ` (${activeFilters})`}

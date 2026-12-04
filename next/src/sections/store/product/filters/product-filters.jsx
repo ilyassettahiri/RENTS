@@ -38,12 +38,18 @@ export default function ProductFilters({
       value !== 'all' && (!availableCategories || availableCategories.includes(value))
   );
 
-  // Close the phone drawer with Escape.
+  // Close the phone drawer with Escape, and keep the page behind it still: scrolling the
+  // filters scrolled the results underneath.
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (event) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open, onClose]);
 
   // The price block below is built even when a page doesn't show it (the stores list uses only
@@ -200,7 +206,7 @@ export default function ProductFilters({
         createPortal(
           <>
             <div className={`${styles.backdrop} ${styles.backdropOpen}`} onClick={onClose} aria-hidden="true" />
-            <aside className={`${styles.drawer} ${styles.drawerOpen}`} aria-label={t('Filters')} role="dialog">
+            <aside className={`${styles.drawer} ${styles.drawerOpen}`} aria-label={t('Filters')} role="dialog" aria-modal="true">
               <div className={styles.drawerHead}>
           <h6 className={styles.drawerTitle}>{t('Filters')}</h6>
           <div className={styles.drawerActions}>

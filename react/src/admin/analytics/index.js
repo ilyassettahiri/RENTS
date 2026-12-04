@@ -19,6 +19,7 @@ import DefaultLineChart from "examples/Charts/LineCharts/DefaultLineChart";
 
 import CrudService from "services/cruds-service";
 import OccupancyCard from "admin/analytics/components/OccupancyCard";
+import countryName from "utils/country-name";
 
 export default function Analytics() {
   const { t, i18n } = useTranslation();
@@ -203,7 +204,7 @@ export default function Analytics() {
                 {nationalities.map((item, index) => (
                   <SoftBox key={index} display="flex" justifyContent="space-between" alignItems="center" p={1.5} bgColor="grey-100" borderRadius="md">
                     <SoftTypography variant="button" fontWeight="bold">
-                      🌐 {item.nationality}
+                      🌐 {countryName(item.nationality, i18n.language)}
                     </SoftTypography>
                     <SoftTypography variant="button" fontWeight="bold" color="info">
                       {item.count} {item.count === 1 ? t("Renter") : t("Renters")}

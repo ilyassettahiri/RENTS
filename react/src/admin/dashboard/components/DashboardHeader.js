@@ -67,7 +67,9 @@ export default function DashboardHeader() {
   const d = data?.data;
 
   const a = user?.attributes || {};
-  const firstName = (a.first_name || a.name || "").trim().split(" ")[0];
+  const rawFirstName = (a.first_name || a.name || "").trim().split(" ")[0];
+  // "ilyass" -> "Ilyass", like the emails (names are often typed in lowercase)
+  const firstName = rawFirstName ? rawFirstName.charAt(0).toUpperCase() + rawFirstName.slice(1) : "";
   const todayRaw = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Casablanca" });
   // First letter only: capitalising every word gave "Jeudi 3 Décembre" (French keeps months lowercase).
   const today = todayRaw.charAt(0).toUpperCase() + todayRaw.slice(1);

@@ -43,7 +43,8 @@ export default function ListingList({ tours, loading,
         sx={{
           columnGap: { xs: 3, md: 3 },
           display: 'grid',
-          rowGap: { xs: 8, md: 8 },
+          // 32px between cards on phones (64px left a screen-high gap every card or so)
+          rowGap: { xs: 4, md: 8 },
           gridTemplateColumns: withSidebar
             ? // max 3 per row, also on very wide screens (4 made the cards and photos too small)
               { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }

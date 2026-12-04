@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { Radio, RadioGroup, FormControlLabel, Box } from '@mui/material';
 import SoftTypography from "components/SoftTypography";
+import { useTranslation } from "react-i18next";
 
 const OneSelect = ({ name, options,value, onChange }) => {
+  const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState('');
 
 
@@ -46,11 +48,12 @@ const OneSelect = ({ name, options,value, onChange }) => {
                   textAlign: 'center',
                 }}
               >
-                <SoftTypography component="label" variant="caption"  textTransform="capitalize"
+                <SoftTypography component="label" variant="caption"
                 color={isChecked(option.value) ? 'white' : 'inherit'}
                 >
 
-                    {option.label}
+                    {/* Portal language, saved value unchanged; no forced Title Case (see MultSelect) */}
+                    {t(option.label)}
 
                 </SoftTypography>
 

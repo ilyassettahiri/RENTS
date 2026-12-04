@@ -30,6 +30,7 @@ import { CustomerDetailsToolbar } from "admin/components/CustomerDetailsToolbar/
 import CrudService from "services/cruds-service";
 import { whatsappNumber } from "admin/reservation/all/detail-reservation/components/RenterInfoCard";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
+import countryName from "utils/country-name";
 
 export default function DetailCustomer() {
   const { t, i18n } = useTranslation();
@@ -495,7 +496,7 @@ export default function DetailCustomer() {
                       {t("Nationality")}
                     </SoftTypography>
                     <SoftTypography variant="body2" fontWeight="medium">
-                     {attrs.nationality}
+                     {countryName(attrs.nationality, i18n.language)}
                     </SoftTypography>
                   </SoftBox>
                 )}

@@ -2,8 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Checkbox, FormControlLabel, Box } from '@mui/material';
 import SoftTypography from "components/SoftTypography";
+import { useTranslation } from "react-i18next";
 
 const MultSelect = ({ name, options, value, onChange }) => {
+  const { t } = useTranslation();
   const [selectedOptions, setSelectedOptions] = useState([]);
   const isMounted = useRef(false);
 
@@ -76,10 +78,11 @@ const MultSelect = ({ name, options, value, onChange }) => {
                 <SoftTypography
                   component="label"
                   variant="caption"
-                  textTransform="capitalize"
                   color={isChecked(option.value) ? 'white' : 'inherit'}
                 >
-                  {option.label}
+                  {/* In the portal language (the options were always English); the saved value stays
+                      the English one. No forced Title Case: it gave "Sac À Dos" in French. */}
+                  {t(option.label)}
                 </SoftTypography>
               </Box>
             }
