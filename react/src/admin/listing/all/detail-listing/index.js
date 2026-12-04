@@ -378,7 +378,7 @@ function DetailListing() {
                   }}
                 >
                   <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: "#0284c7" }} />
-                  {reservationCount} {t("Bookings")}
+                  {reservationCount} {reservationCount === 1 ? t("booking") : t("bookings")}
                 </SoftBox>
               </SoftBox>
 

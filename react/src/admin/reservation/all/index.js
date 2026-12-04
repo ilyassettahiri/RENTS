@@ -517,7 +517,8 @@ function ListReservation() {
                 onClick={() => setStatusFilter(st)}
               >
                 {t(TAB_LABELS[st] || st)}
-                &nbsp;({st === 'all' ? periodRows.length : statusCounts[st] || 0})
+                {/* No count while loading: "All (0)" made it look as if the bookings were gone */}
+                {!isLoading && <>&nbsp;({st === 'all' ? periodRows.length : statusCounts[st] || 0})</>}
               </SoftButton>
             ))}
             {(unpaidRows.length > 0 || statusFilter === 'unpaid') && (
@@ -588,6 +589,7 @@ function CustomToolbar({
   setFilterButtonEl,
   onOpenConfirmDeleteRows,
 }) {
+  const { t } = useTranslation();
   return (
     <SoftBox py={2} px={2}>
       <GridToolbarContainer>
@@ -607,7 +609,7 @@ function CustomToolbar({
               startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
               onClick={onOpenConfirmDeleteRows}
             >
-              Delete ({selectedRowIds.length})
+              {t("Delete")} ({selectedRowIds.length})
             </Button>
           )}
 

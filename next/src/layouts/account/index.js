@@ -1,7 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
-import { useRef, useContext, useState, useMemo, useEffect } from 'react';
+import { useContext, useState, useMemo, useEffect } from 'react';
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import Box from '@mui/material/Box';
@@ -52,7 +52,7 @@ export default function AccountLayout({ children }) {
   const [isSaving, setIsSaving] = useState(false);
 
   const navigations = [
-    { title: 'PersonalInfo', path: paths.eCommerce.personal, icon: <UserIcon /> },
+    { title: 'PersonalInfo', shortTitle: 'accountTabProfile', path: paths.eCommerce.personal, icon: <UserIcon /> },
     { title: 'Wishlist', path: paths.eCommerce.wishlist, icon: <FavoriteIcon /> },
     { title: 'Reservations', path: paths.eCommerce.reservations, icon: <Iconify icon="carbon:document" width={25}/> },
     { title: 'Payment', path: paths.eCommerce.payment, icon: <Iconify icon="carbon:purchase" width={25}/> },
@@ -334,25 +334,24 @@ export default function AccountLayout({ children }) {
           paddingRight: { xs: '8px', lg: '50px' },
         }}
       >
-        {/* Phones: the sections as tabs (the sidebar is desktop only) */}
-        <Stack
-          direction="row"
-          spacing={1}
+        {/* Phones: the four sections as a 2 x 2 grid (the sidebar is desktop only). It was one
+            scrolling row: "Informations personnelles" was off screen with nothing showing it. */}
+        <Box
           sx={{
-            display: { xs: 'flex', md: 'none' },
+            display: { xs: 'grid', md: 'none' },
+            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            gap: 0.5,
             p: 1,
             mb: 2,
-            overflowX: 'auto',
             borderRadius: 2,
             bgcolor: 'background.paper',
             boxShadow: '0 12px 24px -12px rgba(16,24,40,0.25)',
-            '&::-webkit-scrollbar': { display: 'none' },
           }}
         >
           {navigations.map((item) => (
             <NavTab key={item.title} item={item} />
           ))}
-        </Stack>
+        </Box>
 
         <Stack direction={{ md: 'row' }} alignItems={{ md: 'flex-start' }}>
           {/* Desktop Sidebar */}
@@ -437,19 +436,9 @@ function NavItem({ item, onClose }) {
 function NavTab({ item }) {
   const active = useIsCurrent(item.path);
   const { t } = useTranslate();
-  const ref = useRef(null);
-
-  // Bring the current section into view in the scrolling row (it could be off screen)
-  useEffect(() => {
-    const el = ref.current;
-    if (!active || !el?.parentElement) return;
-    const row = el.parentElement;
-    row.scrollLeft = el.offsetLeft - (row.clientWidth - el.clientWidth) / 2;
-  }, [active]);
 
   return (
     <Box
-      ref={ref}
       component={RouterLink}
       href={item.path}
       sx={{
@@ -463,15 +452,19 @@ function NavTab({ item }) {
         color: active ? 'primary.main' : 'text.secondary',
         bgcolor: active ? (theme) => alpha(theme.palette.primary.main, 0.08) : 'transparent',
         whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        textAlign: 'center',
       }}
+      aria-current={active ? 'page' : undefined}
     >
-      {t(item.title)}
+      {t(item.shortTitle || item.title)}
     </Box>
   );
 }
 
 NavTab.propTypes = {
-  item: PropTypes.shape({ path: PropTypes.string, title: PropTypes.string }),
+  item: PropTypes.shape({ path: PropTypes.string, title: PropTypes.string, shortTitle: PropTypes.string }),
 };
 
 NavItem.propTypes = {

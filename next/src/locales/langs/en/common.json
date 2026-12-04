@@ -398,5 +398,6 @@
   "showResultsNone": "No offers with these filters",
   "showCompanies_one": "Show 1 company",
   "showCompanies_other": "Show {{count}} companies",
-  "showCompaniesNone": "No companies with these filters"
+  "showCompaniesNone": "No companies with these filters",
+  "accountTabProfile": "My profile"
 }

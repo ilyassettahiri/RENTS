@@ -322,6 +322,7 @@ function CustomToolbar({
   setFilterButtonEl,
   onOpenConfirmDeleteRows,
 }) {
+  const { t } = useTranslation();
   return (
     <SoftBox py={2} px={2}>
       <GridToolbarContainer>
@@ -341,7 +342,7 @@ function CustomToolbar({
               startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
               onClick={onOpenConfirmDeleteRows}
             >
-              Delete ({selectedRowIds.length})
+              {t("Delete")} ({selectedRowIds.length})
             </Button>
           )}
 

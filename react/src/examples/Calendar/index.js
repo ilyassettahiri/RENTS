@@ -5,6 +5,8 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import frLocale from "@fullcalendar/core/locales/fr";
+import { useTranslation } from "react-i18next";
 
 // @mui material components
 import Card from "@mui/material/Card";
@@ -17,6 +19,10 @@ import SoftTypography from "components/SoftTypography";
 import CalendarRoot from "examples/Calendar/CalendarRoot";
 
 function EventCalendar({ header, ...rest }) {
+  // Month, day names, buttons and screen-reader labels in the portal language (they were always
+  // English: "December 2026", "Sunday"). Same setting as the main reservations calendar.
+  const { i18n } = useTranslation();
+  const fr = String(i18n.language || "").startsWith("fr");
   // Every colour the calendar styles define (CalendarRoot: .event-primary ... .event-dark). Only
   // "info" was allowed, so all bookings had the same colour and the listing page's status legend
   // (Active, Upcoming, Overdue, Completed, Canceled) matched nothing.
@@ -53,6 +59,8 @@ function EventCalendar({ header, ...rest }) {
       {/* Full Calendar Context Frame Container */}
       <CalendarRoot p={3}>
         <FullCalendar
+          locales={[frLocale]}
+          locale={fr ? "fr" : "en-gb"}
           {...rest}
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
           events={formattedEvents}

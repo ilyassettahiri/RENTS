@@ -55,6 +55,9 @@ export function RHFSelect({
           }}
           error={!!error}
           helperText={error ? t(error?.message) : helperText}
+          // A native select always shows an option (e.g. "Not specified"), even when the value is
+          // empty: the label stayed in its big "empty field" place and sat on top of that text.
+          {...(native && { InputLabelProps: { shrink: true } })}
           {...other}
         >
           {children}

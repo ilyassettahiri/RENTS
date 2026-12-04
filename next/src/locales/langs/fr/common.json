@@ -1010,5 +1010,6 @@
   "showResultsNone": "Aucune offre avec ces filtres",
   "showCompanies_one": "Voir 1 loueur",
   "showCompanies_other": "Voir {{count}} loueurs",
-  "showCompaniesNone": "Aucun loueur avec ces filtres"
+  "showCompaniesNone": "Aucun loueur avec ces filtres",
+  "accountTabProfile": "Mon profil"
 }
