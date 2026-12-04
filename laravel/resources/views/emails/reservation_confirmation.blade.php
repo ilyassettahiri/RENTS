@@ -106,7 +106,7 @@
 
         <!-- Content -->
         <div class="content">
-            <p>{{ $tr('Hello', 'Bonjour') }} <strong>{{ $reservation->first_name }}</strong>,</p>
+            <p>{{ $tr('Hello', 'Bonjour') }} <strong>{{ \Illuminate\Support\Str::ucfirst((string) $reservation->first_name) }}</strong>,</p>
             <p>{!! $tr('Thank you for your reservation with <strong>RENTS.ma</strong>. Your booking has been successfully recorded.', 'Merci pour votre réservation sur <strong>RENTS.ma</strong>. Elle a bien été enregistrée.') !!}</p>
 
             <!-- WhatsApp / Contact Info Box -->
@@ -182,7 +182,7 @@
                 <a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/dashboard/reservation-detail/{{ $reservation->id }}"
                    style="display:inline-block; background:#0284C7; color:#ffffff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">{{ $tr('View my booking', 'Voir ma réservation') }}</a>
             </p>
-            <p style="font-size: 13px; color: #64748B; text-align:center;">{{ $tr('To open your booking, sign in with this email. First time? Use “Forgot password?” to set your password.', 'Pour ouvrir votre réservation, connectez-vous avec cet e-mail. Première fois ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.') }}</p>
+            <p style="font-size: 13px; color: #64748B; text-align:center;">{{ $tr('To open your booking, sign in with this email. First time? Use “Forgot password?” to set your password.', 'Pour ouvrir votre réservation, connectez-vous avec cet e-mail. Première fois ? Utilisez « Mot de passe oublié ? » pour créer votre mot de passe.') }}</p>
         </div>
 
         <!-- Footer -->

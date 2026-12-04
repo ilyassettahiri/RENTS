@@ -976,10 +976,9 @@ function EditListing() {
     setSeo((prevSeo) => ({
       ...prevSeo,
       text: newText,
-      error: newText.trim().length === 0 || newText.length > 255 || urlPattern.test(newText),
-      textError: newText.trim().length === 0
-        ? "The Seo is required."
-        : newText.length > 255
+      // Optional: an empty summary is fine (the public page writes one from the price and city)
+      error: newText.length > 255 || urlPattern.test(newText),
+      textError: newText.length > 255
         ? "The Seo cannot exceed 255 characters."
         : urlPattern.test(newText)
         ? "The Seo cannot contain a URL."
@@ -1184,7 +1183,7 @@ function EditListing() {
   
         // Set common data
         setTitle({ text: title, error: false, textError: "" });
-        setSeo({ text: seo, error: false, textError: "" });
+        setSeo({ text: seo || "", error: false, textError: "" }); // empty when the seller skipped it
 
         
 
@@ -1954,18 +1953,16 @@ function EditListing() {
 
 
     if (
-      safeTrim(seo?.text).length < 1 ||
-      seo.text.length > 255 ||
-      urlPattern.test(seo.text)
+      // optional ("Meta Description" was required, a word most companies do not know)
+      String(seo?.text || "").length > 255 ||
+      urlPattern.test(String(seo?.text || ""))
     ) {
       setIsSubmitting(false);
       setSeo({
         ...seo,
         error: true,
         textError:
-          safeTrim(seo?.text).length < 1
-            ? "The Seo name is required."
-            : seo.text.length > 255
+          String(seo?.text || "").length > 255
             ? "The Seo cannot exceed 255 characters."
             : "The Seo cannot contain a URL.",
       });
@@ -2852,7 +2849,8 @@ function EditListing() {
                                 <FormField
                                       type="text"
                                       placeholder={t(SEO_EXAMPLE)}
-                                      label={t("Meta Description")}
+                                      label={t("Short summary for Google (optional)")}
+                          required={false}
                                       name="seo"
                                       value={seo.text}
                                       onChange={changeSeoHandler}

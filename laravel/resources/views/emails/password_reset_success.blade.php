@@ -1,6 +1,6 @@
 @php
     $fr = ($lang ?? 'en') === 'fr';
-    $firstName = trim(explode(' ', (string) ($user->name ?? ''))[0] ?? '');
+    $firstName = \Illuminate\Support\Str::ucfirst(trim(explode(' ', (string) ($user->name ?? ''))[0] ?? ''));
     $loginUrl = 'https://rents.ma/' . ($fr ? 'fr' : 'en') . '/auth/login';
 @endphp
 <!DOCTYPE html>

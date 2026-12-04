@@ -163,17 +163,18 @@
                 @if(!empty($reservation->nationality))
                 <div class="details-row">
                     <span class="label">{{ $tr('Nationality:', 'Nationalité :') }}</span>
-                    <span class="value">{{ $reservation->nationality }}</span>
+                    {{-- Country name instead of the code ("FR" -> "France"); the code if PHP has no intl --}}
+                    <span class="value">{{ (class_exists('Locale') && preg_match('/^[A-Za-z]{2}$/', (string) $reservation->nationality)) ? (\Locale::getDisplayRegion('-' . strtoupper($reservation->nationality), $fr ? 'fr' : 'en') ?: $reservation->nationality) : $reservation->nationality }}</span>
                 </div>
                 @endif
                 @if(isset($reservation->total))
                 <div class="details-row">
                     <span class="label">{{ $tr('Total Amount:', 'Montant total :') }}</span>
-                    <span class="value">{{ $money($reservation->total) }} MAD</span>
+                    <span class="value" style="white-space:nowrap;">{{ $money($reservation->total) }} MAD</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
-                    <span class="value" style="color:#b45309;">{{ $money($toCollect) }} MAD</span>
+                    <span class="value" style="color:#b45309; white-space:nowrap;">{{ $money($toCollect) }} MAD</span>
                 </div>
                 @endif
             </div>

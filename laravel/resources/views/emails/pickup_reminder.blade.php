@@ -139,7 +139,7 @@
         <div class="content">
             <span class="badge-upcoming">{{ $tr('Pickup Tomorrow', 'Prise en charge demain') }}</span>
             <h2>{{ $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
-            <p>{{ $tr('Hello', 'Bonjour') }} {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+            <p>{{ $tr('Hello', 'Bonjour') }} {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
             <p>{!! $tr('This is a quick reminder that your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> starts tomorrow.', 'Petit rappel : votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> commence demain.') !!}</p>
 
             <div class="details-box">

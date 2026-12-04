@@ -31,12 +31,12 @@
         <div class="content">
             @if($fr)
                 <h2>Merci d'avoir loué avec nous&nbsp;! 🙏</h2>
-                <p>Bonjour {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+                <p>Bonjour {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
                 <p>Votre location <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée&nbsp;?</p>
                 <p>Votre avis aide les autres voyageurs à choisir, et aide {{ $store ?: 'le loueur' }} à s'améliorer. Ça prend moins d'une minute.</p>
             @else
                 <h2>Thanks for renting with us! 🙏</h2>
-                <p>Hello {{ $reservation->first_name ?: ($reservation->name ?: 'there') }},</p>
+                <p>Hello {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: 'there'))) }},</p>
                 <p>Your rental of <strong>{{ $title }}</strong>@if($store) from <strong>{{ $store }}</strong>@endif is complete. How did it go?</p>
                 <p>Your review helps other travellers choose, and helps {{ $store ?: 'the company' }} get better. It takes less than a minute.</p>
             @endif

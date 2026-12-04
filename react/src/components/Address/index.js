@@ -53,7 +53,8 @@ function Address({ address, onAddressChange, zipRequired = false }) {
               
 
               // empty until chosen (the forms used to start on Tamraght)
-              value={address.city.value ? { value: address.city.value, label: t(address.city.value) } : null}
+              // The chosen city showed its stored code ("tamraght"); the list shows "Tamraght"
+              value={address.city.value ? { value: address.city.value, label: t(address.city.value.charAt(0).toUpperCase() + address.city.value.slice(1)) } : null}
               placeholder={t("Choose a city")}
               error={!!address.city.error}
               options={[

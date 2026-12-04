@@ -123,7 +123,7 @@
         <div class="content">
             <span class="badge-cancelled">{{ $tr('Booking Cancelled', 'Réservation annulée') }}</span>
             <h2>{{ $tr('Reservation', 'Réservation') }} #{{ $reservation->id }}</h2>
-            <p>{{ $tr('Hello', 'Bonjour') }} {{ $reservation->first_name ?: ($reservation->name ?: '') }},</p>
+            <p>{{ $tr('Hello', 'Bonjour') }} {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
             <p>{!! $tr('Your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> has been cancelled.', 'Votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> a été annulée.') !!}</p>
 
             <div class="details-box">
