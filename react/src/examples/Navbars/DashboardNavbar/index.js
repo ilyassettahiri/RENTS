@@ -206,10 +206,21 @@ export function DashboardNavbar({ userDetails }) {
           notifTitle = t("Booking cancelled by the customer");
         }
 
+        // The server's message is in English: rebuild it in the seller's language from the booking
+        // number and customer name it sends. Unknown types keep the server text.
+        const params = { id: notification.reservation_id, name: notification.customer_name || t("A customer") };
+        const localMessages = {
+          active: t("Booking #{{id}} has started.", params),
+          ending_today: t("Booking #{{id}} ends today.", params),
+          overdue: t("Booking #{{id}} ({{name}}) was due back and is not marked as returned.", params),
+          canceled: t("{{name}} cancelled booking #{{id}}. The dates are free again.", params),
+        };
+        const localMessage = notification.reservation_id ? localMessages[notification.type] : null;
+
         const newNotif = {
           id: notification.id || `notif-${Date.now()}`,
           title: notifTitle,
-          message: notification.message || t("Reservation status updated"),
+          message: localMessage || notification.message || t("Reservation status updated"),
           url:
             notification.url ||
             (notification.reservation_id
@@ -396,7 +407,7 @@ export function DashboardNavbar({ userDetails }) {
                     )
                   }
                   title={[notif.title || t("Reservation"), notif.message]}
-                  date={notif.createdAt}
+                  date={notif.timestamp || notif.createdAt}
                   onClick={() => handleNotificationClick(notif.url)}
                 />
               </Box>

@@ -158,7 +158,7 @@ function ListInvoice() {
       customer: { image:team1 , name: row.attributes.name, checked: false, id: row.id },
       status: row.attributes.status,
       title: row.attributes.title,
-      created_at: format(new Date(row.attributes.created_at), 'd MMM, h:mm a'), // Format the date here
+      created_at: format(new Date(row.attributes.created_at), 'd MMM, HH:mm'), // 24-hour like the rest of the portal (French showed "3:05 PM")
       id: row.id,
     }));
   };

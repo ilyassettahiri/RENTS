@@ -32,6 +32,7 @@ import { useSetState } from 'hooks/use-set-state';
 import ListActionHeader from "admin/components/ListActionHeader";
 import SoftButton from "components/SoftButton";
 import { downloadCsv, exportFormat, todayStamp } from "utils/export-csv";
+import { formatMAD } from "admin/listing/all/product-price-sample";
 
 import SoftBox from "components/SoftBox";
 
@@ -280,7 +281,7 @@ function ListCustomer() {
       type: 'number',
       align: 'left',
       headerAlign: 'left',
-      renderCell: (params) => `${Math.round(Number(params.value) || 0).toLocaleString()} MAD`,
+      renderCell: (params) => formatMAD(Math.round(Number(params.value) || 0), i18n.language), // portal language, not the browser's
     },
 
 

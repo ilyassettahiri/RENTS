@@ -987,5 +987,10 @@
   "Open booking": "Ouvrir la réservation",
   "Airport taxis": "Taxis d'aéroport",
   "sorted descending": "tri décroissant",
-  "sorted ascending": "tri croissant"
+  "sorted ascending": "tri croissant",
+  "We sent a verification link to {{email}}. Open it to confirm your account (check your spam folder too).": "Nous avons envoyé un lien de vérification à {{email}}. Ouvrez-le pour confirmer votre compte (pensez à regarder dans les spams).",
+  "Wrong address?": "Mauvaise adresse ?",
+  "Correct it in your personal information": "Corrigez-la dans vos informations personnelles",
+  "Resend possible in {{count}} s": "Renvoi possible dans {{count}} s",
+  "Sign in to get a new verification link.": "Connectez-vous pour recevoir un nouveau lien de vérification."
 }

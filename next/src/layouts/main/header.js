@@ -133,7 +133,9 @@ export default function Header({
     return () => clearTimeout(timer);
   }, [queryClient]);
 
-  const showVerificationAlert = !isLoading && !emailVerified && isAuthenticated && !justVerified;
+  // Not on the verification page itself: its "Verify now" button pointed to the page already open.
+  const showVerificationAlert =
+    !isLoading && !emailVerified && isAuthenticated && !justVerified && pathname !== paths.verification;
 
   const renderContent = (
     <Stack
@@ -266,6 +268,53 @@ export default function Header({
     </Stack>
   );
 
+  // The header is fixed, so a bar placed above it was hidden under it (on phones its text ran
+  // through the logo). The bar is shown inside the header, under the logo row, and an invisible
+  // copy at the top of the page moves the page down by exactly its height.
+  const verificationAlert = (
+    <Alert
+      severity="warning"
+      variant="filled"
+      sx={{
+        borderRadius: 0,
+        alignItems: 'center',
+        py: 0.5,
+        px: 2,
+        typography: 'caption',
+        fontWeight: 600,
+        bgcolor: 'warning.main',
+        color: 'warning.contrastText',
+        '& .MuiAlert-message': { py: 0.5, flexGrow: 1 },
+      }}
+      action={
+        <Button
+          component={RouterLink}
+          href={paths.verification}
+          size="small"
+          color="inherit"
+          variant="outlined"
+          sx={{
+            borderRadius: '8px',
+            borderColor: alpha(theme.palette.common.white, 0.4),
+            typography: 'caption',
+            fontWeight: 700,
+            py: 0.25,
+            px: 1.5,
+            '&:hover': {
+              bgcolor: alpha(theme.palette.common.white, 0.15),
+              borderColor: 'common.white',
+            },
+          }}
+        >
+          {t('Verify Now') || 'Verify Now'}
+        </Button>
+      }
+    >
+      {t('Your email is not verified. Please check your inbox.') ||
+        'Your email is not verified. Please check your inbox.'}
+    </Alert>
+  );
+
   return (
     <>
       {/* Floating Verification Banner. unmountOnExit: when hidden it is not in the HTML at all
@@ -282,48 +331,11 @@ export default function Header({
         </Alert>
       </Snackbar>
 
-      <Collapse in={showVerificationAlert} unmountOnExit>
-        <Alert
-          severity="warning"
-          variant="filled"
-          sx={{
-            borderRadius: 0,
-            alignItems: 'center',
-            py: 0.5,
-            px: 2,
-            typography: 'caption',
-            fontWeight: 600,
-            bgcolor: 'warning.main',
-            color: 'warning.contrastText',
-            '& .MuiAlert-message': { py: 0.5, flexGrow: 1 },
-          }}
-          action={
-            <Button
-              component={RouterLink}
-              href={paths.verification}
-              size="small"
-              color="inherit"
-              variant="outlined"
-              sx={{
-                borderRadius: '8px',
-                borderColor: alpha(theme.palette.common.white, 0.4),
-                typography: 'caption',
-                fontWeight: 700,
-                py: 0.25,
-                px: 1.5,
-                '&:hover': {
-                  bgcolor: alpha(theme.palette.common.white, 0.15),
-                  borderColor: 'common.white',
-                },
-              }}
-            >
-              {t('Verify Now') || 'Verify Now'}
-            </Button>
-          }
-        >
-          {t('Your email is not verified. Please check your inbox.') ||
-            'Your email is not verified. Please check your inbox.'}
-        </Alert>
+      {/* Not on pages whose photo runs under the header: it left a white strip there. */}
+      <Collapse in={showVerificationAlert && !headerOnDark} unmountOnExit>
+        <Box aria-hidden sx={{ visibility: 'hidden' }}>
+          {verificationAlert}
+        </Box>
       </Collapse>
 
       {/* Main Glassmorphic Header */}
@@ -381,6 +393,8 @@ export default function Header({
             {renderContent}
           </Container>
         </Toolbar>
+
+        {showVerificationAlert && verificationAlert}
 
         {offset && <HeaderShadow />}
       </AppBar>

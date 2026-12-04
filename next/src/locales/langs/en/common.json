@@ -373,5 +373,11 @@
   "Share Store": "Share this company",
   "Store Location": "Company address",
   "WhatsApp store": "Message the company on WhatsApp",
-  "Stores": "Companies"
+  "Stores": "Companies",
+  "We sent a verification link to {{email}}. Open it to confirm your account (check your spam folder too).": "We sent a verification link to {{email}}. Open it to confirm your account (check your spam folder too).",
+  "Wrong address?": "Wrong address?",
+  "Correct it in your personal information": "Correct it in your personal information",
+  "Resend possible in {{count}} s": "Resend possible in {{count}} s",
+  "Sign in to get a new verification link.": "Sign in to get a new verification link.",
+  "Sign in": "Sign in"
 }

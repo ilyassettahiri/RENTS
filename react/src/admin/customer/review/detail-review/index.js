@@ -204,7 +204,8 @@ export default function DetailReview() {
                 <SoftBox key={r.id} p={1.5} mb={1} borderRadius="md" sx={{ bgcolor: r.mine ? "#f0f9ff" : "#f8f9fa", border: "1px solid #eef0f3" }}>
                   <SoftTypography variant="caption" fontWeight="bold" display="block">
                     {r.mine ? t("You") : r.name}
-                    {r.created_at ? ` · ${new Date(r.created_at).toLocaleDateString()}` : ""}
+                    {/* date-fns follows the portal language (the browser's gave 12/4/2026 to French sellers) */}
+                    {r.created_at ? ` · ${format(new Date(r.created_at), "d MMM yyyy")}` : ""}
                   </SoftTypography>
                   <SoftTypography variant="button" fontWeight="regular">
                     {r.message}

@@ -1564,5 +1564,10 @@
   "{{count}} listings_one": "{{count}} annonce",
   "{{count}} listings_other": "{{count}} annonces",
   "{{count}} listings priced per hour, trip or week are left out._one": "{{count}} annonce à l'heure, au trajet ou à la semaine n'est pas concernée.",
-  "{{count}} listings priced per hour, trip or week are left out._other": "{{count}} annonces à l'heure, au trajet ou à la semaine ne sont pas concernées."
+  "{{count}} listings priced per hour, trip or week are left out._other": "{{count}} annonces à l'heure, au trajet ou à la semaine ne sont pas concernées.",
+  "A customer": "Un client",
+  "Booking #{{id}} has started.": "La réservation n°{{id}} a commencé.",
+  "Booking #{{id}} ends today.": "La réservation n°{{id}} se termine aujourd’hui.",
+  "Booking #{{id}} ({{name}}) was due back and is not marked as returned.": "La réservation n°{{id}} ({{name}}) devait être rendue et n’est pas marquée comme retournée.",
+  "{{name}} cancelled booking #{{id}}. The dates are free again.": "{{name}} a annulé la réservation n°{{id}}. Les dates sont de nouveau libres."
 }

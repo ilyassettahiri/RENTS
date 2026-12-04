@@ -8,7 +8,8 @@ import PropTypes from "prop-types";
 // @mui material components
 import MenuItem from "@mui/material/MenuItem";
 import Icon from "@mui/material/Icon";
-import { fToNow } from "utils/format-time";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
 
 // Soft UI Dashboard PRO React components
 import SoftBox from "components/SoftBox";
@@ -19,6 +20,8 @@ import SoftTypography from "components/SoftTypography";
 import { menuItem, menuImage } from "examples/Items/NotificationItem/styles";
 
 import Image from "components/image"; 
+
+dayjs.extend(relativeTime);
 
 
 const NotificationItem = forwardRef(({ color, image, title, date, ...rest }, ref) => (
@@ -84,7 +87,8 @@ const NotificationItem = forwardRef(({ color, image, title, date, ...rest }, ref
             watch_later
           </Icon>
         </SoftTypography>
-        {fToNow(date)} 
+        {/* "il y a 5 minutes". The bell passed texts like "Just now" here, shown as "Invalid time value". */}
+        {date && dayjs(date).isValid() ? dayjs(date).fromNow() : ""}
       </SoftTypography>
     </SoftBox>
   </MenuItem>
@@ -109,7 +113,7 @@ NotificationItem.propTypes = {
   ]),
   image: PropTypes.node.isRequired,
   title: PropTypes.arrayOf(PropTypes.string).isRequired,
-  date: PropTypes.string.isRequired,
+  date: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
 };
 
 export default NotificationItem;
