@@ -39,6 +39,7 @@ import CustomFileInput from "admin/listing/all/create-listing/components/CustomF
 
 
 import QA from "admin/listing/all/create-listing/components/QA";
+import { titleExample, SEO_EXAMPLE } from "admin/listing/all/create-listing/components/titleExample";
 
 import Itinerary from "admin/listing/all/create-listing/components/Itinerary";
 
@@ -2642,7 +2643,7 @@ function EditListing() {
                                   <SoftBox p={1}>
                                     <FormField
                                       type="text"
-                                      placeholder="apartment for rent..."
+                                      placeholder={t(titleExample(selectedCategory.value))}
                                       label={t("Title")}
                                       name="title"
                                       value={title.text}
@@ -2804,7 +2805,8 @@ function EditListing() {
                           <SoftBox p={3}>
                             <QA 
                               qa={qa} 
-                              onQaChange={handleQaChange}  
+                              onQaChange={handleQaChange}
+                              category={selectedCategory.value}
                             />
                           </SoftBox>
                         </Card>
@@ -2849,7 +2851,7 @@ function EditListing() {
 
                                 <FormField
                                       type="text"
-                                      placeholder={t("Eg: apartment for rent...")}
+                                      placeholder={t(SEO_EXAMPLE)}
                                       label={t("Meta Description")}
                                       name="seo"
                                       value={seo.text}

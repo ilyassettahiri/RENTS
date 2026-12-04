@@ -244,6 +244,11 @@ function Register() {
               {t("By creating an account, you accept the")}{" "}
               <a href={i18n.language === "fr" ? "https://rents.ma/fr/terms-of-service" : "https://rents.ma/terms-of-service"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
                 {t("terms of service")}
+              </a>
+              {/* Rental companies: the partner terms apply too (they are accepted again in the portal) */}
+              {t(", the")}{" "}
+              <a href={i18n.language === "fr" ? "https://rents.ma/fr/partners/terms" : "https://rents.ma/partners/terms"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>
+                {t("partner terms")}
               </a>{" "}
               {t("and the")}{" "}
               <a href={i18n.language === "fr" ? "https://rents.ma/fr/privacy-policy" : "https://rents.ma/privacy-policy"} target="_blank" rel="noopener noreferrer" style={{ color: "#17c1e8", fontWeight: 600 }}>

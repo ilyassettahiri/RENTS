@@ -16,6 +16,7 @@ import Pricing from "admin/listing/all/create-listing/components/Pricing";
 import HighLight from "admin/listing/all/create-listing/components/HighLight";
 
 import QA from "admin/listing/all/create-listing/components/QA";
+import { titleExample, SEO_EXAMPLE } from "admin/listing/all/create-listing/components/titleExample";
 
 import imageCompression from 'browser-image-compression';
 
@@ -2006,7 +2007,7 @@ function CreateListing() {
                       <SoftBox mb={3}>
                         <FormField
                           type="text"
-                          placeholder={t("Eg: apartment for rent...")}
+                          placeholder={t(titleExample(selectedCategory.value))}
                           label={t("Title")}
                           name="title"
                           value={title.text}
@@ -2123,7 +2124,8 @@ function CreateListing() {
                 <SoftBox p={3}>
                   <QA 
                     qa={qa} 
-                    onQaChange={handleQaChange}  
+                    onQaChange={handleQaChange}
+                    category={selectedCategory.value}
                   />
                 </SoftBox>
               </Card>
@@ -2206,7 +2208,7 @@ function CreateListing() {
 
                      <FormField
                           type="text"
-                          placeholder={t("Eg: apartment for rent...")}
+                          placeholder={t(SEO_EXAMPLE)}
                           label={t("Meta Description")}
                           name="seo"
                           value={seo.text}

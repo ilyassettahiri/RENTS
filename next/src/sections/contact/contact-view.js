@@ -220,13 +220,23 @@ export default function ContactView({ lang = 'en' }) {
 
         {/* Office */}
         <Box sx={{ mt: { xs: 6, md: 10 } }}>
-          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
-            <Iconify icon="solar:map-point-bold-duotone" width={24} sx={{ color: 'primary.main' }} />
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
-              {s.mapTitle}
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              · {s.address}
+          {/* Phones: the address goes under the title. Side by side, "Notre bureau" wrapped onto two
+              lines and the address started with a lone "·". */}
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 0.5, sm: 1.5 }}
+            alignItems={{ xs: 'flex-start', sm: 'center' }}
+            sx={{ mb: 2 }}
+          >
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Iconify icon="solar:map-point-bold-duotone" width={24} sx={{ color: 'primary.main', flexShrink: 0 }} />
+              <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
+                {s.mapTitle}
+              </Typography>
+            </Stack>
+            <Typography variant="body2" sx={{ color: 'text.secondary', pl: { xs: 4.5, sm: 0 } }}>
+              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>· </Box>
+              {s.address}
             </Typography>
           </Stack>
           <Card elevation={0} sx={{ height: { xs: 300, md: 400 }, borderRadius: 3, overflow: 'hidden', border }}>
