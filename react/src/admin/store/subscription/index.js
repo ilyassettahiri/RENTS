@@ -58,10 +58,16 @@ function StoreSubscription() {
   }
 
   const free = a.subscription_status === "free";
-  const status = STATUS[a.subscription_status] || { color: "secondary", label: a.subscription_status };
+  // A new company stays "free" until it is approved (approval starts its free month): it was told
+  // "Your store is free: there is nothing to pay", as if it would never pay.
+  const awaitingApproval = free && a.admin_status !== "approved";
+  const status = awaitingApproval
+    ? { color: "warning", label: "Waiting for approval" }
+    : STATUS[a.subscription_status] || { color: "secondary", label: a.subscription_status };
 
   let summary = "";
-  if (free) summary = t("Your store is free: there is nothing to pay.");
+  if (awaitingApproval) summary = t("Your free month starts on the day your store is approved. The price, the end date and how to pay will then appear here.");
+  else if (free) summary = t("Your store is free: there is nothing to pay.");
   else if (a.stage === "hidden") summary = t("Your listings are hidden on rents.ma because the subscription is unpaid. They come back as soon as your payment is recorded.");
   else if (a.stage === "overdue") summary = t("Your subscription has ended. Your listings stay online until {{date}}; pay before then to keep them visible.", { date: day(a.hidden_from, locale) });
   else if (a.subscription_status === "trial") summary = t("You are in your free month, until {{date}}.", { date: day(a.subscription_ends_at, locale) });

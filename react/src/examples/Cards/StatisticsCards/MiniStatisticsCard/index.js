@@ -41,7 +41,6 @@ function MiniStatisticsCard({
                   variant="button"
                   color={bgColor === "white" ? "text" : "white"}
                   opacity={bgColor === "white" ? 1 : 0.7}
-                  textTransform="capitalize"
                   fontWeight={title.fontWeight}
                 >
                   {title.text}

@@ -191,7 +191,7 @@ export default function DetailCustomer() {
       <Grid container spacing={{ xs: 1.5, md: 3 }} mb={{ xs: 3, md: 4 }}>
         <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
+            <SoftTypography variant="caption" color="text" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Reservations")}
             </SoftTypography>
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
@@ -207,7 +207,7 @@ export default function DetailCustomer() {
 
         <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
+            <SoftTypography variant="caption" color="text" fontWeight="bold" sx={{ mb:1 }}>
               {t("Active Rentals")}
             </SoftTypography>
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
@@ -218,7 +218,7 @@ export default function DetailCustomer() {
 
         <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
+            <SoftTypography variant="caption" color="text" fontWeight="bold" sx={{ mb:1 }}>
               {t("Completed Trips")}
             </SoftTypography>
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
@@ -229,7 +229,7 @@ export default function DetailCustomer() {
 
         <Grid item xs={6} md={3}>
           <Card sx={{ p: 3, textAlign: "center" }}>
-            <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold" sx={{ mb:1 }}>
+            <SoftTypography variant="caption" color="text" fontWeight="bold" sx={{ mb:1 }}>
               {t("Total Revenue")}
             </SoftTypography>
             <SoftTypography variant="h5" fontWeight="meduim" color="info">
@@ -410,7 +410,7 @@ export default function DetailCustomer() {
 
               <SoftBox display="flex" flexDirection="column" gap={1.5} mt={1}>
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" fontWeight="bold">
                     {t("Full Name")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="meduim" color="dark">
@@ -419,7 +419,7 @@ export default function DetailCustomer() {
                 </SoftBox>
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" fontWeight="bold">
                     {t("Phone Number")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">
@@ -452,7 +452,7 @@ export default function DetailCustomer() {
                 </SoftBox>
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" fontWeight="bold">
                     {t("Email Address")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">
@@ -467,7 +467,7 @@ export default function DetailCustomer() {
                 <Grid container spacing={1}>
                   {attrs.gender && (
                     <Grid item xs={6}>
-                      <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                      <SoftTypography variant="caption" color="text" fontWeight="bold">
                         {t("Gender")}
                       </SoftTypography>
                       <SoftTypography variant="body2" fontWeight="medium" textTransform="capitalize">
@@ -480,7 +480,7 @@ export default function DetailCustomer() {
 
                  {attrs.age && (
                     <Grid item xs={6}>
-                      <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                      <SoftTypography variant="caption" color="text" fontWeight="bold">
                         {t("Age")}
                       </SoftTypography>
                       <SoftTypography variant="body2" fontWeight="medium">
@@ -491,7 +491,7 @@ export default function DetailCustomer() {
 
                 {attrs.nationality && (
                   <SoftBox>
-                    <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                    <SoftTypography variant="caption" color="text" fontWeight="bold">
                       {t("Nationality")}
                     </SoftTypography>
                     <SoftTypography variant="body2" fontWeight="medium">
@@ -501,7 +501,7 @@ export default function DetailCustomer() {
                 )}
 
                 <SoftBox>
-                  <SoftTypography variant="caption" color="text" textTransform="capitalize" fontWeight="bold">
+                  <SoftTypography variant="caption" color="text" fontWeight="bold">
                     {t("Address / City")}
                   </SoftTypography>
                   <SoftTypography variant="body2" fontWeight="medium">

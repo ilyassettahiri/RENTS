@@ -8,14 +8,14 @@ import Icon from "@mui/material/Icon";
 import Grid from "@mui/material/Grid";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
-import MenuItem from "@mui/material/MenuItem";
-import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
 
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
 import SoftButton from "components/SoftButton";
+import SoftInput from "components/SoftInput";
+import SoftSelect from "components/SoftSelect";
 import { toast } from "components/snackbar";
 import HttpService from "services/http.service";
 
@@ -292,9 +292,17 @@ function StoreVerification() {
       <SoftTypography variant="h6">{label}</SoftTypography>
     </SoftBox>
   );
+  // Label above the box, like the portal's other forms: plain MUI fields looked broken in this
+  // theme (on phones the label sat inside a thin box and long labels were cut off).
+  const fieldLabel = (htmlFor, label) => (
+    <SoftTypography component="label" htmlFor={htmlFor} variant="caption" fontWeight="bold" display="block" mb={0.5} ml={0.5}>
+      {label}
+    </SoftTypography>
+  );
   const field = (key, label, props = {}) => (
     <Grid item xs={12} md={6}>
-      <TextField fullWidth size="small" label={t(label)} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} />
+      {fieldLabel(`verification-${key}`, t(label))}
+      <SoftInput id={`verification-${key}`} value={form[key] ?? ""} onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} />
     </Grid>
   );
 
@@ -351,11 +359,14 @@ function StoreVerification() {
           <Grid container spacing={2}>
             {field("legal_name", "Legal company name", { placeholder: "Atlas Rent SARL" })}
             <Grid item xs={12} md={6}>
-              <TextField select fullWidth size="small" label={t("Legal form")} value={form.legal_form} onChange={(e) => setForm({ ...form, legal_form: e.target.value })}>
-                {(v.legal_forms || []).map((f) => (
-                  <MenuItem key={f} value={f}>{t(FORMS[f] || f)}</MenuItem>
-                ))}
-              </TextField>
+              {fieldLabel(undefined, t("Legal form"))}
+              <SoftSelect
+                placeholder={t("Legal form")}
+                aria-label={t("Legal form")}
+                options={(v.legal_forms || []).map((f) => ({ value: f, label: t(FORMS[f] || f) }))}
+                value={form.legal_form ? { value: form.legal_form, label: t(FORMS[form.legal_form] || form.legal_form) } : null}
+                onChange={(option) => setForm({ ...form, legal_form: option ? option.value : "" })}
+              />
             </Grid>
             {field("rc_number", "Commercial register (RC) number")}
             {field("rc_city", "RC city (court)")}

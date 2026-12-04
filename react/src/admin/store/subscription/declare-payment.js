@@ -6,16 +6,26 @@ import PropTypes from "prop-types";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Divider from "@mui/material/Divider";
-import MenuItem from "@mui/material/MenuItem";
-import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
 
 import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
 import SoftButton from "components/SoftButton";
+import SoftInput from "components/SoftInput";
+import SoftSelect from "components/SoftSelect";
 import { toast } from "components/snackbar";
 import HttpService from "services/http.service";
+
+const METHODS = ["bank_transfer", "cash"];
+const METHOD_LABELS = { bank_transfer: "Bank transfer", cash: "Cash" };
+
+// Field label shown above its box
+const fieldLabel = (htmlFor, text) => (
+  <SoftTypography component="label" htmlFor={htmlFor} variant="caption" fontWeight="bold" display="block" mb={0.5} ml={0.5}>
+    {text}
+  </SoftTypography>
+);
 
 // "I've paid": the company declares its subscription payment with the transfer receipt
 // (POST my-subscription/receipts). rents.ma checks the money arrived and confirms it, which
@@ -62,26 +72,37 @@ function DeclarePayment({ price, canPay }) {
           {t("After your bank transfer, send us the receipt here. We confirm it once the money arrives and your paid month is extended.")}
         </SoftTypography>
         {canPay ? (
+          // Labels above the boxes like the portal's other forms (plain MUI fields looked broken here)
           <Grid container spacing={2}>
             <Grid item xs={6} md={3}>
-              <TextField select fullWidth size="small" label={t("Months")} value={form.months} onChange={(e) => setMonths(e.target.value)}>
-                {[1, 2, 3, 6, 12].map((m) => <MenuItem key={m} value={String(m)}>{m}</MenuItem>)}
-              </TextField>
+              {fieldLabel(undefined, t("Months"))}
+              <SoftSelect
+                aria-label={t("Months")}
+                options={[1, 2, 3, 6, 12].map((m) => ({ value: String(m), label: String(m) }))}
+                value={{ value: String(form.months), label: String(form.months) }}
+                onChange={(option) => setMonths(option.value)}
+              />
             </Grid>
             <Grid item xs={6} md={3}>
-              <TextField fullWidth size="small" type="number" label={t("Amount (DH)")} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+              {fieldLabel("pay-amount", t("Amount (DH)"))}
+              <SoftInput id="pay-amount" type="number" inputProps={{ inputMode: "decimal" }} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
             </Grid>
             <Grid item xs={12} md={3}>
-              <TextField select fullWidth size="small" label={t("Method")} value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>
-                <MenuItem value="bank_transfer">{t("Bank transfer")}</MenuItem>
-                <MenuItem value="cash">{t("Cash")}</MenuItem>
-              </TextField>
+              {fieldLabel(undefined, t("Method"))}
+              <SoftSelect
+                aria-label={t("Method")}
+                options={METHODS.map((m) => ({ value: m, label: t(METHOD_LABELS[m]) }))}
+                value={{ value: form.method, label: t(METHOD_LABELS[form.method] || form.method) }}
+                onChange={(option) => setForm({ ...form, method: option.value })}
+              />
             </Grid>
             <Grid item xs={12} md={3}>
-              <TextField fullWidth size="small" type="date" label={t("Paid on")} value={form.paid_on} onChange={(e) => setForm({ ...form, paid_on: e.target.value })} InputLabelProps={{ shrink: true }} />
+              {fieldLabel("pay-date", t("Paid on"))}
+              <SoftInput id="pay-date" type="date" value={form.paid_on} onChange={(e) => setForm({ ...form, paid_on: e.target.value })} />
             </Grid>
             <Grid item xs={12} md={6}>
-              <TextField fullWidth size="small" label={t("Transfer reference (optional)")} value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} />
+              {fieldLabel("pay-reference", t("Transfer reference (optional)"))}
+              <SoftInput id="pay-reference" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} />
             </Grid>
             <Grid item xs={12} md={6}>
               <SoftButton component="label" variant="outlined" color="dark" size="small" fullWidth>

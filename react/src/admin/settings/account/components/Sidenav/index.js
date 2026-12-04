@@ -38,7 +38,6 @@ function Sidenav() {
           variant="button"
           fontWeight="regular"
           color="text"
-          textTransform="capitalize"
           sx={({
             borders: { borderRadius },
             functions: { pxToRem },

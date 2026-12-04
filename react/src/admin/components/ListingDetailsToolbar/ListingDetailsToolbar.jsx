@@ -35,14 +35,16 @@ export function ListingDetailsToolbar({
   clickAddHandler,
   clickOpenHandler,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isFr = i18n.language === "fr";
 
   // Safe Date Formatting
   const formattedDate = useMemo(() => {
     if (!createdAt) return "";
     const parsedDate = typeof createdAt === "string" ? new Date(createdAt) : createdAt;
-    return isValid(parsedDate) ? format(parsedDate, "d MMM yyyy, h:mm a") : "";
-  }, [createdAt]);
+    // 24-hour time in French ("11:11", not "11:11 AM")
+    return isValid(parsedDate) ? format(parsedDate, isFr ? "d MMM yyyy, HH:mm" : "d MMM yyyy, h:mm a") : "";
+  }, [createdAt, isFr]);
 
   const statusKey = status ? status.toLowerCase() : "pending";
 
@@ -180,7 +182,8 @@ export function ListingDetailsToolbar({
         </Stack>
 
         {/* Action Controls */}
-        <Stack direction="row" alignItems="center" spacing={1.5} width={{ xs: "100%", md: "auto" }}>
+        {/* Wraps on phones: "Créer une annonce" ran off the right edge next to "Éditer" */}
+        <Stack direction="row" alignItems="center" spacing={1.5} useFlexGap flexWrap="wrap" width={{ xs: "100%", md: "auto" }}>
           {/* Optional: the edit page passes neither (an "Edit" button on the edit page did nothing) */}
           {clickEditHandler && (
             <SoftButton
@@ -188,7 +191,7 @@ export function ListingDetailsToolbar({
               color="dark"
               onClick={clickEditHandler}
               startIcon={<EditIcon />}
-              sx={{ flex: { xs: 1, md: "none" } }}
+              sx={{ flex: { xs: "1 1 auto", md: "none" } }}
             >
               {t("Edit")}
             </SoftButton>
@@ -200,7 +203,7 @@ export function ListingDetailsToolbar({
               color="info"
               onClick={clickAddHandler}
               startIcon={<AddIcon />}
-              sx={{ flex: { xs: 1, md: "none" } }}
+              sx={{ flex: { xs: "1 1 auto", md: "none" } }}
             >
               {t("Create Listing")}
             </SoftButton>

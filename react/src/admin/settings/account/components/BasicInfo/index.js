@@ -17,9 +17,32 @@ import CrudService from "services/cruds-service";
 import { toast } from "components/snackbar";
 import showFirstError from "utils/show-first-error";
 
+// Countries of the account owner: stored as the English name, shown in the page language
+const COUNTRY_CODES = {
+  Morocco: "MA", France: "FR", Spain: "ES", Belgium: "BE", Netherlands: "NL", Germany: "DE",
+  "United Kingdom": "GB", Italy: "IT", Portugal: "PT", Switzerland: "CH", Ireland: "IE",
+  Sweden: "SE", Denmark: "DK", Norway: "NO", Poland: "PL", Austria: "AT", "United States": "US",
+  Canada: "CA", Australia: "AU", Algeria: "DZ", Tunisia: "TN", Senegal: "SN", Mauritania: "MR",
+  Egypt: "EG", "Saudi Arabia": "SA", "United Arab Emirates": "AE", Qatar: "QA", Brazil: "BR",
+};
+const countryLabel = (name, lang) => {
+  const code = COUNTRY_CODES[name];
+  if (!code) return name;
+  try {
+    return new Intl.DisplayNames([lang === "fr" ? "fr" : "en"], { type: "region" }).of(code) || name;
+  } catch (e) {
+    return name;
+  }
+};
+const COUNTRY_OPTIONS = (lang) =>
+  Object.keys(COUNTRY_CODES)
+    .map((name) => ({ value: name, label: countryLabel(name, lang) }))
+    // Morocco first, then alphabetical in the page language
+    .sort((a, b) => (b.value === "Morocco") - (a.value === "Morocco") || a.label.localeCompare(b.label, lang));
+
 function BasicInfo({ user }) {
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
 
 
@@ -717,7 +740,8 @@ function BasicInfo({ user }) {
                       { value: "male", label: t("Male") },
                       { value: "female", label: t("Female") },
                     ]}
-                    value={{ value: gender.text, label: gender.text.charAt(0).toUpperCase() + gender.text.slice(1) }}
+                    // Empty until chosen, so "Select Gender" shows (an empty box looked broken)
+                    value={gender.text ? { value: gender.text, label: t(gender.text.charAt(0).toUpperCase() + gender.text.slice(1)) } : null}
                     onChange={(selectedOption) => setGender({ ...gender, text: selectedOption.value })}
                     error={gender.error}
                   />
@@ -872,13 +896,10 @@ function BasicInfo({ user }) {
             <SoftSelect
               label={t("Country")}
               placeholder={t("Eg: Morocco")}
-              options={[
-                { value: "USA", label: "United States" },
-                { value: "CAN", label: "Canada" },
-                { value: "MR", label: "Morocco" },
-                // Add other countries as needed
-              ]}
-              value={{ value: country.text, label: country.text }}
+              // Stored as the English name ("Morocco"), shown in the page language. The list had only
+              // the US, Canada and Morocco, and Morocco saved "MR" (Mauritania's code).
+              options={COUNTRY_OPTIONS(i18n.language)}
+              value={country.text ? { value: country.text, label: countryLabel(country.text, i18n.language) } : null}
               onChange={(selectedOption) => setCountry({ ...country, text: selectedOption.value })}
               error={country.error}
             />
