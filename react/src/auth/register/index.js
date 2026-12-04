@@ -12,6 +12,7 @@ import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
 
 import { useTranslation } from "react-i18next";
+import LangSwitch from "auth/components/LangSwitch";
 
 import { AuthContext } from "context";
 import AuthService from "services/auth-service";
@@ -272,6 +273,7 @@ function Register() {
         <SoftTypography component="a" href={i18n.language?.startsWith("fr") ? "https://rents.ma/fr" : "https://rents.ma"} variant="caption" color="text">
           ← {t("Back to rents.ma")}
         </SoftTypography>
+        <LangSwitch />
       </SoftBox>
     </Grid>
   );

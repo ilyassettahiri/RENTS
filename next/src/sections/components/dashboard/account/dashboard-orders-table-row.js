@@ -20,7 +20,7 @@ import { fDate } from 'src/utils/format-time';
 import Iconify from 'src/components/iconify';
 
 // Status chip colours for the real booking statuses
-const STATUS_COLOR = {
+export const STATUS_COLOR = {
   pending: 'warning',
   upcoming: 'info',
   starting_today: 'info',
@@ -33,6 +33,10 @@ const STATUS_COLOR = {
   cancelled: 'error',
   rejected: 'error',
 };
+
+// "upcoming" -> "Upcoming": the translations are keyed with a capital
+export const statusKey = (status) =>
+  (status || 'pending').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 // ----------------------------------------------------------------------
 
@@ -73,8 +77,7 @@ export default function EcommerceAccountOrdersTableRow({ row }) {
             size="small"
             variant="soft"
             color={STATUS_COLOR[(row.status || '').toLowerCase()] || 'default'}
-            // "upcoming" -> "Upcoming": the translations are keyed with a capital
-            label={t(((row.status || 'pending').replace(/_/g, ' ')).replace(/^\w/, (c) => c.toUpperCase()))}
+            label={t(statusKey(row.status))}
           />
         </TableCell>
         <TableCell onClick={handleRowClick}>{fDate(row.reservationstart, undefined, currentLang.value)}</TableCell>

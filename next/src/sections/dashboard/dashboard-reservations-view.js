@@ -37,6 +37,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { stableSort, getComparator } from '../components/dashboard/account/utils';
 import EcommerceAccountOrdersTableRow from '../components/dashboard/account/dashboard-orders-table-row';
+import DashboardOrderCard from '../components/dashboard/account/dashboard-order-card';
 import EcommerceAccountOrdersTableHead from '../components/dashboard/account/dashboard-orders-table-head';
 
 // ⚡ Reservation statuses
@@ -402,8 +403,20 @@ export default function DashboardReservationsPage() {
 
           <Divider />
 
+          {/* Phones: one card per booking (the table below is 800px wide) */}
+          <Stack spacing={1.5} sx={{ display: { xs: 'flex', md: 'none' }, p: 2 }}>
+            {!isLoading && filteredReservations.length > 0
+              ? stableSort(filteredReservations, getComparator(order, orderBy))
+                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  .map((row) => <DashboardOrderCard key={row.id} row={row} />)
+              : // loading and "nothing found" are the same as in the table
+                <Table>
+                  <TableBody>{renderTableBodyContent()}</TableBody>
+                </Table>}
+          </Stack>
+
           {/* Reservations Table */}
-          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+          <TableContainer sx={{ position: 'relative', overflow: 'unset', display: { xs: 'none', md: 'block' } }}>
             <Scrollbar>
               <Table sx={{ minWidth: 800 }} size={dense ? 'small' : 'medium'}>
                 <EcommerceAccountOrdersTableHead
@@ -447,7 +460,8 @@ export default function DashboardReservationsPage() {
                   {t('Dense padding')}
                 </Typography>
               }
-              sx={{ pl: 1 }}
+              // table spacing only: there is no table on phones
+              sx={{ pl: 1, display: { xs: 'none', md: 'inline-flex' } }}
             />
 
             <TablePagination
@@ -460,7 +474,13 @@ export default function DashboardReservationsPage() {
               onRowsPerPageChange={handleChangeRowsPerPage}
               labelRowsPerPage={t('Rows per page:')}
               labelDisplayedRows={({ from, to, count }) => `${from}–${to} ${t('of')} ${count}`}
-              sx={{ borderBottom: 'none' }}
+              sx={{
+                borderBottom: 'none',
+                // Phones: no room for "Rows per page" (it pushed the page arrows off screen)
+                '& .MuiTablePagination-selectLabel, & .MuiTablePagination-input': {
+                  display: { xs: 'none', sm: 'flex' },
+                },
+              }}
             />
           </Box>
         </Card>

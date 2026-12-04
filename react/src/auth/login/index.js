@@ -7,6 +7,7 @@ import Icon from "@mui/material/Icon";
 import Checkbox from "@mui/material/Checkbox";
 import Box from "@mui/material/Box";
 import { useTranslation } from 'react-i18next';
+import LangSwitch from "auth/components/LangSwitch";
 import SoftTypography from "components/SoftTypography";
 import SoftInput from "components/SoftInput";
 import SoftButton from "components/SoftButton";
@@ -282,6 +283,7 @@ function Login() {
         <SoftTypography component="a" href={i18n.language?.startsWith("fr") ? "https://rents.ma/fr" : "https://rents.ma"} variant="caption" color="text">
           ← {t("Back to rents.ma")}
         </SoftTypography>
+        <LangSwitch />
       </Box>
     </Grid>
   );

@@ -2,7 +2,7 @@
 
 
 import PropTypes from 'prop-types';
-import { memo, forwardRef } from 'react';
+import { memo, useState, useEffect, forwardRef } from 'react';
 
 import Box from '@mui/material/Box';
 
@@ -11,9 +11,15 @@ import { StyledScrollbar, StyledRootScrollbar } from './styles';
 // ----------------------------------------------------------------------
 
 const Scrollbar = forwardRef(({ children, sx, ...other }, ref) => {
-  const userAgent = typeof navigator === 'undefined' ? 'SSR' : navigator.userAgent;
+  // Phone or not is only known in the browser. It was read while rendering, so the server (no
+  // browser) drew the desktop scrollbar and phones drew a plain box: React found different HTML,
+  // threw the server page away and redrew everything (slower first load, a flash) on every phone.
+  // Now the first draw matches the server and phones switch right after.
+  const [mobile, setMobile] = useState(false);
 
-  const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+  useEffect(() => {
+    setMobile(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+  }, []);
 
   if (mobile) {
     return (

@@ -16,7 +16,7 @@ const STRINGS = {
     formText: 'Fill in the form and we will reply by email.',
     shortcutsTitle: 'Maybe faster',
     shortcuts: [
-      { icon: 'solar:calendar-bold-duotone', title: 'Manage a booking', text: 'See, change or cancel it in your account.', href: '/en/dashboard/reservations' },
+      { icon: 'solar:calendar-bold-duotone', title: 'Manage a booking', text: 'See or cancel it in your account. To change the dates, contact the company.', href: '/en/dashboard/reservations' },
       { icon: 'solar:question-circle-bold-duotone', title: 'Read the FAQ', text: 'Payment, cancellation, pickup and more.', href: '/faqs' },
       { icon: 'solar:shop-bold-duotone', title: 'For rental companies', text: 'How to open your store on RENTS.ma.', href: '/partners' },
     ],
@@ -69,7 +69,7 @@ const STRINGS = {
     formText: 'Remplissez le formulaire, nous vous répondrons par e-mail.',
     shortcutsTitle: 'Peut-être plus rapide',
     shortcuts: [
-      { icon: 'solar:calendar-bold-duotone', title: 'Gérer une réservation', text: 'Consultez, modifiez ou annulez-la dans votre compte.', href: '/fr/dashboard/reservations' },
+      { icon: 'solar:calendar-bold-duotone', title: 'Gérer une réservation', text: 'Consultez-la ou annulez-la dans votre compte. Pour changer les dates, contactez la société.', href: '/fr/dashboard/reservations' },
       { icon: 'solar:question-circle-bold-duotone', title: 'Lire la FAQ', text: 'Paiement, annulation, prise en charge et plus.', href: '/fr/faqs' },
       { icon: 'solar:shop-bold-duotone', title: 'Pour les sociétés de location', text: 'Comment ouvrir votre boutique sur RENTS.ma.', href: '/fr/partners' },
     ],

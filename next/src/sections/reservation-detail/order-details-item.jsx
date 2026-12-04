@@ -91,9 +91,14 @@ export function OrderDetailsItems({
           <Stack
             direction="row"
             alignItems="center"
+            // Dates and rate go under the title when there is no room: the row was 640px wide, so
+            // the end date was off screen on phones, and the rate was cut ("100 M") on computers,
+            // where this column is narrower than that.
             sx={{
               p: 3,
-              minWidth: 640,
+              flexWrap: 'wrap',
+              columnGap: 2,
+              rowGap: 1.5,
               borderBottom: (theme) => `dashed 2px ${theme.palette.background.neutral}`,
             }}
           >
@@ -106,6 +111,7 @@ export function OrderDetailsItems({
             </Avatar>
 
             <ListItemText
+              sx={{ flex: { xs: '1 1 calc(100% - 112px)', md: '1 1 160px' }, minWidth: 0 }}
               primary={listing.title}
               // Saved as keys ("motorcycles", "airport-taxis", "tamraght"): "Motos • Tamraght"
               secondary={[
@@ -120,7 +126,7 @@ export function OrderDetailsItems({
               }}
             />
 
-            <Box sx={{ typography: 'body2', color: 'text.secondary', px: 2 }}>
+            <Box sx={{ typography: 'body2', color: 'text.secondary', flex: '1 0 auto' }}>
               {reservationStart && reservationEnd ? (
                 <>
                   {fDate(reservationStart, undefined, lang)} ➔ {fDate(reservationEnd, undefined, lang)}
@@ -130,7 +136,7 @@ export function OrderDetailsItems({
               )}
             </Box>
 
-            <Box sx={{ width: 130, textAlign: 'right', typography: 'subtitle2' }}>
+            <Box sx={{ textAlign: 'right', typography: 'subtitle2', whiteSpace: 'nowrap' }}>
               {formatMad(rate, lang, currency)} / {priceUnit(t(unitKey(listing.per, listing.category)))}
             </Box>
           </Stack>
