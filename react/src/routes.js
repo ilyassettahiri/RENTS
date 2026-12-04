@@ -230,6 +230,8 @@ const routes = [
       {
         name: "Active",
         key: "active",
+        // Bookings: "Actif" / "Terminé" in French read wrong (une réservation)
+        label: "In progress",
         route: "/reservation/active",
         // Opens the full bookings list on this tab (same bookings, more tools)
         component: <Navigate to="/reservation/all?status=active" replace />,
@@ -256,6 +258,8 @@ const routes = [
       {
         name: "Completed",
         key: "completed",
+        // Bookings: "Actif" / "Terminé" in French read wrong (une réservation)
+        label: "Finished",
         route: "/reservation/completed",
         // Opens the full bookings list on this tab (same bookings, more tools)
         component: <Navigate to="/reservation/all?status=completed" replace />,

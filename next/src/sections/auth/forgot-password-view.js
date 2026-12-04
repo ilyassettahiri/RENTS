@@ -85,7 +85,7 @@ export default function ForgotPasswordView() {
         sx={{ mb: 3, width: 88, height: 88, mx: 'auto' }}
       />
 
-      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
         {t('Forgot Your Password?')}
       </Typography>
 

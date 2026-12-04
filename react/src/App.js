@@ -137,7 +137,8 @@ const flattenTitles = (list, section) =>
 const PAGE_TITLES = flattenTitles(listroutes);
 // The bookings list keeps its filter in ?status= (the menu's Active, Upcoming... open it that way):
 // name the tab after the filter, worded like the filter's button on that page.
-const statusTitle = (st) => (st && st !== "all" ? st.replace("_", " ").replace(/^\w/, (c) => c.toUpperCase()) : null);
+const STATUS_TITLE_WORDS = { active: "In progress", completed: "Finished" };
+const statusTitle = (st) => (st && st !== "all" ? STATUS_TITLE_WORDS[st] || st.replace("_", " ").replace(/^\w/, (c) => c.toUpperCase()) : null);
 
 function PageTitle() {
   const { pathname, search } = useLocation();

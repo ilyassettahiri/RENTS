@@ -127,7 +127,7 @@ export default function PasswordResetView({ searchParams }) {
           sx={{ mb: 3, width: 88, height: 88, mx: 'auto', filter: 'grayscale(1)' }}
         />
 
-        <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
           {t('Invalid Link')}
         </Typography>
 
@@ -164,7 +164,7 @@ export default function PasswordResetView({ searchParams }) {
         sx={{ mb: 3, width: 88, height: 88, mx: 'auto' }}
       />
 
-      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
         {t('Reset Your Password')}
       </Typography>
 

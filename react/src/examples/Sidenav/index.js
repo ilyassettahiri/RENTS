@@ -156,7 +156,8 @@ function Sidenav({
   };
 
   const renderCollapse = (collapses) =>
-    collapses.map(({ name, collapse, route, href, key }) => {
+    // label: the visible name when it must differ from name (name also picks the count)
+    collapses.map(({ name, label, collapse, route, href, key }) => {
       let returnValue;
 
       if (collapse) {
@@ -185,11 +186,11 @@ function Sidenav({
             rel="noreferrer"
             sx={{ textDecoration: "none" }}
           >
-            <SidenavItem name={t(name)} active={key === itemName} count={getCount(name)} />
+            <SidenavItem name={t(label || name)} active={key === itemName} count={getCount(name)} />
           </Link>
         ) : (
           <NavLink to={route} key={key} style={{ textDecoration: "none" }}>
-            <SidenavItem name={t(name)} active={isItemActive(key, route)} count={getCount(name)} />
+            <SidenavItem name={t(label || name)} active={isItemActive(key, route)} count={getCount(name)} />
           </NavLink>
         );
       }

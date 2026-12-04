@@ -74,7 +74,7 @@ export default function VerificationView() {
         pb: { xs: 10, md: 15 },
       }}
     >
-      <Typography variant="h2" paragraph>
+      <Typography variant="h2" component="h1" paragraph>
         {t('Verify Your Email')}
       </Typography>
 

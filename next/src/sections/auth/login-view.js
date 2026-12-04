@@ -103,7 +103,7 @@ export default function LoginView() {
 
   const renderHead = (
     <Box sx={{ mb: 4, textAlign: 'center' }}>
-      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
         {t('Welcome back')}
       </Typography>
 

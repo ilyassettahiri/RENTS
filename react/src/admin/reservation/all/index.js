@@ -50,6 +50,19 @@ const HIDE_COLUMNS = {};
 // Statuses a seller can still cancel (others are finished)
 const CANCELLABLE = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
 const STATUS_TABS = ['all', 'pending', 'upcoming', 'active', 'ending_today', 'overdue', 'completed', 'canceled', 'rejected'];
+// Filter labels for a list of bookings: the shared "Active" / "Completed" read "Actif" / "Terminé"
+// in French, next to "Annulées" / "Impayées" (bookings are feminine plural there).
+const TAB_LABELS = {
+  all: 'All',
+  pending: 'Pending',
+  upcoming: 'Upcoming',
+  active: 'In progress',
+  ending_today: 'Ending today',
+  overdue: 'Overdue',
+  completed: 'Finished',
+  canceled: 'Canceled',
+  rejected: 'Rejected',
+};
 const HIDE_COLUMNS_TOGGLABLE = ['actions'];
 
 function ListReservation() {
@@ -503,7 +516,7 @@ function ListReservation() {
                 color={statusFilter === st ? 'info' : 'secondary'}
                 onClick={() => setStatusFilter(st)}
               >
-                {t(st === 'all' ? 'All' : st.replace('_', ' ').replace(/^\w/, (c) => c.toUpperCase()))}
+                {t(TAB_LABELS[st] || st)}
                 &nbsp;({st === 'all' ? periodRows.length : statusCounts[st] || 0})
               </SoftButton>
             ))}
