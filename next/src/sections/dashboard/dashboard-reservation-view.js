@@ -1,31 +1,35 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import CrudService from "src/services/cruds-service";
+import { useMemo, useState, useContext } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+
+import Box from '@mui/material/Box';
+import Alert from '@mui/material/Alert';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
+import TextField from '@mui/material/TextField';
+import Grid from '@mui/material/Unstable_Grid2';
+import Typography from '@mui/material/Typography';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import TextField from '@mui/material/TextField';
-import Alert from '@mui/material/Alert';
-import { useTranslate } from 'src/locales/use-locales';
-
-import Stack from '@mui/material/Stack';
-import Grid from '@mui/material/Unstable_Grid2';
-import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
-import Box from '@mui/material/Box';
-
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
+import { RouterLink } from 'src/routes/components';
+import { paths as getPaths } from 'src/routes/paths';
+
+import CrudService from "src/services/cruds-service";
+import { useTranslate } from 'src/locales/use-locales';
+import { AuthContext } from 'src/context/AuthContextProvider';
+
+import AddToCalendar from 'src/sections/thank-you/add-to-calendar';
+import { ReportLink } from 'src/sections/components/report/report-dialog';
 import { OrderDetailsInfo } from 'src/sections/reservation-detail/order-details-info';
 import { OrderDetailsItems } from 'src/sections/reservation-detail/order-details-item';
-import { ReportLink } from 'src/sections/components/report/report-dialog';
-import AddToCalendar from 'src/sections/thank-you/add-to-calendar';
 
 export default function DashboardReservationPage({ params }) {
   const { id } = params;
@@ -37,10 +41,15 @@ export default function DashboardReservationPage({ params }) {
   const [cancelling, setCancelling] = useState(false);
   const [cancelError, setCancelError] = useState('');
 
-  const { data: rawOrderResponse, isLoading: isOrderLoading, error: orderError } = useQuery({
+  const { user } = useContext(AuthContext);
+  const signedInEmail = user?.attributes?.email ?? user?.email ?? '';
+  const { data: rawOrderResponse, isLoading: isOrderLoading, error: orderError, refetch, isFetching } = useQuery({
     queryKey: ['reservation-detail', id],
     queryFn: () => CrudService.getCustomerReservation(id),
+    // Not in this account (404/403): asking again can't help, and 3 retries kept the spinner ~7 s
+    retry: (count, err) => ![403, 404].includes(err?.httpStatus) && count < 2,
   });
+  const notInAccount = [403, 404].includes(orderError?.httpStatus);
 
   // 🎯 Extract JSON:API response attributes safely
   const reservationData = useMemo(() => {
@@ -78,10 +87,34 @@ export default function DashboardReservationPage({ params }) {
   }
 
   if (orderError || !reservationData) {
+    const lang = currentLang?.value === 'en' ? 'en' : 'fr';
+    // A booking made with another email (e.g. the link from the confirmation email opened while
+    // signed in to a different account) said "Please try again", which could never work.
+    if (notInAccount) {
+      return (
+        <Stack spacing={2} alignItems="center" sx={{ mt: 4, mb: 6, px: 2, textAlign: 'center', maxWidth: 520, mx: 'auto' }}>
+          <Typography variant="h5">{t('This booking is not in this account')}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {signedInEmail
+              ? t('You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.', { email: signedInEmail })
+              : t('A booking belongs to the email used to book it: sign in with that email to see it.')}
+          </Typography>
+          <Button component={RouterLink} href={getPaths(lang).eCommerce.reservations} variant="contained">
+            {t('See my bookings')}
+          </Button>
+        </Stack>
+      );
+    }
     return (
-      <Typography variant="h6" color="error" sx={{ mt: 3, textAlign: 'center' }}>
-        {t('Failed to load reservation details. Please try again.')}
-      </Typography>
+      <Stack spacing={2} alignItems="center" sx={{ mt: 4, mb: 6, px: 2, textAlign: 'center' }}>
+        <Typography variant="h6" color="error">
+          {t('Failed to load reservation details. Please try again.')}
+        </Typography>
+        {/* "Please try again" had nothing to press */}
+        <Button variant="outlined" onClick={() => refetch()} disabled={isFetching}>
+          {t('Try again')}
+        </Button>
+      </Stack>
     );
   }
 

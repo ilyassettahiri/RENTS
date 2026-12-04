@@ -998,5 +998,9 @@
   "Remembered your password?": "Vous vous souvenez de votre mot de passe ?",
   "Your password could not be changed. Please try again in a few minutes.": "Votre mot de passe n'a pas pu être modifié. Réessayez dans quelques minutes.",
   "No favourites yet": "Aucun favori pour le moment",
-  "Tap the heart on a listing or a company to save it here and find it again later.": "Touchez le cœur sur une annonce ou une société pour l'ajouter à vos favoris et la retrouver plus tard."
+  "Tap the heart on a listing or a company to save it here and find it again later.": "Touchez le cœur sur une annonce ou une société pour l'ajouter à vos favoris et la retrouver plus tard.",
+  "This booking is not in this account": "Cette réservation n'est pas dans ce compte",
+  "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.": "Vous êtes connecté avec {{email}}. Une réservation est liée à l'e-mail utilisé pour réserver : connectez-vous avec cet e-mail pour la voir.",
+  "A booking belongs to the email used to book it: sign in with that email to see it.": "Une réservation est liée à l'e-mail utilisé pour réserver : connectez-vous avec cet e-mail pour la voir.",
+  "See my bookings": "Voir mes réservations"
 }

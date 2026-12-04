@@ -178,7 +178,7 @@ export default function QuickSearchDialog({ open, onClose }) {
                     {a.title} · {when(a.reservationstart)} → {when(a.reservationsend)}
                   </SoftTypography>
                 </SoftBox>
-                <SoftBadge status={a.status} />
+                <SoftBadge booking status={a.status} />
               </SoftBox>
             );
           })}

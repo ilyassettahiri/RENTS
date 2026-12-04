@@ -133,7 +133,7 @@ export function OrderDetailsToolbar({
             <Typography variant="h4" fontWeight="700">
               {t('Reservation')} #{orderNumber}
             </Typography>
-            <SoftBadge status={status} />
+            <SoftBadge booking status={status} />
           </Stack>
 
           <Typography variant="body2" color="textSecondary" sx={{ fontSize: '13px' }}>

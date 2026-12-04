@@ -103,14 +103,17 @@ const EXTRA_COLORS = {
 // container / circular / indicator come from the old Soft UI badge; Chip doesn't use them and
 // React warned about them reaching the page.
 // eslint-disable-next-line no-unused-vars
-function SoftBadge({ color, variant, badgeContent, children, label, status, sx, size, container, circular, indicator, ...rest }) {
+function SoftBadge({ color, variant, badgeContent, children, label, status, booking, sx, size, container, circular, indicator, ...rest }) {
   const { t } = useTranslation();
   const config = status ? STATUS_CONFIG[status] : null;
 
   // Auto-format status text or fall back to standard label/children
   const badgeLabel =
     label ||
-    (config ? t(config.label) : null) ||
+    // booking: one booking's status. French needs the feminine singular there ("Terminée",
+    // "Annulée"); the shared words are masculine ("Actif" also names an online listing) or plural
+    // (the filters). i18next context: "Completed_booking", else the plain key (English).
+    (config ? t(config.label, booking ? { context: "booking" } : undefined) : null) ||
     (status ? status.replace(/_/g, " ") : null) ||
     badgeContent ||
     children;
@@ -163,6 +166,7 @@ SoftBadge.propTypes = {
   badgeContent: PropTypes.node,
   children: PropTypes.node,
   label: PropTypes.node,
+  booking: PropTypes.bool,
   status: PropTypes.oneOf([
     "pending",
     "upcoming",

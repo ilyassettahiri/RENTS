@@ -155,7 +155,7 @@ function ListEndingToday() {
       field: 'status',
       headerName: 'Status',
       width: 150,
-      renderCell: (params) => <SoftBadge status={params.value} />,
+      renderCell: (params) => <SoftBadge booking status={params.value} />,
     },
 
 

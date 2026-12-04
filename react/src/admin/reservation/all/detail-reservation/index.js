@@ -294,7 +294,7 @@ function DetailReservation() {
                 {t('Booking Status')}
               </SoftTypography>
               <SoftBox mt={0.5} sx={{ mt:1 }}>
-                <SoftBadge status={localStatus || attributes.status} />
+                <SoftBadge booking status={localStatus || attributes.status} />
               </SoftBox>
             </SoftBox>
           </Grid>

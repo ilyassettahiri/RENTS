@@ -333,7 +333,7 @@ export default function DetailCustomer() {
                             <SoftTypography variant="button" fontWeight="bold" color="dark" noWrap sx={{ maxWidth: "100%" }}>
                               {listingTitle}
                             </SoftTypography>
-                            <SoftBadge status={resAttrs.status || "pending"} sx={{ fontSize: "11px", padding: "2px 8px" }} />
+                            <SoftBadge booking status={resAttrs.status || "pending"} sx={{ fontSize: "11px", padding: "2px 8px" }} />
                           </SoftBox>
                           <SoftTypography variant="caption" color="text" display="block">
                             #RES-{res.id} · {startDate} → {endDate}

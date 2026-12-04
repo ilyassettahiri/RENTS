@@ -386,5 +386,9 @@
   "The email could not be sent. Please try again in a few minutes.": "The email could not be sent. Please try again in a few minutes.",
   "Your password could not be changed. Please try again in a few minutes.": "Your password could not be changed. Please try again in a few minutes.",
   "No favourites yet": "No favourites yet",
-  "Tap the heart on a listing or a company to save it here and find it again later.": "Tap the heart on a listing or a company to save it here and find it again later."
+  "Tap the heart on a listing or a company to save it here and find it again later.": "Tap the heart on a listing or a company to save it here and find it again later.",
+  "This booking is not in this account": "This booking is not in this account",
+  "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.": "You are signed in as {{email}}. A booking belongs to the email used to book it: sign in with that email to see it.",
+  "A booking belongs to the email used to book it: sign in with that email to see it.": "A booking belongs to the email used to book it: sign in with that email to see it.",
+  "See my bookings": "See my bookings"
 }
