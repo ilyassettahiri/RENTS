@@ -456,7 +456,7 @@ const CreateDiscount = () => {
                   <Grid container spacing={3}>
                     <Grid item xs={12} sm={6}>
                       <SoftBox>
-                        <FormField placeholder ="SUMMER10"
+                        <FormField placeholder ={t("SUMMER10")}
                           type="text"
                           label={t("Code")}
                           name="code"

@@ -173,7 +173,7 @@ function DetailStore() {
  
    const [profileImage, setProfileImage] = useState(null);
    const [backgroundImage, setBackgroundImage] = useState(null);
-   const urlPattern = /(https?:\/\/[^\s]+)/g;
+   const urlPattern = /(https?:\/\/[^\s]+)/;
    const imgPattern = /<img\b[^>]*>/i;
  
   
@@ -363,7 +363,7 @@ function DetailStore() {
     
   
     // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
   
     // Check for errors
@@ -453,7 +453,7 @@ function DetailStore() {
  
 
      const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-     const urlPattern = /(https?:\/\/[^\s]+)/g;
+     const urlPattern = /(https?:\/\/[^\s]+)/;
      const imgPattern = /<img\b[^>]*>/i;
 
 

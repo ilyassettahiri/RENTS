@@ -263,11 +263,11 @@ const DetailCollection = () => {
       error: newValue.trim().length < 1 || newValue.length > 255 || /https?:\/\/[^\s]+/.test(newValue),
       textError:
         newValue.trim().length < 1
-          ? "The Store Name is Required"
+          ? "The collection name is required."
           : newValue.length > 255
           ? "The Name cannot exceed 255 characters"
           : /https?:\/\/[^\s]+/.test(newValue)
-          ? "The Store Name cannot contain a URL"
+          ? "The collection name cannot contain a link."
           : "",
     });
   };
@@ -278,7 +278,7 @@ const DetailCollection = () => {
     
   
     // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
   
     // Check for errors
@@ -316,7 +316,7 @@ const DetailCollection = () => {
     setIsSubmitting(true);
   
     const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
 
     if (
@@ -330,10 +330,10 @@ const DetailCollection = () => {
         error: true,
         textError:
           name.text.trim().length < 1
-            ? "The Store Name is Required."
+            ? "The collection name is required."
             : name.text.length > 255
             ? "The Name cannot exceed 255 characters."
-            : "The Store Name cannot contain a URL.",
+            : "The collection name cannot contain a link.",
       });
       return;
     }
@@ -458,7 +458,7 @@ const DetailCollection = () => {
             ]}
           />
         ) : (
-          <div>Loading...</div> // You can replace this with a loader component if needed
+          <div>{t("Loading...")}</div> // You can replace this with a loader component if needed
         )}
         
 
@@ -470,13 +470,13 @@ const DetailCollection = () => {
             <Card>
               <SoftBox >
                 <SoftBox display="flex" flexDirection="column" p={3} >
-                  <SoftBox p={1}>
+                  <SoftBox>
                     
 
                     <FormField
                       type="text"
-                      label="Name"
-                      placeholder="Newest "
+                      label={t("Name")}
+                      placeholder={t("e.g. Scooters with surf rack")}
 
                       name="name"
                       value={name.text}
@@ -533,7 +533,7 @@ const DetailCollection = () => {
                           })
                         }
                       >
-                        Back
+                        {t("Back")}
                       </SoftButton>
                     </SoftBox>
                     <SoftButton variant="gradient" color="info" size="small" type="submit"

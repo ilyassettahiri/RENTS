@@ -1013,7 +1013,7 @@ function EditListing() {
     
   
     // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
   
     // Check for errors
@@ -1096,7 +1096,7 @@ function EditListing() {
         return;
       }
       if (file.size > maxFileSize) {
-        setFileError(`File size must be less than 25MB. "${file.name}" is too large.`);
+        setFileError(t('"{{name}}" is larger than 25 MB.', { name: file.name }));
         return;
       }
     }
@@ -1946,7 +1946,7 @@ function EditListing() {
 
 
     const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
 
     if (
@@ -2778,7 +2778,7 @@ function EditListing() {
 
                               {fileError && (
                                 <SoftTypography variant="caption" color="error" fontWeight="light">
-                                  {fileError}
+                                  {t(fileError)}
                                 </SoftTypography>
                               )}
 

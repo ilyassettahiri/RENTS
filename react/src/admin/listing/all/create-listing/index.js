@@ -963,7 +963,7 @@ function CreateListing() {
     
   
     // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
   
     // Check for errors
@@ -1016,7 +1016,7 @@ function CreateListing() {
 
     // 👇 Check before processing
     if (selectedFiles.length + files.length > MAX_FILES) {
-      setFileError(`You can upload a maximum of ${MAX_FILES} images.`);
+      setFileError(t("You can upload a maximum of {{max}} images.", { max: MAX_FILES }));
       return;
     }
 
@@ -1029,7 +1029,7 @@ function CreateListing() {
       }
 
       if (file.size > maxFileSize) {
-        setFileError(`"${file.name}" exceeds the 25MB limit.`);
+        setFileError(t('"{{name}}" is larger than 25 MB.', { name: file.name }));
         return;
       }
     }
@@ -1292,7 +1292,7 @@ function CreateListing() {
       setIsSubmitting(true);
 
       const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-      const urlPattern = /(https?:\/\/[^\s]+)/g;
+      const urlPattern = /(https?:\/\/[^\s]+)/;
       const imgPattern = /<img\b[^>]*>/i;
 
       if (selectedCategory.value.trim().length < 1) {
@@ -1383,7 +1383,7 @@ function CreateListing() {
 
     if (selectedFiles.length > MAX_FILES) {
       setIsSubmitting(false);
-      setFileError(`You can upload a maximum of ${MAX_FILES} images.`);
+      setFileError(t("You can upload a maximum of {{max}} images.", { max: MAX_FILES }));
       return;
     }
 
@@ -2171,7 +2171,7 @@ function CreateListing() {
 
                   {fileError && (
                     <SoftTypography variant="caption" color="error" fontWeight="light">
-                      {fileError}
+                      {t(fileError)}
                     </SoftTypography>
                   )}
 

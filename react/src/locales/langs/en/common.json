@@ -125,7 +125,7 @@
   "Edit Completed": "Edit Completed",
   "Create Collection": "Create collection",
   "Detail Collection": "Collection details",
-  "Create Discount": "Create discount",
+  "Create Discount": "New promo code",
   "Detail Discount": "Discount details",
   "Create Reservation": "Create reservation",
   "Detail Reservation": "Reservation details",
@@ -522,5 +522,12 @@
   "Frequently asked questions (optional)": "Frequently asked questions (optional)",
   "Shown on your listing page. Answer what customers often ask you.": "Shown on your listing page. Answer what customers often ask you.",
   "Links are not allowed here.": "Links are not allowed here.",
-  "Use 255 characters or fewer.": "Use 255 characters or fewer."
+  "Use 255 characters or fewer.": "Use 255 characters or fewer.",
+  "SUMMER10": "SUMMER10",
+  "The collection name cannot contain a link.": "The collection name cannot contain a link.",
+  "The collection name is required.": "The collection name is required.",
+  "Zip is required.": "Postal code is required.",
+  "Zip cannot exceed 255 characters.": "Postal code cannot exceed 255 characters.",
+  "Zip cannot contain a URL.": "Postal code cannot contain a link.",
+  "\"{{name}}\" is larger than 25 MB.": "\"{{name}}\" is larger than 25 MB."
 }

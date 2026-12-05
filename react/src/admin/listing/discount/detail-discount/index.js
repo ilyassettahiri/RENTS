@@ -621,7 +621,7 @@ const DetailDiscount = () => {
             ]}
           />
         ) : (
-          <div>Loading...</div> // You can replace this with a loader component if needed
+          <div>{t("Loading...")}</div> // You can replace this with a loader component if needed
         )}
         
        
@@ -644,7 +644,7 @@ const DetailDiscount = () => {
                               <Grid container spacing={3}>
                                 <Grid item xs={12} sm={6}>
                                   <SoftBox>
-                                    <FormField placeholder ="SUMMER10"
+                                    <FormField placeholder ={t("SUMMER10")}
                                       type="text"
                                       label={t("Code")}
                                       name="code"
@@ -907,7 +907,7 @@ const DetailDiscount = () => {
                             fontWeight="bold"
                             textTransform="capitalize"
                           >
-                            Status
+                            {t("Status")}
                           </SoftTypography>
                         </SoftBox>
                         <SoftSelect

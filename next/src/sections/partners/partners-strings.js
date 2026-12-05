@@ -19,7 +19,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     whoEligible: 'Registered rental companies in Morocco only (SARL, SARL AU, SA…). Individuals and auto-entrepreneurs cannot list.',
     whoWhat: 'What you can list',
     metaTitle: 'Become a partner – List your rentals on RENTS.ma',
-    metaDescription: `Registered rental companies in Morocco: list your rentals, tours and activities on RENTS.ma and get bookings from international travellers. ${PRICE} DH per month, first month free.`,
+    metaDescription: `Registered rental companies in Morocco: list your rentals and activities on RENTS.ma and get bookings from travellers. ${PRICE} DH a month, first month free.`,
     breadcrumb: 'Become a partner',
     heroTitle: 'List your rentals on RENTS.ma',
     heroText:
@@ -85,7 +85,7 @@ const buildStrings = ({ price: PRICE, trial_days: TRIAL_DAYS, grace_days: GRACE_
     whoEligible: 'Uniquement les sociétés de location enregistrées au Maroc (SARL, SARL AU, SA…). Les particuliers et les auto-entrepreneurs ne peuvent pas publier.',
     whoWhat: 'Ce que vous pouvez proposer',
     metaTitle: 'Devenir partenaire – Proposez vos locations sur RENTS.ma',
-    metaDescription: `Sociétés de location enregistrées au Maroc\u00a0: proposez vos locations et activités sur RENTS.ma et recevez des réservations de voyageurs étrangers. ${PRICE} DH par mois, premier mois offert.`,
+    metaDescription: `Sociétés enregistrées au Maroc\u00a0: publiez vos locations et activités sur RENTS.ma et recevez des réservations de voyageurs. ${PRICE} DH par mois, 1er mois offert.`,
     breadcrumb: 'Devenir partenaire',
     heroTitle: 'Proposez vos locations sur RENTS.ma',
     heroText:

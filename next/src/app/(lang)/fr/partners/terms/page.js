@@ -12,7 +12,7 @@ const SHARE_IMAGE = 'https://cdn.rents.ma/front/categoriescover/motorcycles.jpg'
 const PAGE_URL = 'https://rents.ma/fr/partners/terms';
 const TITLE = 'Conditions partenaires | RENTS.ma';
 const DESCRIPTION =
-  'Les conditions pour les sociétés de location sur RENTS.ma : sociétés enregistrées uniquement, vérification des documents, abonnement de 200 DH par mois, annonces, réservations et avis.';
+  'Conditions pour les sociétés de location sur RENTS.ma : sociétés enregistrées uniquement, vérification des documents, abonnement de 200 DH par mois et réservations.';
 
 export const metadata = {
   title: TITLE,

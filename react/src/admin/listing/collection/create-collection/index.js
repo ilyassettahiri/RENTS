@@ -76,11 +76,11 @@ const CreateCollection = () => {
       error: newValue.trim().length < 1 || newValue.length > 255 || /https?:\/\/[^\s]+/.test(newValue),
       textError:
         newValue.trim().length < 1
-          ? "The Store Name is Required"
+          ? "The collection name is required."
           : newValue.length > 255
           ? "The Name cannot exceed 255 characters"
           : /https?:\/\/[^\s]+/.test(newValue)
-          ? "The Store Name cannot contain a URL"
+          ? "The collection name cannot contain a link."
           : "",
     });
   };
@@ -91,7 +91,7 @@ const CreateCollection = () => {
     
   
     // Regular expressions for URLs and image tags
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
   
     // Check for errors
@@ -160,7 +160,7 @@ const CreateCollection = () => {
 
     setIsSubmitting(true);
     const descNoTags = description.value.replace(/(<([^>]+)>)/gi, "").trim();
-    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const urlPattern = /(https?:\/\/[^\s]+)/;
     const imgPattern = /<img\b[^>]*>/i;
 
 
@@ -268,7 +268,7 @@ const CreateCollection = () => {
               <SoftBox >
                 <SoftBox display="flex" flexDirection="column" p={3}>
                   
-                  <SoftBox p={1}>
+                  <SoftBox>
                     <FormField
                       type="text"
                       label={t("Name")}
@@ -281,7 +281,7 @@ const CreateCollection = () => {
                     />
                     {name.error && (
                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {name.textError}
+                        {t(name.textError)}
                       </SoftTypography>
                     )}
                   </SoftBox>
@@ -304,7 +304,7 @@ const CreateCollection = () => {
                     />
                     {description.error && (
                       <SoftTypography variant="caption" color="error" fontWeight="light">
-                        {description.textError}
+                        {t(description.textError)}
                       </SoftTypography>
                     )}
                   </SoftBox>
@@ -426,7 +426,7 @@ const CreateCollection = () => {
 
                       {fileError && (
                         <SoftTypography variant="caption" color="error" fontWeight="light">
-                          {fileError}
+                          {t(fileError)}
                         </SoftTypography>
                       )}
                       
