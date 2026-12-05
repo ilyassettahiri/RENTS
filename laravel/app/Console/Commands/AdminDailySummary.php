@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Mail\AdminDailySummaryMail;
 use App\Models\Onlinestore;
 use App\Models\User;
+use App\Support\ListingDates;
 use App\Support\SubscriptionSettings;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
@@ -119,12 +120,22 @@ class AdminDailySummary extends Command
             ->where('r.status', 'open')->orderBy('r.created_at')->limit(20)->get(['r.id', 'r.reason', 'r.created_at', 's.id as store_id', 's.name'])
             ->map(fn ($r) => ['id' => $r->id, 'store_id' => $r->store_id, 'name' => $r->name, 'reason' => $r->reason, 'since' => substr((string) $r->created_at, 0, 10)])->all();
 
+        // Online listings whose booking dates end within 14 days: nobody can book them after that
+        // day (the companies get an email too, see listings:remind-dates)
+        $datesEndingSoon = ListingDates::endingWithin(14)->take(20);
+        $storeNames = DB::table('onlinestores')->whereIn('id', $datesEndingSoon->pluck('onlinestore_id')->filter()->unique())->pluck('name', 'id');
+        $datesEnding = $datesEndingSoon->map(fn ($l) => [
+            'id' => $l->id, 'title' => $l->title, 'store_id' => $l->onlinestore_id, 'store' => $storeNames[$l->onlinestore_id] ?? null,
+            'enddate' => Carbon::parse($l->enddate)->toDateString(), 'days_left' => ListingDates::daysLeft($l),
+        ])->values()->all();
+
         $action = [
             'reports' => $reports,
             'documents' => $toReview,
             'receipts' => $receipts,
             'pending' => $pending->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'city' => $s->city, 'since' => $s->created_at?->toDateString()])->all(),
             'ending' => $ending, 'overdue' => $overdue, 'hidden' => $hidden, 'low_reviews' => $lowReviews,
+            'dates_ending' => $datesEnding,
         ];
         // Emails and background tasks that failed (2026-12-03): booking confirmations, reminders...
         // are sent by the queue; when Mailgun or the worker failed, nobody knew.

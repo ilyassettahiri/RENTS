@@ -50,6 +50,7 @@ const T = {
   'listing.suspended_by_admin': (d) => `Suspended listing “${d?.title || ''}”${d?.reason ? `: “${d.reason}”` : ''}`,
   'listing.restored_by_admin': (d) => `Put listing “${d?.title || ''}” back online`,
   'listing.deleted': (d) => `Deleted listing “${d?.title || ''}”`,
+  'listing.dates_reminder_sent': (d) => `Reminder sent: booking dates of “${d?.title || ''}” end on ${d?.enddate || ''}`,
   'booking.created': (d) => `New booking${d?.listing ? ` for “${d.listing}”` : ''}${d?.total ? ` · ${fDh(d.total)}` : ''}${d?.start ? ` · ${d.start} → ${d.end}` : ''}`,
   'booking.status_changed': (d) => `Booking${d?.listing ? ` for “${d.listing}”` : ''}: ${changesText(d)}`,
   'booking.updated': (d) => `Changed a booking (${changesText(d)})`,

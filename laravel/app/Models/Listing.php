@@ -22,6 +22,12 @@ class Listing extends Model
     // "Delete" hides a listing (deleted_at) so its bookings and reviews keep their history.
     use SoftDeletes;
 
+    /** Shown as HTML on rents.ma: cleaned when saved (App\Support\ArticleHtml::cleanSeller) */
+    public function setDescriptionAttribute($value): void
+    {
+        $this->attributes['description'] = \App\Support\ArticleHtml::cleanSeller($value);
+    }
+
     /**
      * rents.ma's own phone number (digits) and the address the portal's create form used to fill in
      * (until 2026-12-03). A company that kept them published listings whose calls and WhatsApp

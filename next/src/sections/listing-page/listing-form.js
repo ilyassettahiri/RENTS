@@ -188,9 +188,22 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
     [perBooking, totalDays, price, attributes.weekly_price, attributes.monthly_price, per]
   );
 
+  // The company's booking dates are over (end date before today): the calendar had no day left to
+  // pick and the checkout refuses later dates, so say so instead of an empty calendar. Worked out
+  // after the page loads, so a cached page and the visitor's clock can't disagree.
+  const [datesEnded, setDatesEnded] = useState(false);
+  useEffect(() => {
+    const last = String(enddate || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(last)) return;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    setDatesEnded(last < today);
+  }, [enddate]);
+
   // The seller paused this listing (API "bookable": false): say so instead of the booking form.
   // The page itself stays reachable for old links and search engines.
-  if (tour?.attributes?.bookable === false) {
+  const paused = tour?.attributes?.bookable === false;
+  if (paused || datesEnded) {
     return (
       <Card
         sx={{
@@ -201,10 +214,12 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
         }}
       >
         <Typography variant="h5" sx={{ mb: 1 }}>
-          {t('Currently unavailable')}
+          {paused ? t('Currently unavailable') : t('No dates available')}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('This rental is not taking bookings at the moment. Please choose another one nearby.')}
+          {paused
+            ? t('This rental is not taking bookings at the moment. Please choose another one nearby.')
+            : t('This listing has no dates open for booking at the moment. Please choose another one nearby.')}
         </Typography>
       </Card>
     );

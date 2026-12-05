@@ -118,7 +118,7 @@
             <h2 style="margin-top:0;">{{ $tr('Daily summary', 'Résumé du jour') }}</h2>
             <p class="muted">{{ \Illuminate\Support\Carbon::parse($summary['day'])->locale($fr ? 'fr' : 'en')->translatedFormat('l j F Y') }}</p>
 
-            @if(count($a['reports'] ?? []) || count($a['documents'] ?? []) || count($a['receipts'] ?? []) || count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']))
+            @if(count($a['reports'] ?? []) || count($a['documents'] ?? []) || count($a['receipts'] ?? []) || count($a['pending']) || count($a['ending']) || count($a['overdue']) || count($a['hidden']) || count($a['low_reviews']) || count($a['dates_ending'] ?? []))
             <div class="section">{{ $tr('Needs action', 'À traiter') }}</div>
             @foreach($a['reports'] ?? [] as $r)
                 <div class="item">{{ $tr('Problem reported:', 'Signalement :') }} <a href="{{ $admin }}/reports/">{{ $r['name'] ?: $tr('a company', 'une société') }}</a> <span class="muted">{{ $fr ? (\App\Models\Report::LABELS_FR[$r['reason']] ?? $r['reason']) : str_replace('_', ' ', $r['reason']) }} · {{ $tr('since', 'depuis le') }} {{ $r['since'] }}</span></div>
@@ -140,6 +140,10 @@
             @endforeach
             @foreach($a['ending'] as $s)
                 <div class="item">{{ $tr('Ends soon:', 'Se termine bientôt :') }} <a href="{{ $admin }}/companies/{{ $s['id'] }}/">{{ $s['name'] }}</a> <span class="muted">{{ $s['ends_at'] }}</span></div>
+            @endforeach
+            @foreach($a['dates_ending'] ?? [] as $l)
+                @php($when = $l['days_left'] === 0 ? $tr('today', "aujourd'hui") : ($l['days_left'] === 1 ? $tr('tomorrow', 'demain') : $tr("in {$l['days_left']} days", "dans {$l['days_left']} jours")))
+                <div class="item">{{ $tr('Booking dates end:', 'Fin des dates de réservation :') }} <a href="{{ $admin }}/companies/{{ $l['store_id'] }}/">{{ $l['title'] ?: $tr('a listing', 'une annonce') }}</a> <span class="muted">{{ $l['store'] }} · {{ $l['enddate'] }} ({{ $when }})</span></div>
             @endforeach
             @foreach($a['low_reviews'] as $r)
                 <div class="item">{{ str_repeat('★', $r['rating']) }} {{ $tr('review on', 'avis sur') }} <a href="{{ $admin }}/reviews/">{{ $r['listing'] ?: $tr('a listing', 'une annonce') }}</a> <span class="muted">{{ $r['store'] }}</span><br><span class="muted">“{{ $r['text'] }}”</span></div>

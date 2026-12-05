@@ -21,6 +21,15 @@ class Tour extends Model
 
    protected $guarded = ['id', 'created_at', 'updated_at'];
 
+    /** Day descriptions (answerdetaila, b...) from the portal's text editor, shown as HTML on rents.ma: cleaned when saved */
+    public function setAttribute($key, $value)
+    {
+        if (is_string($key) && preg_match('/^answerdetail[a-z]$/', $key)) {
+            $value = \App\Support\ArticleHtml::cleanSeller($value);
+        }
+        return parent::setAttribute($key, $value);
+    }
+
 
 
 

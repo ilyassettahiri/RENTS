@@ -129,6 +129,12 @@ class Onlinestore extends Model
         'is_verified' => 'boolean',
     ];
 
+    /** Shown as HTML on rents.ma: cleaned when saved (App\Support\ArticleHtml::cleanSeller) */
+    public function setDescriptionAttribute($value): void
+    {
+        $this->attributes['description'] = \App\Support\ArticleHtml::cleanSeller($value);
+    }
+
     public function isApproved(): bool
     {
         return $this->admin_status === self::APPROVED;

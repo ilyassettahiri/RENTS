@@ -46,3 +46,7 @@ Schedule::command('admin:daily-summary')->dailyAt('08:30')->withoutOverlapping()
 
 // Reminders to companies that haven't finished their verification (switch in admin Settings)
 Schedule::command('verification:remind')->dailyAt('10:00')->withoutOverlapping();
+
+// Companies are told 14 and 3 days before a listing's booking dates end: nobody can book it after
+// (see App\Console\Commands\RemindListingDates)
+Schedule::command('listings:remind-dates')->dailyAt('09:30')->withoutOverlapping();

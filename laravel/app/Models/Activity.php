@@ -21,6 +21,15 @@ class Activity extends Model
 
    protected $guarded = ['id', 'created_at', 'updated_at'];
 
+    /** "What to expect" texts (answerdetaila, b...), typed as plain text but shown as HTML on rents.ma: tags removed when saved */
+    public function setAttribute($key, $value)
+    {
+        if (is_string($key) && preg_match('/^answerdetail[a-z]$/', $key) && is_string($value)) {
+            $value = strip_tags($value);
+        }
+        return parent::setAttribute($key, $value);
+    }
+
 
 
 

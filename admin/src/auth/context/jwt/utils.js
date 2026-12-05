@@ -9,11 +9,12 @@ import { STORAGE_KEY } from './constant';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+// Host-only (admin's own address): it was shared with every rents.ma site (domain .rents.ma),
+// so a script on the public site or the portal could read the super-admin's sign-in.
 const getCookieOptions = () => ({
   expires: 1,
   sameSite: 'Lax',
   secure: isProduction,
-  ...(isProduction ? { domain: '.rents.ma' } : {}),
 });
 
 // ----------------------------------------------------------------------
@@ -102,6 +103,8 @@ export function getSession() {
 export async function setSession(accessToken) {
   try {
     if (accessToken && typeof accessToken === 'string' && accessToken !== 'undefined') {
+      // the old shared cookie (see getCookieOptions) goes as soon as the admin is opened
+      if (isProduction) Cookies.remove(STORAGE_KEY, { domain: '.rents.ma' });
       Cookies.set(STORAGE_KEY, accessToken, getCookieOptions());
       sessionStorage.setItem(STORAGE_KEY, accessToken);
 

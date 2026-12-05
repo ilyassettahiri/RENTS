@@ -5,6 +5,11 @@ const nextConfig = {
   // Don't advertise the framework ("X-Powered-By: Next.js")
   poweredByHeader: false,
 
+  // No image optimizer (as on rents.ma): the admin never uses next/image, but /_next/image/
+  // answered anyone without signing in, and Next 14's optimizer has unpatched remote code
+  // execution advisories (GHSA-2xp9-vwfh-vxw4, GHSA-2464-fhr4-w9xw). Now it answers 404.
+  images: { unoptimized: true },
+
   // Security headers on every admin page (2026-12-03): there were none, on the site that shows
   // company documents and payments. Same values as rents.ma (next/next.config.mjs).
   async headers() {
