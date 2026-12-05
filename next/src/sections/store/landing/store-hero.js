@@ -131,9 +131,9 @@ export default function StoreHero({ StoreData }) {
               src={`${IMAGE_BASE}${picture}`}
               alt={name}
               loading="eager"
-              // The banner photo is the largest thing on screen: fetch it first (React 18: lowercase)
+              // The banner photo is the largest thing on screen: fetch it first
               // eslint-disable-next-line react/no-unknown-property
-              fetchpriority="high"
+              fetchPriority="high"
               decoding="async"
             />
           )}

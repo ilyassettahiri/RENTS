@@ -76,8 +76,9 @@ export default function Analytics() {
     <SoftBox my={3}>
       {/* 📊 Top Overview KPI Cards */}
       <SoftBox mb={3}>
-        <Grid container spacing={3}>
-          <Grid item xs={12} sm={6} lg={3}>
+        {/* Two cards per row on phones (the four filled the whole first screen), as on Finances */}
+        <Grid container spacing={{ xs: 2, sm: 3 }}>
+          <Grid item xs={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Total Earned"), fontWeight: "medium" }}
               count={`${Number(financials.total_earned || 0).toLocaleString(i18n.language === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 2 })} ${financials.currency}`}
@@ -87,7 +88,7 @@ export default function Analytics() {
             />
           </Grid>
 
-          <Grid item xs={12} sm={6} lg={3}>
+          <Grid item xs={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Total Reservations"), fontWeight: "medium" }}
               count={reservations.total.toString()}
@@ -96,7 +97,7 @@ export default function Analytics() {
             />
           </Grid>
 
-          <Grid item xs={12} sm={6} lg={3}>
+          <Grid item xs={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Active Listings"), fontWeight: "medium" }}
               count={`${listings.active} / ${listings.total}`}
@@ -105,7 +106,7 @@ export default function Analytics() {
             />
           </Grid>
 
-          <Grid item xs={12} sm={6} lg={3}>
+          <Grid item xs={6} lg={3}>
             <MiniStatisticsCard
               title={{ text: t("Average Rating"), fontWeight: "medium" }}
               // With no reviews it said "0 / 5.0", which reads like a terrible score

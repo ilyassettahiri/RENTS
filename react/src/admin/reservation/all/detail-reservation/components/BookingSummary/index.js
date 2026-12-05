@@ -65,7 +65,9 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
         </SoftTypography>
       </SoftBox>
 
-      <SoftBox display="flex" justifyContent="space-between" mt={2} p={1.5} bgColor={remainingBalance > 0 ? "error-soft" : "grey-100"} borderRadius="md">
+      {/* Light red while money is still to collect ("error-soft" is not a theme colour: the box
+          showed no background, only an indent) */}
+      <SoftBox display="flex" justifyContent="space-between" mt={2} p={1.5} bgColor={remainingBalance > 0 ? "rgba(234, 6, 6, 0.07)" : "grey-100"} borderRadius="md">
         <SoftTypography variant="subtitle2" fontWeight="bold">
           {t('Due at Handover / Pickup')}{colon}
         </SoftTypography>

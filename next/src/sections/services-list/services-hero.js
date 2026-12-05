@@ -11,7 +11,6 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { bgGradient } from 'src/theme/css';
 import { useTranslate } from 'src/locales/use-locales';
 
-import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
 // Banner photo per page. The stores cover on the CDN (categoriescover/stores.jpg) shows city
@@ -19,7 +18,9 @@ import Iconify from 'src/components/iconify';
 // Remove "stores" here once a Moroccan stores.jpg is uploaded to the CDN.
 // services.jpg is a foreign beach-rescue photo (2026-12-02): the Moroccan surf cover instead,
 // until a real storage photo of banner size (1300px+) is uploaded as categoriescover/services.jpg.
-const COVER_FOR = { stores: 'cars', services: 'surf' };
+// riads.jpg does not exist on the CDN (the riad page showed a broken banner): the villas photo.
+const COVER_FOR = { stores: 'cars', services: 'surf', riads: 'villas' };
+const COVER_BASE = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover`;
 
 
 
@@ -143,6 +144,7 @@ ServicesHero.propTypes = {
 
 function CarouselItem({ categoryy, alt }) {
   const theme = useTheme();
+  const cover = COVER_FOR[categoryy] || categoryy;
 
   const renderOverlay = (
     <Box
@@ -192,15 +194,26 @@ function CarouselItem({ categoryy, alt }) {
         }}
       >
         {renderOverlay}
-        <Image
-          alt={alt || ''}
-          priority
-          src={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/categoriescover/${COVER_FOR[categoryy] || categoryy}.jpg`}
-          sx={{
-            width: 1,
-            height: { xs: 1, md: '69vh' },
-          }}
-        />
+        {/* Phones get the portrait version of the photo (30-58 KB instead of 60-140 KB for the
+            1400px desktop photo), like the home page banner. */}
+        <picture>
+          <source media="(max-width: 768px)" srcSet={`${COVER_BASE}/${cover}-mobile.jpg`} />
+          <Box
+            component="img"
+            alt={alt || ''}
+            src={`${COVER_BASE}/${cover}.jpg`}
+            loading="eager"
+            // Largest image on first screen: fetched before the other images
+            // eslint-disable-next-line react/no-unknown-property
+            fetchPriority="high"
+            sx={{
+              display: 'block',
+              width: 1,
+              height: { xs: 1, md: '69vh' },
+              objectFit: 'cover',
+            }}
+          />
+        </picture>
       </Box>
     </Box>
   );

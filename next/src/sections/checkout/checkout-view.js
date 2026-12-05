@@ -37,6 +37,16 @@ import CheckOutShippingForm from './check-out-shipping-form';
 
 // ----------------------------------------------------------------------
 
+// Hidden on screen, still read by screen readers
+const PHONE_HIDDEN = {
+  position: 'absolute',
+  width: '1px', // '1px', not 1: in sx, 1 means 100%
+  height: '1px',
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+};
+
 const CheckoutSchema = Yup.object().shape({
   billingAddress: Yup.object().shape({
     firstName: Yup.string().required('First name is required'),
@@ -366,7 +376,17 @@ export default function CheckoutView({ params }) {
                   >
                     {done ? <Iconify icon="eva:checkmark-fill" width={14} /> : index + 1}
                   </Box>
-                  <Typography variant="body2" sx={{ lineHeight: 1.4, fontWeight: active ? 700 : 500, color: active ? 'text.primary' : 'text.secondary' }}>
+                  {/* Phones: only the current step is named (the three labels wrapped onto two lines,
+                      the second starting with a dash); the others stay for screen readers. */}
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      lineHeight: 1.4,
+                      fontWeight: active ? 700 : 500,
+                      color: active ? 'text.primary' : 'text.secondary',
+                      ...(!active && { '@media (max-width: 599.95px)': PHONE_HIDDEN }),
+                    }}
+                  >
                     {label}
                   </Typography>
                 </Stack>

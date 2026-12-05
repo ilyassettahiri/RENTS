@@ -267,6 +267,20 @@ function ListCustomer() {
       field: 'phone',
       headerName: 'Phone',
       width: 150,
+      // Tap to call (phones): the number was plain text. stopPropagation: the card itself opens
+      // the customer.
+      renderCell: (params) =>
+        params.value ? (
+          <a
+            href={`tel:${String(params.value).replace(/[^\d+]/g, "")}`}
+            onClick={(e) => e.stopPropagation()}
+            style={{ color: "#17c1e8", fontWeight: 600, textDecoration: "none" }}
+          >
+            {params.value}
+          </a>
+        ) : (
+          "—"
+        ),
 
     },
     

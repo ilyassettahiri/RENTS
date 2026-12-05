@@ -24,6 +24,9 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import FilterGuests from 'src/sections/components/listings/filters/filter-guests';
 
 // Dynamic import with modern skeleton placeholder
+// Stays get arrival / departure dates, the rest pickup / return
+const STAY_CATEGORIES = ['apartments', 'villas', 'riads'];
+
 const FilterTime = dynamic(
   () => import('src/sections/components/listings/filters/filter-time'),
   {
@@ -273,6 +276,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               maxDate={new Date(enddate)}
               disabledDateRanges={disabledDateRanges}
               singleDate={perBooking}
+              dateLabels={STAY_CATEGORIES.includes(category) ? 'stay' : 'rental'}
               sx={{
                 borderRadius: 1.5,
                 bgcolor: 'background.paper',

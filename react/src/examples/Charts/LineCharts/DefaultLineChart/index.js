@@ -42,6 +42,9 @@ function DefaultLineChart({ title = "", description = "", height = "19.125rem", 
     ? chart.datasets.map((dataset) => ({
         ...dataset,
         tension: 0.4,
+        // Smooth but no overshoot: the curve rose before the first month with revenue and dipped
+        // between months, showing money that wasn't there
+        cubicInterpolationMode: "monotone",
         borderWidth: 3,
         pointRadius: 2,
         pointBackgroundColor: colors[dataset.color]

@@ -24,13 +24,15 @@ function MiniStatisticsCard({
   isPrice = false,
 }) {
   return (
-    <Card>
-      <SoftBox bgColor={bgColor} variant="gradient">
-        <SoftBox p={3}>
+    // Full height: cards side by side in a row had different heights
+    <Card sx={{ height: "100%" }}>
+      <SoftBox bgColor={bgColor} variant="gradient" height="100%">
+        {/* Phones: two cards per row, so less padding and no icon (the title says what it is) */}
+        <SoftBox p={{ xs: 2, sm: 3 }}>
           <Grid container alignItems="center" justifyContent="space-between">
             
             {/* Metadata Text Core (Left Side) */}
-            <Grid item xs={8}>
+            <Grid item xs={12} sm={8}>
               <SoftBox 
                 display="flex" 
                 flexDirection="column" 
@@ -71,7 +73,7 @@ function MiniStatisticsCard({
             </Grid>
 
             {/* Icon Visual Indicator Frame (Right Side) */}
-            <Grid item xs={4} display="flex" justifyContent="flex-end">
+            <Grid item xs={4} display={{ xs: "none", sm: "flex" }} justifyContent="flex-end">
               <SoftBox
                 variant="gradient"
                 bgColor={bgColor === "white" ? icon.color : "white"}

@@ -1338,5 +1338,10 @@
   "Verification link sent!": "Lien de vérification envoyé !",
   "Session not found.": "Session introuvable.",
   "Signed out.": "Déconnecté.",
-  "Signed out of other devices.": "Déconnecté des autres appareils."
+  "Signed out of other devices.": "Déconnecté des autres appareils.",
+  "Arrival date": "Date d'arrivée",
+  "Departure date": "Date de départ",
+  "Return": "Retour",
+  "Arrival": "Arrivée",
+  "Departure": "Départ"
 }

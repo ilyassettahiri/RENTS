@@ -28,6 +28,9 @@ export default function FilterTime({
   // One date only (prices per hour, tour or trip): the end is set to the next day, so bookings
   // and availability keep working as a one-day range.
   singleDate = false,
+  // Wording of the two dates. 'rental' (vehicles, gear): pickup / return, like the calendar title.
+  // 'stay' (apartments, villas, riads): arrival / departure. Default: the generic start / end.
+  dateLabels,
 }) {
   const theme = useTheme();
   const { t, i18n } = useTranslation();
@@ -35,6 +38,17 @@ export default function FilterTime({
   const pickerLocale = datePickerLocale(i18n?.language);
   // Dates are shown day first (dd/MM/yyyy), like most visitors write them (Europe, Morocco): it
   // was MM/dd/yyyy for everyone, so "05/08" could be read as 8 May instead of 5 August.
+
+  // Short field labels ("Date de prise en charge" was cut off on phones); the calendar title and
+  // the screen-reader label keep the full wording.
+  const LABELS = {
+    rental: { start: t('Pickup'), end: t('Return') },
+    stay: { start: t('Arrival'), end: t('Departure') },
+  };
+  const labels = LABELS[dateLabels] || { start: t('StartDate'), end: t('EndDate') };
+  // Calendar title: was "Pickup date" for every listing, a flat included
+  const startTitle = dateLabels === 'stay' ? t('Arrival date') : t('Pickup date');
+  const endTitle = dateLabels === 'stay' ? t('Departure date') : t('Return date');
 
   const [openStart, setOpenStart] = useState(false);
   const [openEnd, setOpenEnd] = useState(false);
@@ -201,10 +215,10 @@ export default function FilterTime({
           open={openStart}
           onOpen={() => setOpenStart(true)}
           onClose={() => setOpenStart(false)}
-          label={singleDate ? t('Date') : t('StartDate') || 'Check-in'}
+          label={singleDate ? t('Date') : labels.start}
           // Tapping a day is enough (the mobile dialog also asked for "OK").
           closeOnSelect
-          localeText={{ toolbarTitle: singleDate ? t('Date') : t('Pickup date') }}
+          localeText={{ toolbarTitle: singleDate ? t('Date') : startTitle }}
           value={startDate}
           onChange={handleStartChange}
           minDate={minDate}
@@ -226,7 +240,7 @@ export default function FilterTime({
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
                 placeholder: t('DD/MM/YYYY'),
-                'aria-label': singleDate ? t('Date') : t('Pickup date'),
+                'aria-label': singleDate ? t('Date') : startTitle,
               },
               InputProps: {
                 disableUnderline: true,
@@ -269,9 +283,9 @@ export default function FilterTime({
           open={openEnd}
           onOpen={() => setOpenEnd(true)}
           onClose={() => setOpenEnd(false)}
-          label={t('EndDate') || 'Check-out'}
+          label={labels.end}
           closeOnSelect
-          localeText={{ toolbarTitle: t('Return date') }}
+          localeText={{ toolbarTitle: endTitle }}
           value={endDate}
           onChange={handleEndChange}
           minDate={dayAfterStart || minDate}
@@ -288,7 +302,7 @@ export default function FilterTime({
             day: ({ day }) =>
               startDate && day && new Date(day).toDateString() === startDate.toDateString()
                 ? {
-                    title: t('Pickup date'),
+                    title: startTitle,
                     sx: {
                       '&&&.Mui-disabled': {
                         bgcolor: (th) => alpha(th.palette.primary.main, 0.14),
@@ -310,7 +324,7 @@ export default function FilterTime({
               InputLabelProps: { shrink: true }, // Keeps label floating so placeholder shows
               inputProps: {
                 placeholder: t('DD/MM/YYYY'),
-                'aria-label': t('Return date'),
+                'aria-label': endTitle,
               },
               InputProps: {
                 disableUnderline: true,
@@ -349,6 +363,7 @@ export default function FilterTime({
 
 FilterTime.propTypes = {
   singleDate: PropTypes.bool,
+  dateLabels: PropTypes.oneOf(['rental', 'stay']),
   departureDay: PropTypes.arrayOf(
     PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
   ).isRequired,

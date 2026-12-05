@@ -39,8 +39,10 @@ const Image = forwardRef(
         loading={priority ? 'eager' : 'lazy'}
         // The main photo (priority) is usually the largest thing on screen: ask the browser to fetch
         // it before other images (it loaded eager but at normal priority)
-        // lowercase: React 18.2 doesn't know the camel-case fetchPriority prop and passes this as-is
-        fetchpriority={priority ? 'high' : undefined}
+        // React maps fetchPriority to the fetchpriority attribute (the lowercase spelling gave an
+        // "Invalid DOM property" warning on every page)
+        // eslint-disable-next-line react/no-unknown-property
+        fetchPriority={priority ? 'high' : undefined}
         decoding={priority ? 'sync' : 'async'}
         sx={{
           position: ratio ? 'absolute' : 'static',
