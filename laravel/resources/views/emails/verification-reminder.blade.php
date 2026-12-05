@@ -111,7 +111,7 @@
             @if($state === 'ready')
                 <p>{{ $tr('Your company details and documents for', 'Les informations et documents de votre société pour') }} <strong>{{ $name }}</strong> {{ $tr('are complete. One click is left: send them to RENTS.ma so we can check them and publish your store.', 'sont complets. Il ne reste qu\'un clic : envoyez-les à RENTS.ma pour que nous les vérifiions et publiions votre boutique.') }}</p>
             @else
-                <p>{{ $tr('RENTS.ma only works with registered rental companies, so travellers can book with confidence. To publish', 'RENTS.ma travaille uniquement avec des sociétés de location enregistrées, pour que les voyageurs réservent en toute confiance. Pour publier') }} <strong>{{ $name }}</strong>{{ $tr(', we still need:', ', il nous manque encore :') }}</p>
+                <p>{{ $tr('RENTS.ma only works with registered companies, so travellers can book with confidence. To publish', 'RENTS.ma travaille uniquement avec des sociétés enregistrées, pour que les voyageurs réservent en toute confiance. Pour publier') }} <strong>{{ $name }}</strong>{{ $tr(', we still need:', ', il nous manque encore :') }}</p>
                 <div class="details-box">
                     @foreach($missing as $item)
                         <div style="font-size:14px;padding:4px 0;">• {{ $item }}</div>

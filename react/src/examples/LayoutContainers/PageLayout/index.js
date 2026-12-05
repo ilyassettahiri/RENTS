@@ -21,8 +21,8 @@ function PageLayout() {
   const fr = i18n?.language?.startsWith("fr");
   const points = [
     { icon: "solar:users-group-rounded-bold", label: t("Bookings from international travellers") },
-    { icon: "solar:tag-price-bold", label: t("No commission on your rentals") },
-    { icon: "solar:hand-money-bold", label: t("Customers pay you directly at pickup") },
+    { icon: "solar:tag-price-bold", label: t("No commission on your bookings") },
+    { icon: "solar:hand-money-bold", label: t("Customers pay you directly, at pickup or on site") },
     { icon: "solar:verified-check-bold", label: t("Your store page with the Verified company badge") },
   ];
 
@@ -52,10 +52,10 @@ function PageLayout() {
       >
         <Box sx={{ maxWidth: 460 }}>
           <Typography component="p" sx={{ color: "#fff", fontWeight: 800, fontSize: { md: 30, lg: 36 }, lineHeight: 1.2, mb: 1.5 }}>
-            {t("Grow your rental business with RENTS.ma")}
+            {t("Grow your business with RENTS.ma")}
           </Typography>
           <Typography sx={{ color: "#aab2bd", lineHeight: 1.7, mb: 4, fontSize: 15 }}>
-            {t("The marketplace for registered rental companies in Morocco.")}
+            {t("The marketplace for registered companies in Morocco: rentals, activities and tours.")}
           </Typography>
           <Stack spacing={1.75}>
             {points.map((p) => (

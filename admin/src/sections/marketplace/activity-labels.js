@@ -10,6 +10,7 @@ const FIELD = {
 export const DOC_LABEL = {
   rc: 'Commercial register extract', ice: 'ICE certificate', tp: 'Taxe professionnelle', manager_id: "Manager's ID",
   transport_authorization: 'Car rental authorization', insurance: 'Insurance certificate',
+  liability_insurance: 'Civil liability insurance',
 };
 
 // Reasons a traveller can give when reporting a problem (POST reports)

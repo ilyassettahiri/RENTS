@@ -219,7 +219,7 @@ function Login() {
             {role && role !== "seller" && (
               <Box mt={2}>
                 <SoftTypography variant="body2" color="error" fontWeight="medium" textAlign="center" mb={2}>
-                  {t("This account is not a seller account yet. Become a seller to rent out on rents.ma.")}
+                  {t("This account is not a seller account yet. Become a seller to list your offers on rents.ma.")}
                 </SoftTypography>
                 <SoftButton
                   sx={{ py: 1.75 }}

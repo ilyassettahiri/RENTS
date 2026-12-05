@@ -30,7 +30,7 @@ const TEXT = {
       { icon: 'solar:hand-money-bold', label: 'Nothing to pay online: pay at pickup' },
       { icon: 'solar:calendar-mark-bold', label: 'Free cancellation up to 24 hours before pickup' },
     ],
-    partner: 'Rental company?',
+    partner: 'Rental or activity company?',
     partnerLink: 'Go to the partner space',
   },
   fr: {
@@ -41,7 +41,7 @@ const TEXT = {
       { icon: 'solar:hand-money-bold', label: 'Rien à payer en ligne : paiement à la prise en charge' },
       { icon: 'solar:calendar-mark-bold', label: "Annulation gratuite jusqu'à 24 heures avant" },
     ],
-    partner: 'Société de location ?',
+    partner: "Société de location ou d'activités ?",
     partnerLink: "Accéder à l'espace partenaire",
   },
 };

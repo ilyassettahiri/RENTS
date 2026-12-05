@@ -315,7 +315,7 @@ function StoreVerification() {
             <SoftBadge variant="contained" size="xs" container color={state.color} badgeContent={t(state.label)} />
           </SoftBox>
           <SoftTypography variant="button" color="text" fontWeight="regular" display="block">
-            {t("RENTS.ma only works with registered rental companies, so travellers can book with confidence. Enter your company details and upload your documents: we check them, then approve your store. Your documents are private: only you and the rents.ma team can see them.")}
+            {t("RENTS.ma only works with registered companies, so travellers can book with confidence. Enter your company details and upload your documents: we check them, then approve your store. Your documents are private: only you and the rents.ma team can see them.")}
           </SoftTypography>
 
           {/* Where the application stands, in 3 steps */}

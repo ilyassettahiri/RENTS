@@ -141,7 +141,7 @@ function Register() {
               {t("Create your seller account")}
             </SoftTypography>
             <SoftTypography variant="button" color="text" fontWeight="regular" display="block">
-              {t("Rent out your vehicles and activities on rents.ma.")}
+              {t("List your rentals and activities on rents.ma.")}
             </SoftTypography>
           </SoftBox>
 

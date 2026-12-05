@@ -22,6 +22,8 @@ class StoreVerification
         'manager_id' => ['required' => true, 'en' => "Manager's ID card or passport", 'fr' => "CIN ou passeport du gérant"],
         'transport_authorization' => ['required' => false, 'en' => 'Car rental authorization (Ministry of Transport)', 'fr' => "Autorisation de location de voitures (ministère du Transport)"],
         'insurance' => ['required' => false, 'en' => 'Vehicle insurance certificate', 'fr' => "Attestation d'assurance des véhicules"],
+        // Activities, tours, services (partner terms, 2026-12-05): never required, like the two above
+        'liability_insurance' => ['required' => false, 'en' => 'Civil liability insurance certificate (activities, tours)', 'fr' => "Attestation d'assurance responsabilité civile (activités, excursions)"],
     ];
 
     /** Registered companies only (no auto-entrepreneurs or individuals). */
