@@ -137,7 +137,7 @@ class SearchTourController extends JsonApiController
                 $listingsData = $this->executeTourSearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $cacheKey = "search_tours_v4_guest_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v5_guest_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
                     $totalCount = 0;
@@ -181,7 +181,7 @@ class SearchTourController extends JsonApiController
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
                 $safeCity = strtolower($city);
-                $cacheKey = "search_tours_v4_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v5_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
                     $totalCount = 0;

@@ -97,7 +97,12 @@ export function perFr(per = 'day', category = '') {
   if (String(per).toLowerCase() === 'trip' && ['airport-taxis', 'transportation'].includes(category)) {
     return 'trajet';
   }
-  const units = { day: 'jour', night: 'nuit', week: 'semaine', month: 'mois', hour: 'heure', person: 'personne', tour: 'visite', trip: 'sortie' };
+  // Same words as the site's cards (see unitKey): "visite" only for guided tours
+  const units = {
+    day: 'jour', 'half day': 'demi-journée', night: 'nuit', week: 'semaine', month: 'mois', year: 'année',
+    hour: 'heure', person: 'personne', meal: 'repas', excursion: 'excursion',
+    tour: category === 'tours' ? 'visite' : 'sortie', trip: 'sortie',
+  };
   return units[String(per).toLowerCase()] || 'jour';
 }
 

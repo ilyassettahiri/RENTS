@@ -401,5 +401,9 @@
   "showCompaniesNone": "No companies with these filters",
   "accountTabProfile": "My profile",
   "What to expect": "What to expect",
-  "Itinerary": "Itinerary"
+  "Itinerary": "Itinerary",
+  "TourOuting": "tour",
+  "Half Day": "half day",
+  "Meal": "meal",
+  "Excursion": "excursion"
 }

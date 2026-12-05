@@ -272,7 +272,7 @@ class SearchController extends JsonApiController
             $searchKeyword = trim((string) $request->query('searchKeyword', ''));
             $safeKeyword = $searchKeyword !== '' ? md5($searchKeyword) : 'all';
 
-            $cacheKey = "search_category_v4_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_category_v5_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
 
             // 1. Fetch base results out of cache
             $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page, $searchKeyword) {

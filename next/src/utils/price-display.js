@@ -59,8 +59,14 @@ export function isPerBooking(per = '') {
 const TRANSFER_CATEGORIES = ['airport-taxis', 'transportation'];
 
 export function unitKey(per = 'Day', category = '') {
-  if (String(per).trim().toLowerCase() === 'trip' && TRANSFER_CATEGORIES.includes(category)) {
+  const unit = String(per).trim().toLowerCase();
+  if (unit === 'trip' && TRANSFER_CATEGORIES.includes(category)) {
     return 'Transfer';
+  }
+  // "Tour" is "visite" in French, right for guided tours but not for a balloon flight or a
+  // sandboarding trip ("2000 MAD / visite"): other categories read "/ sortie" ("/ tour" in English).
+  if (unit === 'tour' && category !== 'tours') {
+    return 'TourOuting';
   }
   return per || 'Day';
 }

@@ -1343,5 +1343,9 @@
   "Departure date": "Date de départ",
   "Return": "Retour",
   "Arrival": "Arrivée",
-  "Departure": "Départ"
+  "Departure": "Départ",
+  "TourOuting": "sortie",
+  "Half Day": "demi-journée",
+  "Meal": "repas",
+  "Excursion": "excursion"
 }

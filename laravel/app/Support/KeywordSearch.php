@@ -16,12 +16,22 @@ use Illuminate\Database\Eloquent\Builder;
  *    description), in any order;
  *  - a word also matches its English / French equivalent (voiture <-> car) and its singular.
  * The database collation ignores accents, so "velo" also matches "vélo".
+ *
+ * Listings whose title or category matches every word come first ("voiture" lists the cars before
+ * scooters whose description says "no need for a car").
  */
 class KeywordSearch
 {
     private const COLUMNS = ['title', 'description', 'category', 'city', 'meta_description'];
 
     private const MAX_WORDS = 6;
+
+    // Matched as whole words (plural allowed): "car" was found in "carrying", "care", "scar",
+    // "auto" in "automatic", so a car search also listed many scooters.
+    private const WHOLE_WORDS = ['car', 'auto'];
+
+    // Columns that say what the listing is, for the ranking
+    private const MAIN_COLUMNS = ['title', 'category'];
 
     private const STOP_WORDS = [
         // French
@@ -106,20 +116,56 @@ class KeywordSearch
         return $groups;
     }
 
-    /** Adds the keyword conditions to a listings query (nothing for an empty keyword). */
+    /**
+     * Adds the keyword conditions to a listings query (nothing for an empty keyword), and orders
+     * the listings whose title or category matches every word first. Call it before the query's
+     * own ordering (saves, newest), which then applies within each of the two sets.
+     */
     public static function apply(Builder $query, ?string $keyword): Builder
     {
-        foreach (self::groups($keyword) as $forms) {
+        $groups = self::groups($keyword);
+        if (! $groups) {
+            return $query;
+        }
+
+        foreach ($groups as $forms) {
             $query->where(function ($q) use ($forms) {
                 foreach ($forms as $form) {
-                    $like = '%' . addcslashes($form, '%_\\') . '%';
+                    [$operator, $value] = self::condition($form);
                     foreach (self::COLUMNS as $column) {
-                        $q->orWhere('listings.' . $column, 'like', $like);
+                        $q->orWhere('listings.' . $column, $operator, $value);
                     }
                 }
             });
         }
 
+        // CASE WHEN (title/category match group 1) AND (... group 2) THEN 0 ELSE 1 END
+        $all = [];
+        $bindings = [];
+        foreach ($groups as $forms) {
+            $any = [];
+            foreach ($forms as $form) {
+                [$operator, $value] = self::condition($form);
+                foreach (self::MAIN_COLUMNS as $column) {
+                    $any[] = 'listings.' . $column . ' ' . strtoupper($operator) . ' ?';
+                    $bindings[] = $value;
+                }
+            }
+            $all[] = '(' . implode(' OR ', $any) . ')';
+        }
+        $query->orderByRaw('CASE WHEN ' . implode(' AND ', $all) . ' THEN 0 ELSE 1 END', $bindings);
+
         return $query;
+    }
+
+    /** @return array{0: string, 1: string} operator and value for one form of a word */
+    private static function condition(string $form): array
+    {
+        if (in_array($form, self::WHOLE_WORDS, true)) {
+            // Letters only (see WHOLE_WORDS), nothing to escape
+            return ['regexp', '\\b' . $form . 's?\\b'];
+        }
+
+        return ['like', '%' . addcslashes($form, '%_\\') . '%'];
     }
 }

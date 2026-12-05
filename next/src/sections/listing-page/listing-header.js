@@ -29,6 +29,7 @@ import useAuthDialog from 'src/hooks/use-authdialog';
 
 import { trackEvent } from 'src/utils/analytics';
 import { fShortenNumber } from 'src/utils/format-number';
+import { unitKey, formatMad, priceUnit } from 'src/utils/price-display';
 import { capitalizeFirstLetter } from 'src/utils/format-time';
 import { waLink, hasPhone, chosenListingDates } from 'src/utils/whatsapp';
 
@@ -87,6 +88,9 @@ export default function ListingHeader({ tour, seller }) {
     is_favorited,
     saves,
     id,
+    price,
+    per,
+    currency,
   } = attributes;
 
   const {
@@ -416,12 +420,22 @@ export default function ListingHeader({ tour, seller }) {
             sx={{
               display: { xs: bookingFormInView ? 'none' : 'inline-flex', md: 'none' },
               flex: 1,
+              minWidth: 0, // a long price is cut with "…" instead of pushing WhatsApp off screen
               bgcolor: 'primary.main',
               color: '#FFFFFF',
               '&:hover': { bgcolor: 'primary.dark' },
             }}
           >
-            <Typography variant="button">{t('Book')}</Typography>
+            {/* With the price under it: on phones the price is in the booking box far down the
+                page, so it was not seen before scrolling */}
+            <Stack alignItems="center" sx={{ lineHeight: 1.2, minWidth: 0, maxWidth: 1 }}>
+              <Typography variant="button" sx={{ lineHeight: 1.3 }}>{t('Book')}</Typography>
+              {Number(price) > 0 && (
+                <Typography variant="caption" sx={{ lineHeight: 1.2, opacity: 0.9, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 1 }}>
+                  {`${formatMad(price, currentLang.value, currency)} / ${priceUnit(t(unitKey(per, category)))}`}
+                </Typography>
+              )}
+            </Stack>
           </StyledActionButton>
 
           {/* Call Button */}
@@ -545,6 +559,9 @@ ListingHeader.propTypes = {
       city: PropTypes.string.isRequired,
       is_favorited: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
       saves: PropTypes.number,
+      price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      per: PropTypes.string,
+      currency: PropTypes.string,
       created_at: PropTypes.string.isRequired,
       average_rating: PropTypes.number.isRequired,
       total_reviews: PropTypes.number.isRequired,
