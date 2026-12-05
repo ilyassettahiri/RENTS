@@ -137,7 +137,7 @@ class SearchTourController extends JsonApiController
                 $listingsData = $this->executeTourSearchQuery($searchKeyword, null, $page, $perPage, $favoriteIds, $totalCount);
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
-                $cacheKey = "search_tours_v3_guest_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v4_guest_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $page, $perPage) {
                     $totalCount = 0;
@@ -181,7 +181,7 @@ class SearchTourController extends JsonApiController
             } else {
                 $safeKeyword = $searchKeyword ? md5($searchKeyword) : 'all';
                 $safeCity = strtolower($city);
-                $cacheKey = "search_tours_v3_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
+                $cacheKey = "search_tours_v4_guest_city_{$safeCity}_kw_{$safeKeyword}_page_{$page}";
 
                 $cachedResult = Cache::remember($cacheKey, 300, function () use ($searchKeyword, $city, $page, $perPage) {
                     $totalCount = 0;
@@ -221,12 +221,8 @@ class SearchTourController extends JsonApiController
                 $query->where('city', $city);
             }
 
-            if (!empty($searchKeyword)) {
-                $query->where(function ($q) use ($searchKeyword) {
-                    $q->where('title', 'like', '%' . $searchKeyword . '%')
-                    ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                });
-            }
+            // Word by word, French <-> English (App\Support\KeywordSearch)
+            \App\Support\KeywordSearch::apply($query, $searchKeyword);
 
             // Most saved by verified travellers first (App\Support\Popularity), then the newest
 

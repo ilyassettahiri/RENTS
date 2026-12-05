@@ -258,7 +258,14 @@ function PhotoItem({ photo,  id , alttext, params }) {
         src={photo}
         ratio={{ xs: '4/6', md: '4/3' }}
         onClick={handleImageClick}
-        sx={{ borderRadius: { xs: 0, md: 2 }, cursor: 'pointer' }}
+        sx={{
+          borderRadius: { xs: 0, md: 2 },
+          cursor: 'pointer',
+          // Phones: the 2:3 photo was 1.5x the screen width (580px on a 390px phone), so the
+          // title sat under the booking bar and the price was off screen. At most 56% of the
+          // screen height now; the full photo opens on tap.
+          paddingTop: { xs: 'min(150%, 56vh)', md: 'calc(100% / 4 * 3)' },
+        }}
       />
 
       <Lightbox

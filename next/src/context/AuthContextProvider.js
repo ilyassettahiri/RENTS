@@ -11,7 +11,8 @@ import AuthService from "src/services/auth-service";
 import CrudService from "src/services/cruds-service";
 
 // Plural-to-singular map for SEO slugs
-const seoCategoryMap = {
+// Exported: the banner category row builds its links with it (same address as handleCategoryClick)
+export const seoCategoryMap = {
   cars:              'car',
   villas:            'villa',
   apartments:        'apartment',

@@ -175,11 +175,13 @@ export default function ListingView({ params, listingData: serverData}) {
                         tour={listingData.data}
                         seller={memoizedListingData.seller}
                       />
-                      <Divider sx={{ borderStyle: 'dashed', my: 7 }} />
+                      {/* Phones: less space (divider 56 px each side + 80 px above the booking box
+                          left a ~190 px blank gap before the price) */}
+                      <Divider sx={{ borderStyle: 'dashed', my: { xs: 3, md: 7 } }} />
                     </Box>
 
                     {/* Desktop: the booking box stays in view while the guest reads the page */}
-                    <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', my: { xs: 10, md: 0 }, scrollMarginTop: 80, position: { md: 'sticky' }, top: { md: 96 } }}>
+                    <Box id="booking-form" sx={{ gridArea: 'form', minWidth: 0, alignSelf: 'start', mt: { xs: 1, md: 0 }, mb: { xs: 6, md: 0 }, scrollMarginTop: 80, position: { md: 'sticky' }, top: { md: 96 } }}>
                       <ListingForm tour={listingData.data} />
                       {listingData?.data?.id && (
                         <Box sx={{ mt: 1, textAlign: 'center' }}>

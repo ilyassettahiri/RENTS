@@ -163,13 +163,10 @@ class SearchController extends JsonApiController
             } else {
                 $searchKeyword = $request->input('searchKeyword');
 
+                // Word by word, French <-> English (App\Support\KeywordSearch)
+                \App\Support\KeywordSearch::apply($query, $searchKeyword);
                 if ($request->has('searchLocation') && $request->input('searchLocation') !== '' && $request->input('searchLocation') !== 'null') {
-                    $query->where(function($q) use ($searchKeyword, $request) {
-                        $q->where('title', 'like', '%' . $searchKeyword . '%')
-                        ->where('city', 'like', '%' . $request->input('searchLocation') . '%');
-                    });
-                } else {
-                    $query->where('title', 'like', '%' . $searchKeyword . '%');
+                    $query->where('city', 'like', '%' . $request->input('searchLocation') . '%');
                 }
             }
 
@@ -222,20 +219,12 @@ class SearchController extends JsonApiController
             $query = Listing::with(['user.onlinestore', 'review', 'listingsimg']);
 
             if (strtolower($city) === 'morocco') {
-                if ($searchKeyword) {
-                    $query->where(function ($q) use ($searchKeyword) {
-                        $q->where('title', 'like', '%' . $searchKeyword . '%')
-                        ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                    });
-                }
+                // Word by word, French <-> English (App\Support\KeywordSearch)
+                \App\Support\KeywordSearch::apply($query, $searchKeyword);
             } else {
                 $query->where('city', $city);
-                if ($searchKeyword) {
-                    $query->where(function ($q) use ($searchKeyword) {
-                        $q->where('title', 'like', '%' . $searchKeyword . '%')
-                        ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                    });
-                }
+                // Word by word, French <-> English (App\Support\KeywordSearch)
+                \App\Support\KeywordSearch::apply($query, $searchKeyword);
             }
 
             // Filter out internal non-rental structural areas
@@ -283,7 +272,7 @@ class SearchController extends JsonApiController
             $searchKeyword = trim((string) $request->query('searchKeyword', ''));
             $safeKeyword = $searchKeyword !== '' ? md5($searchKeyword) : 'all';
 
-            $cacheKey = "search_category_v3_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
+            $cacheKey = "search_category_v4_{$city}_{$category}_kw_{$safeKeyword}_page_{$page}";
 
             // 1. Fetch base results out of cache
             $cachedPayload = Cache::remember($cacheKey, 60, function () use ($city, $category, $perPage, $page, $searchKeyword) {
@@ -294,12 +283,8 @@ class SearchController extends JsonApiController
                     $query->where('city', 'like', '%' . $city . '%');
                 }
 
-                if ($searchKeyword !== '') {
-                    $query->where(function ($q) use ($searchKeyword) {
-                        $q->where('title', 'like', '%' . $searchKeyword . '%')
-                          ->orWhere('description', 'like', '%' . $searchKeyword . '%');
-                    });
-                }
+                // Word by word, French <-> English (App\Support\KeywordSearch)
+                \App\Support\KeywordSearch::apply($query, $searchKeyword);
 
                 // Most saved by verified travellers first (App\Support\Popularity), then the newest. The
                 // site's "Most saved" sort (the default) is this order; other sorts load every page.

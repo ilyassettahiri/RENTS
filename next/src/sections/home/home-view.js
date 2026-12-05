@@ -361,9 +361,11 @@ export default function HomeView({ homeData, heroTitle, heroSubtitle, listedCate
         <Stack spacing={{ xs: 7, md: 10 }} sx={{ pt: { xs: 4, md: 6 } }}>
           <HomeStats stats={sections?.stats} />
 
-          <HomeIntro />
-
+          {/* Categories first: on phones the intro text and its four promises came before them,
+              about two screens of reading before "What are you looking for?" */}
           <HomeCategories listed={listedCategories?.all} />
+
+          <HomeIntro />
 
           {/* The visitor's recently viewed listings (their browser only) */}
           <RecentlyViewed />

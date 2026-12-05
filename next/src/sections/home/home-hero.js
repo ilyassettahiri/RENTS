@@ -1,7 +1,8 @@
 'use client';
 
 import {useState, useContext } from 'react';
-import { AuthContext } from 'src/context/AuthContextProvider';
+import { usePathname } from 'next/navigation';
+import { AuthContext, seoCategoryMap } from 'src/context/AuthContextProvider';
 import { useTranslation } from 'react-i18next';
 
 import dynamic from 'next/dynamic';
@@ -73,6 +74,12 @@ export default function HomeHero({ tours, categoryy, city = 'morocco', title, su
   });
 
 
+
+  // Same address handleCategoryClick opens, so the phone row can be real links
+  const pathname = usePathname();
+  const localePrefix = pathname?.match(/^\/(en|fr)(\/|$)/)?.[1];
+  const categoryHref = (category) =>
+    `/${localePrefix || 'en'}/${(city || 'morocco').toLowerCase()}/${seoCategoryMap[category] || category}-rentals`;
 
   const handleThumbnailClick = (index, category) => {
 
@@ -212,14 +219,23 @@ export default function HomeHero({ tours, categoryy, city = 'morocco', title, su
                   },
                 }}
               >
+                {/* Links (they were plain boxes): long-press / new tab and keyboard work, and search
+                    engines see them. A normal tap still goes through handleThumbnailClick. */}
                 {reorderedTours.map((tour, index) => (
                   <Box
                     key={tour.id}
+                    component="a"
+                    href={categoryHref(tour.value)}
                     sx={{
                       display: 'inline-block',
-
+                      color: 'inherit',
+                      textDecoration: 'none',
                     }}
-                    onClick={() => handleThumbnailClick(index, tour.value)}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      handleThumbnailClick(index, tour.value);
+                    }}
                   >
                     <ThumbnailItem
                       tour={tour}
