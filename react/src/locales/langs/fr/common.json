@@ -2101,5 +2101,18 @@
   "Verification link sent!": "Lien de vérification envoyé !",
   "You already have receipts waiting: rents.ma is checking them.": "Vous avez déjà des reçus en attente : rents.ma les vérifie.",
   "You have no store yet.": "Vous n'avez pas encore de boutique.",
-  "Your application is not complete yet.": "Votre demande n'est pas encore complète."
+  "Your application is not complete yet.": "Votre demande n'est pas encore complète.",
+  "Started": "Commencée",
+  "Mark this booking as completed?": "Marquer cette réservation comme terminée ?",
+  "The booking is marked as completed and the customer is asked for a review.": "La réservation est marquée comme terminée et le client reçoit une demande d'avis.",
+  "Yes, completed": "Oui, terminée",
+  "Ended": "Terminée",
+  "Booking slip": "Fiche de réservation",
+  "Print booking slip": "Imprimer la fiche de réservation",
+  "Allow pop-ups for this site to print the booking slip.": "Autorisez les fenêtres pop-up pour ce site afin d'imprimer la fiche de réservation.",
+  "Cash on site": "Espèces sur place",
+  "On the day": "Le jour J",
+  "Notes": "Remarques",
+  "Provider signature": "Signature du prestataire",
+  "Booking reminder": "Rappel de réservation"
 }

@@ -37,6 +37,7 @@ import { formatMAD } from "admin/listing/all/product-price-sample";
 import HttpService from "services/http.service";
 import printRentalSlip from "utils/print-rental-slip";
 import { hasBookingTime } from "utils/booking-time";
+import { startsOnSite } from "utils/booking-kind";
 
 function DetailReservation() {
   const { t, i18n } = useTranslation();
@@ -167,6 +168,16 @@ function DetailReservation() {
       keep: "Not yet",
     },
   };
+  // Activities, tours and services: nothing to return (they also complete by themselves the day after)
+  const onSite = startsOnSite(attributes?.category);
+  if (onSite) {
+    CONFIRM_TEXT.completed = {
+      title: "Mark this booking as completed?",
+      content: "The booking is marked as completed and the customer is asked for a review.",
+      button: "Yes, completed",
+      keep: "Not yet",
+    };
+  }
   const confirm = pendingStatus ? CONFIRM_TEXT[pendingStatus] : null;
 
   const getStatusColor = (status) => {
@@ -207,6 +218,7 @@ function DetailReservation() {
           status={localStatus || attributes.status}
           onChangeStatus={handleStatusChange}
           onEdit={handleOpenDialog}
+          onSite={onSite}
           onBookAgain={() =>
             navigate("/reservation/create-reservation", {
               state: {
@@ -237,11 +249,11 @@ function DetailReservation() {
             size="small"
             startIcon={<Icon>print</Icon>}
             onClick={() => {
-              const ok = printRentalSlip({ id: remoteData.id, attributes, store, t, language: i18n.language });
-              if (!ok) toast.error(t("Allow pop-ups for this site to print the rental slip."));
+              const ok = printRentalSlip({ id: remoteData.id, attributes, store, t, language: i18n.language, onSite });
+              if (!ok) toast.error(t(onSite ? "Allow pop-ups for this site to print the booking slip." : "Allow pop-ups for this site to print the rental slip."));
             }}
           >
-            {t("Print rental slip")}
+            {t(onSite ? "Print booking slip" : "Print rental slip")}
           </SoftButton>
         </SoftBox>
       </SoftBox>
@@ -252,7 +264,7 @@ function DetailReservation() {
           <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }} >
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
-                {t('Check-In')}
+                {t(onSite ? 'Start' : 'Check-In')}
               </SoftTypography>
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {attributes.reservationstart ? format(new Date(attributes.reservationstart), 'EEE d MMM yyyy') : '-'}
@@ -266,7 +278,7 @@ function DetailReservation() {
           <Grid item xs={6} sm={3}>
             <SoftBox textAlign={{ xs: 'left', sm: 'center' }}>
               <SoftTypography variant="caption" color="text" textTransform="uppercase" fontWeight="bold" >
-                {t('Check-Out')}
+                {t(onSite ? 'End' : 'Check-Out')}
               </SoftTypography>
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {attributes.reservationsend ? format(new Date(attributes.reservationsend), 'EEE d MMM yyyy') : '-'}

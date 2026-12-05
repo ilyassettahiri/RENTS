@@ -1,4 +1,5 @@
 import { withBookingTime } from "utils/booking-time";
+import { startsOnSite } from "utils/booking-kind";
 // Ready-made WhatsApp messages for a booking (confirmation, pickup / return reminders,
 // payment due, thank you), filled with the booking's details. Written in the customer's
 // language (French or English, chosen by the seller), not the dashboard's, so they are plain
@@ -33,8 +34,21 @@ export const TEMPLATE_LABELS = {
   late: "Late return",
 };
 
+// Activities, tours, excursions and services (utils/booking-kind): nothing is picked up or
+// returned, so no return / late-return messages and no ID-and-licence reminder.
+export function templateKeysFor(booking = {}) {
+  if (startsOnSite(booking.category)) return TEMPLATE_KEYS.filter((k) => k !== "return");
+  return booking.status === "overdue" ? ["late", ...TEMPLATE_KEYS] : TEMPLATE_KEYS;
+}
+
+export function templateLabel(key, booking = {}) {
+  if (key === "pickup" && startsOnSite(booking.category)) return "Booking reminder";
+  return TEMPLATE_LABELS[key];
+}
+
 export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = "en", listingUrl = "" }) {
   const fr = lang === "fr";
+  const onSite = startsOnSite(a.category);
   const name = (a.first_name || a.name || "").trim().split(" ")[0] || "";
   const hello = name ? (fr ? `Bonjour ${name},` : `Hello ${name},`) : fr ? "Bonjour," : "Hello,";
   const ref = `#RES-${a.id ?? ""}`;
@@ -49,9 +63,29 @@ export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = 
   const city = String(store.city || "").trim();
   const where = city && !addr.toLowerCase().includes(city.toLowerCase()) ? [addr, city].filter(Boolean).join(", ") : addr || city;
   const sign = store.name ? `\n\n${store.name}${store.phone ? ` · ${store.phone}` : ""}` : "";
-  const dueLine = due > 0 ? (fr ? `\nÀ payer au départ : ${money(due, lang)}` : `\nTo pay at pickup: ${money(due, lang)}`) : "";
+  const dueLine = due > 0 && onSite
+    ? (fr ? `\nÀ payer sur place : ${money(due, lang)}` : `\nTo pay on site: ${money(due, lang)}`)
+    : due > 0 ? (fr ? `\nÀ payer au départ : ${money(due, lang)}` : `\nTo pay at pickup: ${money(due, lang)}`) : "";
   const whereLine = where ? (fr ? `\nAdresse : ${where}` : `\nAddress: ${where}`) : "";
   const storeLink = store.url ? `https://rents.ma/${fr ? "fr" : "en"}/store/${store.url}` : "https://rents.ma";
+
+  // On-site wording: a start and an end, the customer comes as booked, no licence
+  const O = {
+    confirmation: fr
+      ? `${hello}\nVotre réservation ${ref} est confirmée ✅\n${a.title || "Votre réservation"}\nDébut : ${start}\nFin : ${end}${whereLine}${dueLine}\n\nMerci de vous présenter un peu avant l'heure prévue. À bientôt !${sign}`
+      : `${hello}\nYour booking ${ref} is confirmed ✅\n${a.title || "Your booking"}\nStart: ${start}\nEnd: ${end}${whereLine}${dueLine}\n\nPlease arrive a little before the start time. See you soon!${sign}`,
+    pickup: fr
+      ? `${hello}\nPetit rappel : votre réservation ${a.title ? `« ${a.title} » ` : ""}commence le ${start}.${whereLine}${dueLine}\n\nRépondez à ce message si vous avez un empêchement.${sign}`
+      : `${hello}\nA quick reminder: your booking${a.title ? ` "${a.title}"` : ""} starts on ${start}.${whereLine}${dueLine}\n\nReply to this message if anything changes.${sign}`,
+    thanks: listingUrl
+      ? fr
+        ? `${hello}\nMerci d'avoir réservé ${a.title ? `« ${a.title} » ` : ""}avec nous ! Nous espérons que vous avez passé un bon moment.\nSi vous avez apprécié, un petit avis sur rents.ma nous aiderait beaucoup : ${listingUrl}${sign}`
+        : `${hello}\nThank you for booking${a.title ? ` "${a.title}"` : ""} with us! We hope you had a great time.\nIf you did, a short review on rents.ma would help us a lot: ${listingUrl}${sign}`
+      : fr
+        ? `${hello}\nMerci d'avoir réservé ${a.title ? `« ${a.title} » ` : ""}avec nous ! Nous espérons que vous avez passé un bon moment.\nPour votre prochaine sortie : ${storeLink}${sign}`
+        : `${hello}\nThank you for booking${a.title ? ` "${a.title}"` : ""} with us! We hope you had a great time.\nFor your next outing: ${storeLink}${sign}`,
+  };
+  if (onSite && O[key]) return O[key];
 
   const T = {
     confirmation: fr

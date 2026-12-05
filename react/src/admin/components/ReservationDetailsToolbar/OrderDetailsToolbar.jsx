@@ -28,6 +28,7 @@ export function OrderDetailsToolbar({
   onChangeStatus,
   onEdit,
   onBookAgain,
+  onSite = false,
 }) {
   const { t } = useTranslation();
 
@@ -63,7 +64,8 @@ export function OrderDetailsToolbar({
       return (
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <SoftButton variant="gradient" color="success" onClick={() => onChangeStatus('picked_up')} sx={{ px: 3 }} startIcon={<KeyIcon />}>
-            {t('Picked up')}
+            {/* Activities, tours and services: nothing is picked up or returned */}
+            {t(onSite ? 'Started' : 'Picked up')}
           </SoftButton>
           {editButton}
           {cancelButton}
@@ -75,7 +77,7 @@ export function OrderDetailsToolbar({
       return (
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <SoftButton variant="gradient" color="info" onClick={() => onChangeStatus('completed')} sx={{ px: 3 }} startIcon={<AssignmentReturnIcon />}>
-            {t('Returned')}
+            {t(onSite ? 'Ended' : 'Returned')}
           </SoftButton>
           {editButton}
           {cancelButton}
@@ -150,6 +152,7 @@ export function OrderDetailsToolbar({
 }
 
 OrderDetailsToolbar.propTypes = {
+  onSite: PropTypes.bool,
   onEdit: PropTypes.func,
   onBookAgain: PropTypes.func,
   status: PropTypes.string.isRequired,

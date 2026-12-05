@@ -258,9 +258,19 @@ class ReservationController extends JsonApiController
         [$tFrom, $tTo] = $range($todayStart);
         [$mFrom, $mTo] = $range($todayStart->copy()->addDay());
 
-        $pickups = $base()->whereIn('status', ['pending', 'upcoming', 'starting_today', 'active'])
+        // Activities, tours and services happen on one day and have nothing to return: they are
+        // listed as starting today all day (the hourly job sets same-day bookings to "ending_today",
+        // which dropped them from the pickups), and never as returns.
+        $onSite = \App\Support\BookingKind::ON_SITE_CATEGORIES;
+        $pickups = $base()
+            ->where(function ($q) use ($onSite) {
+                $q->whereIn('status', ['pending', 'upcoming', 'starting_today', 'active'])
+                  ->orWhere(fn ($q2) => $q2->where('status', 'ending_today')
+                      ->whereHas('listing', fn ($l) => $l->whereIn('category', $onSite)));
+            })
             ->whereBetween('reservationstart', [$tFrom, $tTo])->orderBy('reservationstart')->limit(30)->get()->map($row);
         $returns = $base()->whereIn('status', ['active', 'ending_today', 'overdue'])
+            ->whereDoesntHave('listing', fn ($l) => $l->whereIn('category', $onSite))
             ->whereBetween('reservationsend', [$tFrom, $tTo])->orderBy('reservationsend')->limit(30)->get()->map($row);
         // Not returned: the return date has passed and the seller has not tapped "Complete" yet
         $overdue = $base()->where('status', 'overdue')

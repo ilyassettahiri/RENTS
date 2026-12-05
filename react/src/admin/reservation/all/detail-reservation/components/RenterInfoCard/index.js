@@ -7,8 +7,8 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import ListSubheader from "@mui/material/ListSubheader";
 import {
-  TEMPLATE_KEYS,
-  TEMPLATE_LABELS,
+  templateKeysFor,
+  templateLabel,
   buildWhatsappMessage,
   guessCustomerLanguage,
 } from "utils/whatsapp-templates";
@@ -131,9 +131,9 @@ function RenterInfoCard({ renter, booking = null, store = {} }) {
                 </button>
               ))}
             </ListSubheader>
-            {(booking.status === "overdue" ? ["late", ...TEMPLATE_KEYS] : TEMPLATE_KEYS).map((k) => (
+            {templateKeysFor(booking).map((k) => (
               <MenuItem key={k} onClick={() => openWhatsapp(buildWhatsappMessage(k, { booking, store, lang: waLang, listingUrl: reviewUrlFor(waLang) }))}>
-                {t(TEMPLATE_LABELS[k])}
+                {t(templateLabel(k, booking))}
               </MenuItem>
             ))}
             <MenuItem onClick={() => openWhatsapp(waText)}>{t("Short message")}</MenuItem>

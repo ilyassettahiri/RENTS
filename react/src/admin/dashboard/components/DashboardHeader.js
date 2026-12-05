@@ -77,7 +77,9 @@ export default function DashboardHeader() {
   const pickups = d?.pickups_today?.length || 0;
   const returns = d?.returns_today?.length || 0;
   const overdue = d?.overdue?.length || 0;
-  const toCollect = [...(d?.pickups_today || []), ...(d?.returns_today || [])].reduce((s, r) => s + (Number(r.due) || 0), 0);
+  // A booking that starts and ends today is in both lists: count its amount once
+  const todayById = new Map([...(d?.pickups_today || []), ...(d?.returns_today || [])].map((r) => [r.id, r]));
+  const toCollect = [...todayById.values()].reduce((s, r) => s + (Number(r.due) || 0), 0);
 
   return (
     <SoftBox display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="flex-end" gap={2}>

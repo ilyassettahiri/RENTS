@@ -13,7 +13,9 @@ const esc = (v) =>
 
 const money = (n, locale) => `${(Number(n) || 0).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MAD`;
 
-export default function printRentalSlip({ id, attributes: a = {}, store = {}, t, language }) {
+// onSite: activities, tours, excursions and services (utils/booking-kind). Nothing is handed over, so
+// the slip has no vehicle lines (licence, plate, fuel / km, condition, deposit).
+export default function printRentalSlip({ id, attributes: a = {}, store = {}, t, language, onSite = false }) {
   const locale = language === "fr" ? "fr-FR" : "en-GB";
   const when = (iso) =>
     iso ? new Date(iso).toLocaleString(locale, withBookingTime(iso, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })) : "—";
@@ -24,7 +26,7 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   const paid = Math.min(Number(a.total_paid) || 0, total);
   const due = Math.max(0, total - paid);
   const customer = a.name || `${a.first_name || ""} ${a.last_name || ""}`.trim();
-  const payment = { ondelivery: t("Cash at pickup"), bank_transfer: t("Bank transfer"), creditcard: t("Card"), cmi: t("Card") }[a.payment_method] || a.payment_method || "—";
+  const payment = { ondelivery: t(onSite ? "Cash on site" : "Cash at pickup"), bank_transfer: t("Bank transfer"), creditcard: t("Card"), cmi: t("Card") }[a.payment_method] || a.payment_method || "—";
   const storeLine = [store.address, store.city].filter(Boolean).join(", ");
 
   const row = (label, value) => `<tr><th>${esc(label)}</th><td>${esc(value)}</td></tr>`;
@@ -33,7 +35,7 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
 
   const html = `<!doctype html>
 <html lang="${language === "fr" ? "fr" : "en"}"><head><meta charset="utf-8">
-<title>${esc(t("Rental slip"))} #RES-${esc(id)}</title>
+<title>${esc(t(onSite ? "Booking slip" : "Rental slip"))} #RES-${esc(id)}</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; margin: 0; padding: 32px; font-size: 13px; }
@@ -62,7 +64,7 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
     ${store.patente_number ? `<div class="muted">${esc(t("Patente"))}: ${esc(store.patente_number)}</div>` : ""}
   </div>
   <div style="text-align:right">
-    <div style="font-size:16px;font-weight:700">${esc(t("Rental slip"))}</div>
+    <div style="font-size:16px;font-weight:700">${esc(t(onSite ? "Booking slip" : "Rental slip"))}</div>
     <div>#RES-${esc(id)}</div>
     <div class="muted">${esc(new Date().toLocaleDateString(locale))}</div>
   </div>
@@ -77,11 +79,11 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   ${[a.address, a.city, a.country].filter(Boolean).length ? row(t("Address"), [a.address, a.city, a.country].filter(Boolean).join(", ")) : ""}
 </table>
 
-<h2>${esc(t("Rental"))}</h2>
+<h2>${esc(t(onSite ? "Booking" : "Rental"))}</h2>
 <table>
-  ${row(t("Vehicle / listing"), a.title || "—")}
-  ${row(t("Pickup"), when(a.reservationstart))}
-  ${row(t("Return"), when(a.reservationsend))}
+  ${row(t(onSite ? "Listing" : "Vehicle / listing"), a.title || "—")}
+  ${row(t(onSite ? "Start" : "Pickup"), when(a.reservationstart))}
+  ${row(t(onSite ? "End" : "Return"), when(a.reservationsend))}
   ${days ? row(t("Duration"), `${days} ${days === 1 ? t("day") : t("days")}`) : ""}
 </table>
 
@@ -91,23 +93,23 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   <tr class="money"><th>${esc(t("Already paid"))}</th><td>${esc(money(paid, locale))}</td></tr>
   <tr class="due"><th>${esc(t("Still to pay"))}</th><td>${esc(money(due, locale))}</td></tr>
   ${row(t("Payment method"), payment)}
-  ${blank(t("Deposit"))}
+  ${onSite ? "" : blank(t("Deposit"))}
 </table>
 
-<h2>${esc(t("At handover"))}</h2>
+<h2>${esc(t(onSite ? "On the day" : "At handover"))}</h2>
 <table>
   ${blank(t("ID / passport no."))}
-  ${blank(t("Driving licence no."))}
+  ${onSite ? "" : `${blank(t("Driving licence no."))}
   ${blank(t("Plate / serial no."))}
   ${blank(t("Fuel and km at pickup"))}
-  ${blank(t("Fuel and km at return"))}
+  ${blank(t("Fuel and km at return"))}`}
 </table>
-<div class="muted" style="margin-top:10px">${esc(t("Condition of the vehicle (scratches, damage)"))}</div>
+<div class="muted" style="margin-top:10px">${esc(t(onSite ? "Notes" : "Condition of the vehicle (scratches, damage)"))}</div>
 <div class="notes"></div>
 
 <div class="sign">
   <div>${esc(t("Customer signature"))}</div>
-  <div>${esc(t("Seller signature"))}</div>
+  <div>${esc(t(onSite ? "Provider signature" : "Seller signature"))}</div>
 </div>
 <div class="foot">${esc(t("Booked via RENTS.ma"))} · #RES-${esc(id)}</div>
 <script>window.onload = function () { window.print(); };</script>
