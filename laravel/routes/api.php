@@ -187,6 +187,8 @@ Route::prefix('v2')->group(function () {
     Route::post('review-invite/{id}', [\App\Http\Controllers\Api\V2\Front\ReviewInviteC\ReviewInviteController::class, 'store'])->whereNumber('id')->middleware('throttle:10,1');
     // Public: "Report a problem" about a company or listing (guests and accounts; RateLimiter 'report')
     Route::post('reports', [\App\Http\Controllers\Api\V2\Front\ReportC\ReportController::class, 'store'])->middleware('throttle:report');
+    // Public: uptime check for an outside monitor (database + scheduler and queue heartbeats; 503 when one fails)
+    Route::get('health', \App\Http\Controllers\Api\V2\HealthController::class);
 
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('/login', LoginController::class)->name('login');

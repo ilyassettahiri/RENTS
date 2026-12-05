@@ -7,7 +7,7 @@ import TermconditionView from 'src/sections/termcondition/termcondition-view';
 const PAGE_URL = 'https://rents.ma/terms-of-service';
 const TITLE = 'Terms of Service | RENTS.ma';
 const DESCRIPTION =
-  'The terms for using RENTS.ma: bookings, payments, cancellations, deposits and the responsibilities of renters and partners.';
+  'The terms for using RENTS.ma: bookings, payments, cancellations, deposits and the responsibilities of customers and partners.';
 
 export const metadata = {
   title: TITLE,

@@ -194,7 +194,7 @@
             <div class="section">{{ $tr('Database backup', 'Sauvegarde de la base de données') }}</div>
             @if($bk['status'] === 'ok')
                 <div class="item">{{ $tr('Last copy off the server:', 'Dernière copie hors du serveur :') }} {{ $utcTime($bk['last_copy_at']) }}
-                    <span class="muted">· {{ \App\Support\OffsiteBackup::humanSize($bk['size'], $fr) }}@if($bk['copies']) · {{ $bk['copies'] }} {{ $tr('copies kept', 'copies conservées') }}@endif</span></div>
+                    <span class="muted">· {{ \App\Support\OffsiteBackup::humanSize($bk['size'], $fr) }}@if($bk['copies']) · {{ $bk['copies'] }} {{ $bk['copies'] === 1 ? $tr('copy kept', 'copie conservée') : $tr('copies kept', 'copies conservées') }}@endif</span></div>
             @elseif($bk['status'] === 'missing')
                 <div class="item" style="color:#b91c1c;font-weight:600;">{{ $bk['last_copy_at']
                     ? $tr('No copy off the server since', 'Aucune copie hors du serveur depuis le') . ' ' . $utcTime($bk['last_copy_at']) . '.'
@@ -206,6 +206,16 @@
                 <p class="muted">{{ $tr('On the server: sudo -u www-data php artisan backup:offsite to try again (log: storage/logs/backup-offsite.log).', 'Sur le serveur : sudo -u www-data php artisan backup:offsite pour réessayer (journal : storage/logs/backup-offsite.log).') }}</p>
             @else
                 <div class="item muted">{{ $tr('Copies off the server are not set up yet (BACKUP_R2_* settings in the server .env).', 'Les copies hors du serveur ne sont pas encore configurées (réglages BACKUP_R2_* dans le .env du serveur).') }}</div>
+            @endif
+            @endif
+
+            @php($disk = $sys['disk'] ?? null)
+            @if($disk && $disk['total'])
+            <div class="section">{{ $tr('Server disk', 'Disque du serveur') }}</div>
+            <div class="item"@if($disk['low']) style="color:#b91c1c;font-weight:600;"@endif>{{ \App\Support\OffsiteBackup::humanSize($disk['free'], $fr) }} {{ $tr('free of', 'libres sur') }} {{ \App\Support\OffsiteBackup::humanSize($disk['total'], $fr) }} ({{ $disk['free_percent'] . ($fr ? "\u{00A0}%" : '%') }})
+                <span class="muted" style="font-weight:400;">· {{ $tr('logs', 'journaux') }} {{ \App\Support\OffsiteBackup::humanSize($disk['logs'], $fr) }}</span></div>
+            @if($disk['low'])
+                <p class="muted">{{ $tr('Under ' . \App\Support\ServerDisk::LOW_PERCENT . '% free: a full disk stops the database and the backups. On the server, df -h shows the disk and du -sh /var/www/RENTS/laravel/storage/logs the logs.', 'Moins de ' . \App\Support\ServerDisk::LOW_PERCENT . "\u{00A0}% libres\u{00A0}: un disque plein arrête la base de données et les sauvegardes. Sur le serveur, df -h montre le disque et du -sh /var/www/RENTS/laravel/storage/logs les journaux.") }}</p>
             @endif
             @endif
 

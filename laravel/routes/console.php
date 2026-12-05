@@ -56,3 +56,10 @@ Schedule::command('listings:remind-dates')->dailyAt('09:30')->withoutOverlapping
 // (the overlap lock expires after an hour, so a run that crashed can't block the next night's)
 Schedule::command('backup:offsite')->dailyAt('04:15')->withoutOverlapping(60)
     ->appendOutputTo(storage_path('logs/backup-offsite.log'));
+
+// Heartbeats for the uptime check (GET /api/v2/health, App\Support\Heartbeat): the scheduler touches
+// one file itself and sends a tiny job that the queue worker runs to touch the other. A heartbeat
+// older than 15 minutes means the cron or the queue worker has stopped.
+Schedule::call(fn () => \App\Support\Heartbeat::beat(\App\Support\Heartbeat::SCHEDULER))
+    ->everyFiveMinutes()->name('heartbeat:scheduler');
+Schedule::job(new \App\Jobs\QueueHeartbeat())->everyFiveMinutes()->name('heartbeat:queue');

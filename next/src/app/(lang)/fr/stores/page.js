@@ -195,7 +195,7 @@ export default async function BusinessListPage() {
               '&:hover': { bgcolor: 'primary.dark' },
             }}
           >
-            Créer un compte loueur
+            Créer un compte partenaire
           </Box>
         </Box>
       </Container>

@@ -7,7 +7,7 @@ import Script from 'next/script';
 export async function generateMetadata() {
   return {
     title: 'Sign in | RENTS.ma',
-    description: 'Login to your RENTS.ma account to explore and manage rentals. Secure access for renters and providers.',
+    description: 'Login to your RENTS.ma account to explore and manage rentals. Secure access for travellers and partners.',
     keywords: 'Login, RENTS.ma account, Access RENTS.ma, Rental management, Secure login',
     openGraph: {
       type: 'website',

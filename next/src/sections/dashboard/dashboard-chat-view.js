@@ -352,7 +352,7 @@ export default function DashboardChatPage() {
                 <EmptyContent
                   imgUrl={`${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/empty/ic-chat-active.svg`}
                   title={t('No messages yet')}
-                  description={t('Ask the rental provider about availability, delivery or your booking. They usually reply on WhatsApp too.')}
+                  description={t('Ask the provider about availability, delivery or your booking. They usually reply on WhatsApp too.')}
                 />
               )}
 

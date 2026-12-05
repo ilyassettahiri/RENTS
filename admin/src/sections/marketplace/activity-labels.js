@@ -88,7 +88,7 @@ const T = {
   'verification.reminder_sent': (d) => `Reminder sent: ${d?.missing || 0} item(s) missing in the verification`,
   'verification.terms_accepted': (d) => `Accepted the partner terms (version ${d?.version || ''})`,
   'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
-  'backup.offsite_copied': (d) => `Database backup copied off the server: ${d?.file || ''}${d?.size ? ` (${fSize(d.size)})` : ''}${d?.copies ? ` · ${d.copies} copies kept` : ''}`,
+  'backup.offsite_copied': (d) => `Database backup copied off the server: ${d?.file || ''}${d?.size ? ` (${fSize(d.size)})` : ''}${d?.copies ? ` · ${d.copies} ${d.copies === 1 ? 'copy' : 'copies'} kept` : ''}`,
   'backup.offsite_failed': (d) => `Database backup NOT copied off the server: ${d?.message || d?.reason || ''}`,
 };
 

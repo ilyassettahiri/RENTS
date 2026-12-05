@@ -18,7 +18,7 @@ export const DEFAULT_HELP_FAQS = {
     subject('cancellation', 'Cancellation'),
     subject('pickup', 'Pickup & documents'),
     subject('account', 'Account & support'),
-    subject('partners', 'For rental partners'),
+    subject('partners', 'For partners'),
   ],
   faqs: [
     faq(
@@ -92,7 +92,7 @@ export const DEFAULT_HELP_FAQS_FR = {
     subject('cancellation', 'Annulation'),
     subject('pickup', 'Prise en charge et documents'),
     subject('account', 'Compte et assistance'),
-    subject('partners', 'Pour les loueurs partenaires'),
+    subject('partners', 'Pour les partenaires'),
   ],
   faqs: [
     faq(
@@ -117,12 +117,12 @@ export const DEFAULT_HELP_FAQS_FR = {
       'cancel-free',
       'cancellation',
       'Puis-je annuler ma réservation ?',
-      "Oui, gratuitement jusqu'à 24 heures avant la prise en charge, depuis votre compte (rubrique Réservations). Ensuite, contactez directement le loueur."
+      "Oui, gratuitement jusqu'à 24 heures avant la prise en charge, depuis votre compte (rubrique Réservations). Ensuite, contactez directement le prestataire."
     ),
     faq(
       'cancel-provider',
       'cancellation',
-      'Que se passe-t-il si le loueur annule ?',
+      'Que se passe-t-il si le prestataire annule ?',
       'Vous recevez un e-mail et la réservation apparaît comme annulée dans votre compte. Vous pouvez alors réserver une autre annonce pour les mêmes dates.'
     ),
     faq(
@@ -147,7 +147,7 @@ export const DEFAULT_HELP_FAQS_FR = {
       'contact',
       'account',
       'Comment contacter RENTS.ma ?',
-      "Écrivez à contact@rents.ma, appelez le +212 673-044836 ou envoyez-nous un message WhatsApp depuis la page Contact. Pour une réservation, vous pouvez aussi contacter le loueur directement depuis l'annonce."
+      "Écrivez à contact@rents.ma, appelez le +212 673-044836 ou envoyez-nous un message WhatsApp depuis la page Contact. Pour une réservation, vous pouvez aussi contacter le prestataire directement depuis l'annonce."
     ),
     faq(
       'list-rentals',

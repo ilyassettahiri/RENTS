@@ -6,7 +6,7 @@ import Script from 'next/script';
 export async function generateMetadata() {
   return {
     title: 'Créer un compte | RENTS.ma',
-    description: 'Créez votre compte RENTS.ma et commencez à explorer la principale plateforme de location au Maroc. Rejoignez les locataires et les fournisseurs dès aujourd\'hui !',
+    description: 'Créez votre compte RENTS.ma et commencez à explorer la principale plateforme de location au Maroc. Rejoignez les voyageurs et les partenaires dès aujourd\'hui !',
     keywords: 'Créer un compte, Inscription RENTS.ma, Rejoignez RENTS.ma, Plateforme de location, Inscription à la location',
     openGraph: {
       type: 'website',

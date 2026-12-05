@@ -6,7 +6,7 @@ import Script from 'next/script';
 export async function generateMetadata() {
   return {
     title: 'Create an account | RENTS.ma',
-    description: 'Create your RENTS.ma account and start exploring the leading rental marketplace in Morocco. Join renters and providers today!',
+    description: 'Create your RENTS.ma account and start exploring the leading rental marketplace in Morocco. Join travellers and partners today!',
     keywords: 'Register, RENTS.ma signup, Create account, Rental platform registration, Join RENTS.ma',
     openGraph: {
       type: 'website',

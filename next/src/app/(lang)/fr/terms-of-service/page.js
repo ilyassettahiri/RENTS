@@ -9,7 +9,7 @@ const PAGE_URL = 'https://rents.ma/fr/terms-of-service';
 const EN_URL = 'https://rents.ma/terms-of-service';
 const TITLE = "Conditions d'utilisation | RENTS.ma";
 const DESCRIPTION =
-  "Les conditions d'utilisation de RENTS.ma : réservation, paiement au loueur, annulation, caution et responsabilités des locataires et des loueurs.";
+  "Les conditions d'utilisation de RENTS.ma : réservation, paiement au partenaire, annulation, caution et responsabilités des clients et des partenaires.";
 
 export const metadata = {
   title: TITLE,

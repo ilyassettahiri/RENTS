@@ -6,7 +6,7 @@ import Script from 'next/script';
 export async function generateMetadata() {
   return {
     title: 'Connexion | RENTS.ma',
-    description: 'Connectez-vous à votre compte RENTS.ma pour explorer et gérer vos locations. Accès sécurisé pour les locataires et les fournisseurs.',
+    description: 'Connectez-vous à votre compte RENTS.ma pour explorer et gérer vos locations. Accès sécurisé pour les voyageurs et les partenaires.',
     keywords: 'Connexion, Compte RENTS.ma, Accès RENTS.ma, Gestion des locations, Connexion sécurisée',
     openGraph: {
       type: 'website',
