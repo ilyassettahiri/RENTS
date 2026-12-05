@@ -90,6 +90,9 @@ const T = {
   'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
   'backup.offsite_copied': (d) => `Database backup copied off the server: ${d?.file || ''}${d?.size ? ` (${fSize(d.size)})` : ''}${d?.copies ? ` · ${d.copies} ${d.copies === 1 ? 'copy' : 'copies'} kept` : ''}`,
   'backup.offsite_failed': (d) => `Database backup NOT copied off the server: ${d?.message || d?.reason || ''}`,
+  'backup.files_copied': (d) =>
+    `Photos and documents copied off the server: ${d?.copied ?? 0} new or changed file${d?.copied === 1 ? '' : 's'}${d?.bytes ? ` (${fSize(d.bytes)})` : ''}${d?.files ? ` · ${d.files} in all` : ''}${d?.moved ? ` · ${d.moved} deleted on the site, copies kept 30 days` : ''}`,
+  'backup.files_failed': (d) => `Photos and documents NOT fully copied off the server: ${d?.message || ''}`,
 };
 
 export function describe(row) {

@@ -57,6 +57,12 @@ Schedule::command('listings:remind-dates')->dailyAt('09:30')->withoutOverlapping
 Schedule::command('backup:offsite')->dailyAt('04:15')->withoutOverlapping(60)
     ->appendOutputTo(storage_path('logs/backup-offsite.log'));
 
+// Copy of new photos, company documents and receipts to the same private bucket (copies of deleted
+// files kept 30 days, see App\Support\FileBackup). The first run copies everything, so it runs in
+// the background and its lock lasts 12 hours.
+Schedule::command('backup:files')->dailyAt('04:45')->withoutOverlapping(720)->runInBackground()
+    ->appendOutputTo(storage_path('logs/backup-files.log'));
+
 // Heartbeats for the uptime check (GET /api/v2/health, App\Support\Heartbeat): the scheduler touches
 // one file itself and sends a tiny job that the queue worker runs to touch the other. A heartbeat
 // older than 15 minutes means the cron or the queue worker has stopped.

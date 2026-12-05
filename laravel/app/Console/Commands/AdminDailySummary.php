@@ -6,6 +6,8 @@ use App\Mail\AdminDailySummaryMail;
 use App\Models\Onlinestore;
 use App\Models\User;
 use App\Support\ListingDates;
+use App\Support\ErrorDigest;
+use App\Support\FileBackup;
 use App\Support\OffsiteBackup;
 use App\Support\ServerDisk;
 use App\Support\SubscriptionSettings;
@@ -164,8 +166,12 @@ class AdminDailySummary extends Command
             'queue_stuck' => $waiting < 0 || $waiting >= self::QUEUE_STUCK_AT,
             // when last night's database backup left the server (backup:offsite, 04:15)
             'backup' => OffsiteBackup::status(),
+            // when photos and documents were last copied to the same bucket (backup:files, 04:45)
+            'file_backup' => FileBackup::status(),
             // free space on the server and size of the log folder (flagged under 15% free)
             'disk' => ServerDisk::status(),
+            // errors Laravel logged that day, most frequent kinds first (App\Support\ErrorDigest)
+            'errors' => ErrorDigest::between($from, $to),
         ];
 
         $hasContent = collect($action)->contains(fn ($v) => count($v) > 0)
@@ -173,7 +179,9 @@ class AdminDailySummary extends Command
             || $failed || $blocked > 0
             || $system['failed_total'] > 0 || $system['queue_stuck']
             || $system['backup']['status'] === 'missing'
-            || $system['disk']['low'];
+            || $system['file_backup']['status'] === 'missing'
+            || $system['disk']['low']
+            || $system['errors']['total'] > 0;
 
         return [
             'day' => $from->toDateString(),

@@ -189,6 +189,19 @@
             <p class="muted">{{ $tr('On the server: php artisan queue:failed to see them, php artisan queue:retry all to send them again.', 'Sur le serveur : php artisan queue:failed pour les voir, php artisan queue:retry all pour les renvoyer.') }}</p>
             @endif
 
+            @php($errs = $sys['errors'] ?? null)
+            @if($errs && $errs['total'])
+            <div class="section">{{ $tr('Server errors', 'Erreurs du serveur') }} ({{ $errs['total'] }})</div>
+            @foreach($errs['groups'] as $g)
+                <div class="item">{{ $g['count'] }} × {{ $g['message'] !== '' ? $g['message'] : $tr('(no message)', '(sans message)') }}
+                    <span class="muted">· {{ $g['class'] ?: $g['level'] }} · {{ $tr('last at', 'dernière à') }} {{ substr($g['last_at'], 11, 5) }} UTC</span></div>
+            @endforeach
+            @if($errs['more'])
+                <div class="item muted">{{ $tr('and ' . $errs['more'] . ' other kind(s) of error', 'et ' . $errs['more'] . " autre(s) type(s) d'erreur") }}</div>
+            @endif
+            <p class="muted">{{ $tr('Details on the server, in storage/logs/laravel.log (search for the time).', "Détails sur le serveur, dans storage/logs/laravel.log (cherchez l'heure).") }}</p>
+            @endif
+
             @php($bk = $sys['backup'] ?? null)
             @if($bk)
             <div class="section">{{ $tr('Database backup', 'Sauvegarde de la base de données') }}</div>
@@ -206,6 +219,21 @@
                 <p class="muted">{{ $tr('On the server: sudo -u www-data php artisan backup:offsite to try again (log: storage/logs/backup-offsite.log).', 'Sur le serveur : sudo -u www-data php artisan backup:offsite pour réessayer (journal : storage/logs/backup-offsite.log).') }}</p>
             @else
                 <div class="item muted">{{ $tr('Copies off the server are not set up yet (BACKUP_R2_* settings in the server .env).', 'Les copies hors du serveur ne sont pas encore configurées (réglages BACKUP_R2_* dans le .env du serveur).') }}</div>
+            @endif
+            @endif
+
+            @php($fb = $sys['file_backup'] ?? null)
+            @if($fb && $fb['status'] !== 'not_configured')
+            <div class="section">{{ $tr('Photos and documents backup', 'Sauvegarde des photos et documents') }}</div>
+            @if($fb['status'] === 'ok')
+                <div class="item">{{ $tr('Last copy off the server:', 'Dernière copie hors du serveur :') }} {{ $utcTime($fb['last_copy_at']) }}
+                    <span class="muted">· {{ $fb['files'] }} {{ $fb['files'] === 1 ? $tr('file', 'fichier') : $tr('files', 'fichiers') }}@if($fb['copied']) · {{ $fb['copied'] }} {{ $tr('new or changed', 'nouveaux ou modifiés') }}@endif</span></div>
+            @else
+                <div class="item" style="color:#b91c1c;font-weight:600;">{{ $fb['last_copy_at']
+                    ? $tr('Photos and documents not copied since', 'Photos et documents non copiés depuis le') . ' ' . $utcTime($fb['last_copy_at']) . '.'
+                    : $tr('Photos and documents have not been copied off the server yet.', "Les photos et documents n'ont pas encore été copiés hors du serveur.") }}</div>
+                @if($fb['message'])<div class="item muted">{{ $fb['message'] }}</div>@endif
+                <p class="muted">{{ $tr('On the server: sudo -u www-data php artisan backup:files to try again (log: storage/logs/backup-files.log).', 'Sur le serveur : sudo -u www-data php artisan backup:files pour réessayer (journal : storage/logs/backup-files.log).') }}</p>
             @endif
             @endif
 

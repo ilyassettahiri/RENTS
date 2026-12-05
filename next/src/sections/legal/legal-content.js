@@ -161,7 +161,7 @@ export const PRIVACY = {
             p: "We keep your account data while your account is open, and booking records for as long as needed for the booking and for our legal and accounting obligations. Partners' verification documents are kept for as long as the partnership lasts, then for the time required by law; subscription payments and receipts for our accounting obligations. The history of account actions is deleted after 12 months. You can ask us to delete your account at any time (see section 7).",
           },
           {
-            p: 'Our database is backed up every night. The backup copies are kept in a private space for 30 days, then deleted, so data you delete also disappears from the backups within 30 days.',
+            p: "Our database and files (photos, partners' documents and receipts) are backed up every night to a private space. Database copies are kept for 30 days, and copies of deleted files are removed after 30 days, so data you delete also disappears from the backups within 30 days.",
           },
         ],
       },
@@ -350,7 +350,7 @@ export const PRIVACY = {
             p: "Nous conservons les données de votre compte tant qu'il est ouvert, et les données de réservation aussi longtemps que nécessaire pour la réservation et pour nos obligations légales et comptables. Les documents de vérification des partenaires sont conservés pendant la durée du partenariat, puis le temps exigé par la loi ; les paiements d'abonnement et leurs justificatifs, pour nos obligations comptables. L'historique des actions sur les comptes est supprimé après 12 mois. Vous pouvez demander la suppression de votre compte à tout moment (voir la section 7).",
           },
           {
-            p: 'Notre base de données est sauvegardée chaque nuit. Les copies de sauvegarde sont conservées 30 jours dans un espace privé, puis supprimées : les données que vous supprimez disparaissent donc aussi des sauvegardes dans un délai de 30 jours.',
+            p: 'Notre base de données et nos fichiers (photos, documents et justificatifs des partenaires) sont sauvegardés chaque nuit dans un espace privé. Les copies de la base sont conservées 30 jours et les copies des fichiers supprimés sont effacées après 30 jours : les données que vous supprimez disparaissent donc aussi des sauvegardes dans un délai de 30 jours.',
           },
         ],
       },

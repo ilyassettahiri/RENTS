@@ -25,11 +25,18 @@ class AdminDailySummaryMail extends Mailable implements ShouldQueue
         if ($n > 0) {
             $subject .= $fr ? " ({$n} à traiter)" : " ({$n} to handle)";
         }
-        if (($this->summary['system']['backup']['status'] ?? null) === 'missing') {
+        // database copy or photos/documents copy
+        if (($this->summary['system']['backup']['status'] ?? null) === 'missing'
+            || ($this->summary['system']['file_backup']['status'] ?? null) === 'missing') {
             $subject .= $fr ? ' - sauvegarde à vérifier' : ' - check the backup';
         }
         if (!empty($this->summary['system']['disk']['low'])) {
             $subject .= $fr ? ' - espace disque faible' : ' - low disk space';
+        }
+        $errors = (int) ($this->summary['system']['errors']['total'] ?? 0);
+        if ($errors > 0) {
+            $subject .= $fr ? " - {$errors} " . ($errors === 1 ? 'erreur serveur' : 'erreurs serveur')
+                : " - {$errors} " . ($errors === 1 ? 'server error' : 'server errors');
         }
         return $this->subject($subject)->view('emails.admin-daily-summary');
     }

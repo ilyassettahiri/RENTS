@@ -3,7 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
+use LaravelJsonApi\Core\Exceptions\JsonApiException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -23,7 +23,7 @@ class Handler extends ExceptionHandler
      * @var array<int, class-string<\Throwable>>
      */
     protected $dontReport = [
-        JsonApiException::class,
+        //
     ];
 
     /**
@@ -44,6 +44,12 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        // A visitor's mistake answered with a JSON:API 4xx (bad request, invalid form...) is not a
+        // server problem: it isn't logged. JSON:API 5xx errors still are. (Until 2026-12-05 the
+        // list above named the old package's class, Neomerx\JsonApi\..., which isn't installed, so
+        // every 400/422 was logged as an error, with the user id.)
+        $this->dontReportWhen(fn (Throwable $e) => $e instanceof JsonApiException && $e->is4xx());
+
         $this->renderable(
             \LaravelJsonApi\Exceptions\ExceptionParser::make()->renderable()
         );
