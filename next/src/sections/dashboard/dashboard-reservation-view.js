@@ -23,6 +23,8 @@ import { RouterLink } from 'src/routes/components';
 import { paths as getPaths } from 'src/routes/paths';
 
 import CrudService from "src/services/cruds-service";
+import { startsOnSite } from 'src/utils/price-display';
+
 import { useTranslate } from 'src/locales/use-locales';
 import { AuthContext } from 'src/context/AuthContextProvider';
 
@@ -165,6 +167,7 @@ export default function DashboardReservationPage({ params }) {
             status={reservationData.status}
             listingTitle={reservationData.listing?.title}
             reservationId={reservationData.id}
+            onSite={startsOnSite(reservationData.listing?.category)}
           />
 
           {/* Customers could not cancel at all (only the seller could) */}
@@ -175,7 +178,9 @@ export default function DashboardReservationPage({ params }) {
           )}
           {!reservationData.canCancel && notStarted && (
             <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'text.secondary' }}>
-              {t('Less than 24 hours before pickup: to change or cancel, contact the rental company.')}
+              {t(startsOnSite(reservationData.listing?.category)
+                ? 'Less than 24 hours before the start: to change or cancel, contact the company.'
+                : 'Less than 24 hours before pickup: to change or cancel, contact the rental company.')}
             </Typography>
           )}
 
@@ -190,6 +195,7 @@ export default function DashboardReservationPage({ params }) {
                 company={reservationData.seller?.name}
                 phone={reservationData.seller?.phone}
                 address={reservationData.seller?.address}
+                onSite={startsOnSite(reservationData.listing?.category)}
               />
             </Box>
           )}

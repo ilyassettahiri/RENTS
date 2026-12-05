@@ -32,9 +32,17 @@ class PickupReminderMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $subject = $this->lang === 'fr'
-            ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - RENTS.ma'
-            : 'Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - RENTS.ma';
+        // Activities, tours and services start on site: no "rental" or scooter in the subject
+        $onSite = \App\Support\BookingKind::onSite(optional($this->reservation->listing)->category);
+        if ($onSite) {
+            $subject = $this->lang === 'fr'
+                ? 'Rappel : votre réservation n°' . $this->reservation->id . ", c'est demain ! 📍 - RENTS.ma"
+                : 'Reminder: Your Booking #' . $this->reservation->id . ' Is Tomorrow! 📍 - RENTS.ma';
+        } else {
+            $subject = $this->lang === 'fr'
+                ? 'Rappel : votre location n°' . $this->reservation->id . ' commence demain ! 🛵 - RENTS.ma'
+                : 'Reminder: Your Rental #' . $this->reservation->id . ' Starts Tomorrow! 🛵 - RENTS.ma';
+        }
 
         // Replies go to the company of the booking (see App\Support\BookingReplyTo)
         if ($replyTo = \App\Support\BookingReplyTo::company($this->reservation)) {

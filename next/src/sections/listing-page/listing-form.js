@@ -15,7 +15,7 @@ import { alpha } from '@mui/material/styles';
 import { useTranslate } from 'src/locales/use-locales';
 import { paths as getPaths } from 'src/routes/paths';
 import { fDate } from 'src/utils/format-time';
-import { formatMad, rentalTotal, dailyRateFor, isPerBooking, longStayPrices, WEEKLY_FROM_DAYS, MONTHLY_FROM_DAYS } from 'src/utils/price-display';
+import { formatMad, rentalTotal, dailyRateFor, isPerBooking, startsOnSite, longStayPrices, WEEKLY_FROM_DAYS, MONTHLY_FROM_DAYS } from 'src/utils/price-display';
 import { LISTING_DATES_KEY } from 'src/utils/whatsapp';
 import { trackEvent } from 'src/utils/analytics';
 
@@ -412,7 +412,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             and nothing is paid on RENTS.ma */}
         <Stack spacing={0.75} sx={{ mt: -2.5 }}>
           <Typography variant="caption" sx={{ color: 'success.dark', fontWeight: 600, textAlign: 'center' }}>
-            ✓ {t('Free cancellation up to 24 hours before pickup')}
+            ✓ {t(startsOnSite(category) ? 'Free cancellation up to 24 hours before the start' : 'Free cancellation up to 24 hours before pickup')}
           </Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
             {t('Nothing to pay now: you pay the company at pickup')}

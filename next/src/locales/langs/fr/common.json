@@ -1347,5 +1347,18 @@
   "TourOuting": "sortie",
   "Half Day": "demi-journée",
   "Meal": "repas",
-  "Excursion": "excursion"
+  "Excursion": "excursion",
+  "Free cancellation up to 24 hours before the start": "Annulation gratuite jusqu'à 24 h avant le début",
+  "Nothing to pay online: you pay the company on site.": "Rien à payer en ligne : vous payez la société sur place.",
+  "Less than 24 hours before the start: to change or cancel, contact the company.": "Moins de 24 heures avant le début : pour modifier ou annuler, contactez la société.",
+  "trustCancelShortStart": "Jusqu'à 24 heures avant le début",
+  "whyPayTitleStart": "Paiement sur place",
+  "Nothing to pay online. You pay the company on site, in cash or as agreed with them.": "Rien à payer en ligne. Vous payez la société sur place, en espèces ou comme convenu avec elle.",
+  "calendarPayOnSite": "Paiement à la société sur place.",
+  "Meeting point": "Lieu de rendez-vous",
+  "Paid to the company on site, in MAD.": "Payé à la société sur place, en MAD.",
+  "{{name}} will contact you to confirm the time and meeting point. You can also message them now.": "{{name}} vous contactera pour confirmer l'heure et le lieu de rendez-vous. Vous pouvez aussi lui écrire dès maintenant.",
+  "thankYouStep2TextStart": "Elle vous contacte pour confirmer l'heure et le lieu de rendez-vous.",
+  "thankYouStep3TitleStart": "Sur place et paiement",
+  "thankYouStep3TextStart": "Payez la société sur place. Annulation gratuite jusqu'à 24 heures avant."
 }

@@ -49,6 +49,14 @@ export function priceUnit(label = '') {
 // Same rule in the API (ReservationFrontController::PER_BOOKING_UNITS).
 const PER_BOOKING_UNITS = ['hour', 'tour', 'trip'];
 
+// Activities, tours and services start on site at a time; rentals start with a pickup. Wording
+// such as "24 h before pickup" reads "before the start" for them.
+const START_CATEGORIES = ['activities', 'tours', 'excursions', 'services'];
+
+export function startsOnSite(category = '') {
+  return START_CATEGORIES.includes(category);
+}
+
 export function isPerBooking(per = '') {
   return PER_BOOKING_UNITS.includes(String(per).trim().toLowerCase());
 }

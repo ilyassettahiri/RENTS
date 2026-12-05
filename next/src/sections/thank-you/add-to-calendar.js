@@ -25,7 +25,8 @@ function nextDay(yyyymmdd) {
 // Text escaping for .ics values (RFC 5545)
 const icsText = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
 
-export function calendarEvent({ bookingId, title, start, end, company, phone, address, pageUrl, t }) {
+// onSite: activities, tours and services (paid on site, no pickup)
+export function calendarEvent({ bookingId, title, start, end, company, phone, address, pageUrl, onSite = false, t }) {
   const startDay = day(start);
   const lastDay = day(end) || startDay;
   return {
@@ -36,7 +37,7 @@ export function calendarEvent({ bookingId, title, start, end, company, phone, ad
     description: [
       bookingId ? `${t('calendarBooking')} #${bookingId}` : '',
       company ? `${t('calendarCompany')}: ${company}${phone ? ` (${phone})` : ''}` : '',
-      t('calendarPayAtPickup'),
+      t(onSite ? 'calendarPayOnSite' : 'calendarPayAtPickup'),
       pageUrl,
     ]
       .filter(Boolean)
@@ -44,13 +45,13 @@ export function calendarEvent({ bookingId, title, start, end, company, phone, ad
   };
 }
 
-export default function AddToCalendar({ bookingId, title, start, end, company, phone, address }) {
+export default function AddToCalendar({ bookingId, title, start, end, company, phone, address, onSite = false }) {
   const { t } = useTranslate();
   const [anchor, setAnchor] = useState(null);
   if (!day(start)) return null;
 
   const pageUrl = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
-  const ev = calendarEvent({ bookingId, title, start, end, company, phone, address, pageUrl, t });
+  const ev = calendarEvent({ bookingId, title, start, end, company, phone, address, pageUrl, onSite, t });
 
   const google = `https://calendar.google.com/calendar/render?${new URLSearchParams({
     action: 'TEMPLATE',
@@ -125,4 +126,5 @@ AddToCalendar.propTypes = {
   company: PropTypes.string,
   phone: PropTypes.string,
   address: PropTypes.string,
+  onSite: PropTypes.bool,
 };

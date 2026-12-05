@@ -100,6 +100,8 @@
         // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
         $fr = ($lang ?? 'en') === 'fr';
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        // Activities, tours and services: a start and a meeting point, not a pickup
+        $onSite = \App\Support\BookingKind::onSite(optional($reservation->listing)->category);
         $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
         // "300 MAD", cents only when there are some: same as the portal and the customer emails
         $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
@@ -173,13 +175,13 @@
                     <span class="value" style="white-space:nowrap;">{{ $money($reservation->total) }} MAD</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
+                    <span class="label">{{ $onSite ? $tr('To collect on site:', 'À encaisser sur place :') : $tr('To collect at pickup:', 'À encaisser à la prise en charge :') }}</span>
                     <span class="value" style="color:#b45309; white-space:nowrap;">{{ $money($toCollect) }} MAD</span>
                 </div>
                 @endif
             </div>
 
-            <p>{{ $tr('Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.', 'Vérifiez la réservation et contactez le client si la prise en charge doit être organisée.') }}</p>
+            <p>{{ $onSite ? $tr('Please review the booking and contact the customer to confirm the time and meeting point.', 'Vérifiez la réservation et contactez le client pour confirmer l\'heure et le lieu de rendez-vous.') : $tr('Please review the booking and get in touch with the customer if coordination for vehicle pickup is required.', 'Vérifiez la réservation et contactez le client si la prise en charge doit être organisée.') }}</p>
 
             <div class="btn-wrapper">
                 @if($waLink)

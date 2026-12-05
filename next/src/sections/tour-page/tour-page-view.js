@@ -249,7 +249,7 @@ export default function TourPageView({ params, serviceData: serverData}) {
 
 
 
-                      <TrustStrip />
+                      <TrustStrip start />
 
 
 

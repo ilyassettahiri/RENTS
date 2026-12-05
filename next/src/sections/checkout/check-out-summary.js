@@ -23,7 +23,7 @@ import { capitalizeFirstLetter } from 'src/utils/format-time';
 import TextMaxLine from 'src/components/text-max-line';
 import Iconify from 'src/components/iconify';
 import { useTranslate } from 'src/locales/use-locales';
-import { formatMad, isPerBooking, rentalTotal } from 'src/utils/price-display';
+import { formatMad, isPerBooking, rentalTotal, startsOnSite } from 'src/utils/price-display';
 
 export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubmitting, datesValid = true }) {
   const { t, currentLang } = useTranslate();
@@ -333,8 +333,9 @@ export default function CheckOutSummary({ tour, departureDay, guests = 1, isSubm
         )}
         <Stack spacing={1.25}>
           {[
-            { icon: 'solar:calendar-mark-bold-duotone', text: t('Free cancellation up to 24 hours before pickup') },
-            { icon: 'solar:hand-money-bold-duotone', text: t('Nothing to pay online: you pay the company at pickup.') },
+            // Activities, tours and services have a start, not a pickup
+            { icon: 'solar:calendar-mark-bold-duotone', text: t(startsOnSite(category) ? 'Free cancellation up to 24 hours before the start' : 'Free cancellation up to 24 hours before pickup') },
+            { icon: 'solar:hand-money-bold-duotone', text: t(startsOnSite(category) ? 'Nothing to pay online: you pay the company on site.' : 'Nothing to pay online: you pay the company at pickup.') },
             { icon: 'solar:letter-bold-duotone', text: t('Your booking summary is sent to your email.') },
           ].map((item) => (
             <Stack key={item.text} direction="row" spacing={1.25} alignItems="flex-start">

@@ -254,7 +254,7 @@ export default function ServicePageView({ params, serviceData: serverData}) {
 
 
 
-                        <TrustStrip />
+                        <TrustStrip start />
 
 
 

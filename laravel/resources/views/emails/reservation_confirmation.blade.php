@@ -96,9 +96,11 @@
                 $pickup = ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
                 $fr = ($lang ?? 'en') === 'fr';
                 $tr = fn ($en, $frText) => $fr ? $frText : $en;
+                // Activities, tours and services: a meeting point and a start, not a pickup
+                $onSite = \App\Support\BookingKind::onSite(optional($listing)->category);
                 $paymentLabels = $fr
-                    ? ['ondelivery' => 'Paiement au loueur, à la prise en charge', 'bank_transfer' => 'Virement bancaire', 'creditcard' => 'Carte', 'cmi' => 'Carte (CMI)']
-                    : ['ondelivery' => 'Pay the company at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
+                    ? ['ondelivery' => $onSite ? 'Paiement au prestataire, sur place' : 'Paiement au loueur, à la prise en charge', 'bank_transfer' => 'Virement bancaire', 'creditcard' => 'Carte', 'cmi' => 'Carte (CMI)']
+                    : ['ondelivery' => $onSite ? 'Pay the provider on site' : 'Pay the company at pickup', 'bank_transfer' => 'Bank transfer', 'creditcard' => 'Card', 'cmi' => 'Card (CMI)'];
                 $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             @endphp
             <h1>{{ $tr('Booking Confirmed!', 'Réservation confirmée !') }}</h1>
@@ -112,17 +114,17 @@
             <!-- WhatsApp / Contact Info Box -->
             <div class="notice-box">
                 @if($fr)
-                <p>📲 <strong>Et maintenant&nbsp;:</strong> {{ $shopName ?: 'Le loueur' }} vous contactera très vite par <strong>WhatsApp</strong> ou <strong>e-mail</strong> pour confirmer l'heure et le lieu de prise en charge.</p>
+                <p>📲 <strong>Et maintenant&nbsp;:</strong> {{ $shopName ?: ($onSite ? 'Le prestataire' : 'Le loueur') }} vous contactera très vite par <strong>WhatsApp</strong> ou <strong>e-mail</strong> pour confirmer l'heure et le lieu {{ $onSite ? 'de rendez-vous' : 'de prise en charge' }}.</p>
                 @else
-                <p>📲 <strong>Next Steps:</strong> {{ $shopName ?: 'The rental company' }} will contact you shortly via <strong>WhatsApp</strong> or <strong>Email</strong> to confirm your exact pickup time and details.</p>
+                <p>📲 <strong>Next Steps:</strong> {{ $shopName ?: ($onSite ? 'The provider' : 'The rental company') }} will contact you shortly via <strong>WhatsApp</strong> or <strong>Email</strong> to confirm {{ $onSite ? 'the exact time and meeting point' : 'your exact pickup time and details' }}.</p>
                 @endif
             </div>
 
             @if($shopPhone)
-            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0F172A;">{{ $tr('Your rental company', 'Votre loueur') }}</h3>
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: #0F172A;">{{ $onSite ? $tr('Your provider', 'Votre prestataire') : $tr('Your rental company', 'Votre loueur') }}</h3>
             <table class="details-table">
                 <tr>
-                    <td class="label">{{ $tr('Company', 'Loueur') }}</td>
+                    <td class="label">{{ $onSite ? $tr('Provider', 'Prestataire') : $tr('Company', 'Loueur') }}</td>
                     <td class="value">{{ $shopName }}</td>
                 </tr>
                 <tr>
@@ -131,7 +133,7 @@
                 </tr>
                 @if($pickup)
                 <tr>
-                    <td class="label">{{ $tr('Pickup', 'Prise en charge') }}</td>
+                    <td class="label">{{ $onSite ? $tr('Meeting point', 'Rendez-vous') : $tr('Pickup', 'Prise en charge') }}</td>
                     <td class="value"><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($pickup) }}" style="color:#0284C7;">{{ $pickup }}</a></td>
                 </tr>
                 @endif
@@ -150,7 +152,7 @@
                     <td class="value">#{{ $reservation->id }}</td>
                 </tr>
                 <tr>
-                    <td class="label">{{ $tr('Rental', 'Location') }}</td>
+                    <td class="label">{{ $onSite ? $tr('Booked', 'Prestation') : $tr('Rental', 'Location') }}</td>
                     <td class="value">{{ $listing->title ?? $listing->name ?? 'Listing' }}</td>
                 </tr>
                 @php($oneDate = $listing && method_exists($listing, 'isPerBooking') && $listing->isPerBooking())
@@ -176,7 +178,9 @@
             </table>
 
             <!-- Reassurance: how cancelling works -->
-            <p style="font-size: 14px; color: #0F5132; background: #ECFDF3; border: 1px solid #B7EBC9; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;">✅ {{ $tr('Free cancellation up to 24 hours before pickup, from your booking page. Nothing to pay online: you pay the company at pickup.', "Annulation gratuite jusqu'à 24 heures avant la prise en charge, depuis la page de votre réservation. Rien à payer en ligne : vous payez le loueur à la prise en charge.") }}</p>
+            <p style="font-size: 14px; color: #0F5132; background: #ECFDF3; border: 1px solid #B7EBC9; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;">✅ {{ $onSite
+                ? $tr('Free cancellation up to 24 hours before the start, from your booking page. Nothing to pay online: you pay the provider on site.', "Annulation gratuite jusqu'à 24 heures avant le début, depuis la page de votre réservation. Rien à payer en ligne : vous payez le prestataire sur place.")
+                : $tr('Free cancellation up to 24 hours before pickup, from your booking page. Nothing to pay online: you pay the company at pickup.', "Annulation gratuite jusqu'à 24 heures avant la prise en charge, depuis la page de votre réservation. Rien à payer en ligne : vous payez le loueur à la prise en charge.") }}</p>
 
             <p style="text-align:center; margin: 8px 0 20px;">
                 <a href="https://rents.ma/{{ $fr ? 'fr' : 'en' }}/dashboard/reservation-detail/{{ $reservation->id }}"

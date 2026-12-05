@@ -45,7 +45,8 @@ const STATUS_LABELS = {
 const PAYMENT_LABELS = { ondelivery: 'Pay at pickup', cash: 'Pay at pickup', creditcard: 'Card' };
 
 
-export function OrderDetailsInfo({ customer, seller, paymentMethod, status, listingTitle, reservationId }) {
+// onSite: activities, tours and services, where the address is a meeting point, not a pickup
+export function OrderDetailsInfo({ customer, seller, paymentMethod, status, listingTitle, reservationId, onSite = false }) {
   const statusKey = (status || 'pending').toLowerCase();
   const chipColor = STATUS_COLOR_MAP[statusKey] || 'default';
   // Labels were English only on French pages
@@ -117,7 +118,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
         {seller?.address && (
           <Stack direction="row" alignItems="flex-start">
             <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-              {t('Pickup')}
+              {t(onSite ? 'Meeting point' : 'Pickup')}
             </Box>
             <Box
               component="a"
@@ -207,6 +208,7 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
 }
 
 OrderDetailsInfo.propTypes = {
+  onSite: PropTypes.bool,
   customer: PropTypes.shape({
     first_name: PropTypes.string,
     last_name: PropTypes.string,

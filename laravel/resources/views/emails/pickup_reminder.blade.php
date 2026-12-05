@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ ($lang ?? 'en') === 'fr' ? 'Rappel de prise en charge' : 'Pickup Reminder' }}</title>
+    <title>{{ ($lang ?? 'en') === 'fr' ? 'Rappel de réservation' : 'Booking Reminder' }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -135,10 +135,12 @@
             $city = ucfirst(trim((string) (optional($listing)->city ?: optional($shop)->city)));
             $pickup = ($city && stripos($street, $city) === false) ? trim("{$street}, {$city}", ', ') : $street;
             $due = max(0, (float) $reservation->total - (float) $reservation->total_paid);
+            // Activities, tours and services: a start and a meeting point, not a pickup
+            $onSite = \App\Support\BookingKind::onSite(optional($listing)->category);
         @endphp
         <div class="content">
-            <span class="badge-upcoming">{{ $tr('Pickup Tomorrow', 'Prise en charge demain') }}</span>
-            <h2>{{ $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
+            <span class="badge-upcoming">{{ $onSite ? $tr('Tomorrow', 'Demain') : $tr('Pickup Tomorrow', 'Prise en charge demain') }}</span>
+            <h2>{{ $onSite ? $tr('See you tomorrow! 📍', 'À demain ! 📍') : $tr('Get ready for your rental! 🔑', 'Préparez votre location ! 🔑') }}</h2>
             <p>{{ $tr('Hello', 'Bonjour') }} {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
             <p>{!! $tr('This is a quick reminder that your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> starts tomorrow.', 'Petit rappel : votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> commence demain.') !!}</p>
 
@@ -148,7 +150,7 @@
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Pickup Date:', 'Prise en charge :') }}</span>
+                    <span class="label">{{ $onSite ? $tr('Date:', 'Date :') : $tr('Pickup Date:', 'Prise en charge :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationstart) }}</span>
                 </div>
                 @unless(optional($reservation->listing)->isPerBooking())
@@ -159,20 +161,20 @@
                 @endunless
                 @if($due > 0)
                 <div class="details-row">
-                    <span class="label">{{ $tr('To pay at pickup:', 'À payer sur place :') }}</span>
+                    <span class="label">{{ $onSite ? $tr('To pay on site:', 'À payer sur place :') : $tr('To pay at pickup:', 'À payer sur place :') }}</span>
                     <span class="value">{{ $money($due) }} MAD</span>
                 </div>
                 @endif
                 @if($pickup)
                 <div class="details-row">
-                    <span class="label">{{ $tr('Pickup place:', 'Lieu :') }}</span>
+                    <span class="label">{{ $onSite ? $tr('Meeting point:', 'Rendez-vous :') : $tr('Pickup place:', 'Lieu :') }}</span>
                     <span class="value"><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($pickup) }}" style="color:#2563eb;">{{ $pickup }}</a></span>
                 </div>
                 @endif
             </div>
 
             <div class="checklist">
-                <h4>📋 {{ $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
+                <h4>📋 {{ $onSite ? $tr('Checklist:', 'À prévoir :') : $tr('Pickup Checklist:', 'À prévoir :') }}</h4>
                 @php
                     // By what was booked (2026-12-03): everyone was told to bring a driving licence
                     // and check the fuel, also for surf boards, luggage storage or an airport taxi.
@@ -188,14 +190,14 @@
                         ],
                         in_array($kind, ['activities', 'tours', 'excursions'], true) => [
                             $tr('Arrive a few minutes before the agreed time, with an ID card or passport.', "Arrivez quelques minutes avant l'heure convenue, avec une pièce d'identité ou un passeport."),
-                            $tr('Ask the company what to wear or bring if you are not sure.', 'Demandez au loueur quoi porter ou apporter en cas de doute.'),
+                            $tr('Ask the company what to wear or bring if you are not sure.', 'Demandez au prestataire quoi porter ou apporter en cas de doute.'),
                         ],
                         default => [
                             $tr('Bring an ID card or passport.', "Apportez une pièce d'identité ou un passeport."),
                             $tr('Check your rental with the company before you leave.', 'Vérifiez votre location avec le loueur avant de partir.'),
                         ],
                     };
-                    if (($due ?? 1) > 0) $checklist[] = $tr('Prepare the payment due (cash or as agreed with the company).', 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).');
+                    if (($due ?? 1) > 0) $checklist[] = $tr('Prepare the payment due (cash or as agreed with the company).', ($onSite ? 'Prévoyez le paiement (en espèces ou comme convenu avec le prestataire).' : 'Prévoyez le paiement (en espèces ou comme convenu avec le loueur).'));
                 @endphp
                 <ul>
                     @foreach ($checklist as $item)

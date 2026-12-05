@@ -23,6 +23,7 @@ import { AuthContext } from 'src/context/AuthContextProvider';
 
 import ThankYouSummarySkeleton from 'src/sections/thank-you/thank-you-summary-skeleton';
 import { trackOnce } from 'src/utils/analytics';
+import { startsOnSite } from 'src/utils/price-display';
 
 import ThankYouSummary from './thank-you-summary';
 import AddToCalendar from './add-to-calendar';
@@ -56,6 +57,9 @@ export default function ThankYouView({ params }) {
       language: lang,
     });
   }, [reservationData, checkout_id, lang]);
+
+  // Activities, tours and services: "on site" / "meeting point" wording instead of pickup
+  const onSite = startsOnSite(reservationData?.attributes?.listing?.category || reservationData?.attributes?.category);
 
   // A wrong or incomplete link (or a removed booking) said "Reservation Confirmed!" above an
   // empty summary. Now it says the booking was not found and where to find the real one.
@@ -184,8 +188,9 @@ export default function ThankYouView({ params }) {
         >
           {[
             { icon: 'solar:letter-bold-duotone', title: t('thankYouStep1Title'), text: t('thankYouStep1Text'), done: true },
-            { icon: 'solar:phone-calling-bold-duotone', title: t('thankYouStep2Title'), text: t('thankYouStep2Text') },
-            { icon: 'solar:hand-money-bold-duotone', title: t('thankYouStep3Title'), text: t('thankYouStep3Text') },
+            // Activities, tours and services: a start and a meeting point, not a pickup
+            { icon: 'solar:phone-calling-bold-duotone', title: t('thankYouStep2Title'), text: t(onSite ? 'thankYouStep2TextStart' : 'thankYouStep2Text') },
+            { icon: 'solar:hand-money-bold-duotone', title: t(onSite ? 'thankYouStep3TitleStart' : 'thankYouStep3Title'), text: t(onSite ? 'thankYouStep3TextStart' : 'thankYouStep3Text') },
           ].map((step, index) => (
             <Stack key={step.title} direction="row" spacing={1.5} sx={{ p: 2, borderRadius: 2, bgcolor: 'background.paper' }}>
               <Box
@@ -278,6 +283,7 @@ export default function ThankYouView({ params }) {
             company={reservationData.attributes.seller?.name}
             phone={reservationData.attributes.seller?.phone}
             address={reservationData.attributes.seller?.address}
+            onSite={onSite}
           />
         )}
 

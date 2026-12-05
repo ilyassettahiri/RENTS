@@ -10,7 +10,7 @@ import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 
 import { fDate } from 'src/utils/format-time';
-import { unitKey, formatMad, priceUnit, dailyRateFor, isPerBooking } from 'src/utils/price-display';
+import { unitKey, formatMad, priceUnit, dailyRateFor, isPerBooking, startsOnSite } from 'src/utils/price-display';
 
 import { useGuidePrice } from 'src/context/currency';
 import { useTranslate } from 'src/locales/use-locales';
@@ -77,7 +77,7 @@ export function OrderDetailsItems({
 
       {/* "Total Paid" was misleading: nothing is paid online */}
       <Box sx={{ color: 'text.secondary', typography: 'caption' }}>
-        {t('Paid to the company at pickup, in MAD.')}
+        {t(startsOnSite(listing?.category) ? 'Paid to the company on site, in MAD.' : 'Paid to the company at pickup, in MAD.')}
       </Box>
     </Stack>
   );

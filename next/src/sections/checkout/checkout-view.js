@@ -19,6 +19,7 @@ import { alpha } from '@mui/material/styles';
 
 import CrudService from 'src/services/cruds-service';
 import { authErrorMessage } from 'src/utils/auth-error';
+import { startsOnSite } from 'src/utils/price-display';
 import { useTranslate } from 'src/locales/use-locales';
 
 import { paths as getPaths } from 'src/routes/paths';
@@ -348,7 +349,7 @@ export default function CheckoutView({ params }) {
         </Typography>
         <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary', mb: 2.5 }}>
           <Iconify icon="solar:shield-check-bold" width={18} sx={{ color: 'success.main', flexShrink: 0 }} />
-          <Typography variant="body2" sx={{ lineHeight: 1.5 }}>{t('Nothing to pay online: you pay the company at pickup.')}</Typography>
+          <Typography variant="body2" sx={{ lineHeight: 1.5 }}>{t(startsOnSite(category) ? 'Nothing to pay online: you pay the company on site.' : 'Nothing to pay online: you pay the company at pickup.')}</Typography>
         </Stack>
         <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 1.5 }} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
           {[t('Choose dates'), t('Your details'), t('Confirmation')].map((label, index) => {
@@ -483,7 +484,7 @@ export default function CheckoutView({ params }) {
                 }}
               >
                 <StepLabel title={t('Payment Method')} icon="solar:wallet-bold" />
-                <CheckOutPaymentForm />
+                <CheckOutPaymentForm start={startsOnSite(category)} />
               </Paper>
             </Stack>
           </Grid>

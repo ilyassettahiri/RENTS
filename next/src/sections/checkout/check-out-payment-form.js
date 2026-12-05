@@ -24,6 +24,8 @@ const PAYMENT_OPTIONS = [
     label: 'Pay the company',
     value: 'ondelivery',
     description: 'Nothing to pay online. You pay the company at pickup or delivery, in cash or as agreed with them.',
+    // Activities, tours and services: no pickup or delivery
+    descriptionStart: 'Nothing to pay online. You pay the company on site, in cash or as agreed with them.',
   },
   // {
   //   label: 'Pay Online',
@@ -34,7 +36,7 @@ const PAYMENT_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function TravelCheckOutPaymentForm() {
+export default function TravelCheckOutPaymentForm({ start = false }) {
   const { control } = useFormContext();
 
   return (
@@ -47,7 +49,7 @@ export default function TravelCheckOutPaymentForm() {
             {PAYMENT_OPTIONS.map((option, index) => (
               <OptionItem
                 key={index}
-                option={option}
+                option={start && option.descriptionStart ? { ...option, description: option.descriptionStart } : option}
                 selected={option.value === field.value}
                 isCredit={option.value === 'creditcard' && option.value === field.value}
               />
@@ -58,6 +60,10 @@ export default function TravelCheckOutPaymentForm() {
     />
   );
 }
+
+TravelCheckOutPaymentForm.propTypes = {
+  start: PropTypes.bool,
+};
 
 // ----------------------------------------------------------------------
 

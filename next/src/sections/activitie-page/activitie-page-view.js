@@ -255,7 +255,7 @@ export default function ActivitiePageView({ params, serviceData: serverData}) {
 
 
 
-                      <TrustStrip />
+                      <TrustStrip start />
 
 
 

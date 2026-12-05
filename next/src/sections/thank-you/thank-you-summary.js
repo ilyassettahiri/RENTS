@@ -20,7 +20,7 @@ import ProductPriceSample from 'src/sections/store/common/product-price-sample';
 import Iconify from 'src/components/iconify';
 
 import { waNumber } from 'src/utils/whatsapp';
-import { isPerBooking } from 'src/utils/price-display';
+import { isPerBooking, startsOnSite } from 'src/utils/price-display';
 
 import ThankYouInfo from './thank-you-info';
 
@@ -165,7 +165,9 @@ export default function ThankYouSummary({ reservation }) {
               {t('What happens next')}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-              {t('{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
+              {t(startsOnSite(attributes?.listing?.category || attributes?.category)
+                ? '{{name}} will contact you to confirm the time and meeting point. You can also message them now.'
+                : '{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
                 name: attributes.seller.name || t('The rental company'),
                 // React escapes text itself; i18next's escaping showed "Surf &amp; Ride"
                 interpolation: { escapeValue: false },
@@ -338,7 +340,8 @@ ThankYouSummary.propTypes = {
       payment_method: PropTypes.string.isRequired,
       reservationstart: PropTypes.string.isRequired,
       reservationsend: PropTypes.string.isRequired,
-      listing: PropTypes.shape({ per: PropTypes.string }),
+      listing: PropTypes.shape({ per: PropTypes.string, category: PropTypes.string }),
+      category: PropTypes.string,
       total: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       total_paid: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     }).isRequired,
