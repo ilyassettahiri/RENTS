@@ -12,9 +12,9 @@ import SoftTypography from "components/SoftTypography";
 import CrudService from "services/cruds-service";
 import { formatMAD } from "admin/listing/all/product-price-sample";
 
-// "Occupancy by vehicle" on Analytics: for each listing, the share of days booked over the last
+// "Occupancy by listing" on Analytics: for each listing, the share of days booked over the last
 // or next 30 days, and the revenue of those days (each booking's total spread over its days).
-// Shows which vehicles earn and which sit idle. Computed from the bookings and listings the
+// Shows which listings earn and which sit idle. Computed from the bookings and listings the
 // dashboard already loads.
 
 const IGNORED = ["canceled", "cancelled", "rejected"];
@@ -119,7 +119,7 @@ export default function OccupancyCard() {
       <SoftBox display="flex" justifyContent="space-between" alignItems="flex-start" flexWrap="wrap" gap={1} mb={1.5}>
         <SoftBox>
           <SoftTypography variant="h6" fontWeight="bold">
-            {t("Occupancy by vehicle")}
+            {t("Occupancy by listing")}
           </SoftTypography>
           <SoftTypography variant="caption" color="text">
             {t("Share of days booked, and the revenue of those days.")}

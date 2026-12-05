@@ -52,7 +52,7 @@ export default async function HomePage() {
         homeData={homeData}
         sections={sections}
         heroTitle="Scooter, Car & Surf Rentals in Taghazout, Tamraght & Agadir"
-        heroSubtitle="Morocco's marketplace for verified rental companies. Compare scooters, cars, surf gear and activities, book for free and pay the company at pickup."
+        heroSubtitle="Morocco's marketplace for verified companies. Compare scooters, cars, surf gear and activities, book for free and pay the company at pickup or on site."
       />
     </MainLayout>
   );

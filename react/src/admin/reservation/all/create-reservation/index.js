@@ -22,6 +22,7 @@ import CrudService from "services/cruds-service";
 import { withBookingTime } from "utils/booking-time";
 import { rentalQuote } from "utils/rental-total";
 import { startsOnSite } from "utils/booking-kind";
+import { unitLabel } from "utils/listing-labels";
 
 // "New Reservation": the seller records a booking themselves (walk-in, phone, WhatsApp).
 // This page used to be empty. It posts to seller-reservations, which applies the same
@@ -261,7 +262,7 @@ function CreateReservation() {
                 <option value="">{listingsLoading ? t("Loading...") : t("Choose a listing")}</option>
                 {listings.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {l.title} · {l.price} MAD / {t("day")}
+                    {l.title} · {l.price} MAD / {unitLabel(t, l.per, l.category)}
                   </option>
                 ))}
               </select>
@@ -420,11 +421,14 @@ function CreateReservation() {
                 onChange={set("total")}
               />
               <SoftTypography variant="caption" color="text">
+                {/* One price (per trip, tour, hour, or a single day): no "1 days × 300 MAD" */}
                 {suggestedTotal
-                  ? quote && quote.total !== Math.round(nbDays * listing.price * 100) / 100
-                    ? t("Leave empty for {{total}} MAD ({{days}} days)", { days: nbDays, total: suggestedTotal })
-                    : t("Leave empty for {{days}} days × {{price}} MAD = {{total}} MAD", { days: nbDays, price: listing.price, total: suggestedTotal })
-                  : t("Leave empty to use the listing's daily price")}
+                  ? quote.total === Number(listing.price)
+                    ? t("Leave empty for {{total}} MAD", { total: suggestedTotal })
+                    : quote.total !== Math.round(nbDays * listing.price * 100) / 100
+                      ? t("Leave empty for {{total}} MAD ({{days}} days)", { days: nbDays, total: suggestedTotal })
+                      : t("Leave empty for {{days}} days × {{price}} MAD = {{total}} MAD", { days: nbDays, price: listing.price, total: suggestedTotal })
+                  : t("Leave empty to use the listing's price")}
               </SoftTypography>
               {fieldError("total")}
             </Grid>

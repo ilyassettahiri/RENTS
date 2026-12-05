@@ -162,7 +162,7 @@ export default function DetailCustomer() {
   }
 
   const attrs = customer?.attributes || {};
-  const customerName = attrs.name || `${attrs.first_name || ''} ${attrs.last_name || ''}`.trim() || t("Renter Profile");
+  const customerName = attrs.name || `${attrs.first_name || ''} ${attrs.last_name || ''}`.trim() || t("Customer profile");
 
   return (
     <SoftBox my={3}>
@@ -399,7 +399,7 @@ export default function DetailCustomer() {
             <Card sx={{ p: 2 }}>
               <SoftBox display="flex" justifyContent="space-between" alignItems="center" mb={1}>
                 <SoftTypography variant="h6" fontWeight="bold">
-                  {t("Renter Profile")}
+                  {t("Customer profile")}
                 </SoftTypography>
                 <Tooltip title={t("Edit customer")} placement="top" onClick={handleOpenDialog}>
                   <IconButton size="small" color="secondary">

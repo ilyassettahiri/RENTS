@@ -145,7 +145,7 @@ function OverdueCard({ items, locale }) {
           </SoftTypography>
         </SoftBox>
         <SoftTypography variant="caption" color="text" display="block" mb={0.5}>
-          {t("The return date has passed. Contact the customer, then tap Returned when the vehicle is back.")}
+          {t("The return date has passed. Contact the customer, then tap Returned once it is back.")}
         </SoftTypography>
         {items.map((item) => (
           <Row

@@ -45,7 +45,7 @@ class SellerReservationStatusMail extends Mailable implements ShouldQueue
             'ending_today' => '⏳ Rental Return Due Today - Booking #' . $id,
             'completed'    => '🎉 Rental Completed - Booking #' . $id,
             'upcoming'     => '📅 Upcoming Rental Confirmed - Booking #' . $id,
-            'overdue'      => '⚠️ Vehicle Not Returned - Booking #' . $id,
+            'overdue'      => '⚠️ Rental Not Returned - Booking #' . $id,
         ];
         $fallback = $this->lang === 'fr' ? 'Mise à jour de la réservation n°' . $id : 'Booking Status Update #' . $id;
 

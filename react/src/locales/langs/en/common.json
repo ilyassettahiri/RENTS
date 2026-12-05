@@ -532,5 +532,6 @@
   "\"{{name}}\" is larger than 25 MB.": "\"{{name}}\" is larger than 25 MB.",
   "personCount_one": "{{count}} person",
   "personCount_other": "{{count}} people",
-  "People": "People"
+  "People": "People",
+  "TourOuting": "tour"
 }

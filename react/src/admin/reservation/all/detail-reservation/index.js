@@ -162,8 +162,8 @@ function DetailReservation() {
       keep: "Keep reservation",
     },
     completed: {
-      title: "Vehicle returned?",
-      content: "The rental is marked as completed and the vehicle is free for new bookings.",
+      title: "Rental returned?",
+      content: "The rental is marked as completed and the listing can be booked again.",
       button: "Yes, returned",
       keep: "Not yet",
     },
@@ -338,6 +338,7 @@ function DetailReservation() {
                   category={attributes.category}
                   city={attributes.city}
                   price={attributes.price}
+                  per={attributes.per}
                   currency={attributes.currency}
                 />
 
@@ -383,7 +384,7 @@ function DetailReservation() {
           <Card sx={{ overflow: "visible", height: "100%" }}>
             <SoftBox p={2} display="flex" justifyContent="space-between" alignItems="center">
               <SoftTypography variant="h6" fontWeight="bold">
-                {t("Renter Details")}
+                {t("Customer details")}
               </SoftTypography>
               <Tooltip title={t("Edit reservation")} placement="top" onClick={handleOpenDialog}>
                 <IconButton size="small" color="secondary">

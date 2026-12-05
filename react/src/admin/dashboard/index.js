@@ -29,6 +29,7 @@ import AvailabilityCheck from "admin/dashboard/components/AvailabilityCheck";
 import DashboardHeader from "admin/dashboard/components/DashboardHeader";
 import GettingStarted from "admin/dashboard/components/GettingStarted";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
+import { unitLabel } from "utils/listing-labels";
 
 /**
  * Modern Stat Card Component
@@ -223,10 +224,10 @@ function ModernTopListings({ listings: allListings, title, t }) {
                           noWrap
                           display="block"
                         >
-                          {item.title || t("Untitled Vehicle")}
+                          {item.title || t("Untitled listing")}
                         </SoftTypography>
                         <SoftTypography variant="caption" color="text" fontWeight="medium">
-                          {formattedPrice} / {t("day")}
+                          {formattedPrice} / {unitLabel(t, item.per, item.category)}
                         </SoftTypography>
                       </SoftBox>
                     </SoftBox>

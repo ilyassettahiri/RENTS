@@ -31,7 +31,7 @@ export const DEFAULT_HELP_FAQS = {
       'pay-when',
       'booking',
       'Do I pay online?',
-      'No. Nothing is paid online on RENTS.ma. You pay the provider at pickup or delivery, in cash or as agreed with them.'
+      'No. Nothing is paid online on RENTS.ma. You pay the company at pickup or delivery, or on site for activities, in cash or as agreed with them.'
     ),
     faq(
       'price',
@@ -105,7 +105,7 @@ export const DEFAULT_HELP_FAQS_FR = {
       'pay-when',
       'booking',
       'Est-ce que je paie en ligne ?',
-      "Non. Rien n'est payé en ligne sur RENTS.ma. Vous payez le loueur à la prise en charge ou à la livraison, en espèces ou selon ce que vous convenez avec lui."
+      "Non. Rien n'est payé en ligne sur RENTS.ma. Vous payez la société à la prise en charge ou à la livraison, ou sur place pour les activités, en espèces ou selon ce que vous convenez avec elle."
     ),
     faq(
       'price',

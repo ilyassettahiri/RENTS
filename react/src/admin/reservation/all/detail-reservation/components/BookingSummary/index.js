@@ -7,6 +7,8 @@ import SoftTypography from "components/SoftTypography";
 import Divider from "@mui/material/Divider";
 import { useTranslation } from 'react-i18next';
 import { formatMAD } from 'admin/listing/all/product-price-sample';
+import { startsOnSite } from 'utils/booking-kind';
+import { unitLabel } from 'utils/listing-labels';
 
 function BookingSummary({ summary, rentalDays, reservationId = null }) {
   const { t, i18n } = useTranslation();
@@ -20,6 +22,9 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
   const totalAmount = summary.total ? parseFloat(summary.total) : 0;
   const totalPaid = summary.total_paid ? parseFloat(summary.total_paid) : 0;
   const remainingBalance = Math.max(0, totalAmount - totalPaid);
+  // Activities, tours, services are paid on site; prices per hour, trip, night... are not "/ day"
+  const onSite = startsOnSite(summary.category);
+  const perDay = ['day', ''].includes(String(summary.per || '').trim().toLowerCase());
 
   return (
     <SoftBox>
@@ -29,10 +34,10 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
 
       <SoftBox display="flex" justifyContent="space-between" mb={1}>
         <SoftTypography variant="button" color="text">
-          {t('Daily Rate')}{colon}
+          {t(perDay ? 'Daily Rate' : 'Price')}{colon}
         </SoftTypography>
         <SoftTypography variant="button" fontWeight="medium">
-          {money(pricePerDay)} / {t('day')}
+          {money(pricePerDay)} / {unitLabel(t, summary.per, summary.category)}
         </SoftTypography>
       </SoftBox>
 
@@ -49,7 +54,7 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
 
       <SoftBox display="flex" justifyContent="space-between" mb={1}>
         <SoftTypography variant="button" fontWeight="bold">
-          {t('Total Rental Fee')}{colon}
+          {t(onSite ? 'Total' : 'Total Rental Fee')}{colon}
         </SoftTypography>
         <SoftTypography variant="button" fontWeight="medium">
           {money(totalAmount)}
@@ -69,7 +74,7 @@ function BookingSummary({ summary, rentalDays, reservationId = null }) {
           showed no background, only an indent) */}
       <SoftBox display="flex" justifyContent="space-between" mt={2} p={1.5} bgColor={remainingBalance > 0 ? "rgba(234, 6, 6, 0.07)" : "grey-100"} borderRadius="md">
         <SoftTypography variant="subtitle2" fontWeight="bold">
-          {t('Due at Handover / Pickup')}{colon}
+          {t(onSite ? 'Due on site' : 'Due at Handover / Pickup')}{colon}
         </SoftTypography>
         <SoftTypography 
           variant="subtitle2" 

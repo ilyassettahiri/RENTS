@@ -64,7 +64,7 @@ export default function NotFoundView() {
     { href: `/${lang}/taghazout/motorcycle-rentals`, label: t('Scooter rentals in Taghazout') },
     { href: `/${lang}/agadir/car-rentals`, label: t('Car rentals in Agadir') },
     { href: `/${lang}/tamraght/surf-rentals`, label: t('Surfboard rentals in Tamraght') },
-    { href: `/${lang}/stores`, label: t('All rental shops') },
+    { href: `/${lang}/stores`, label: t('All companies') },
   ];
 
   // The server sends "Page not found", but after hydration Next.js applied the page's own metadata
@@ -107,7 +107,7 @@ export default function NotFoundView() {
           </Typography>
           <Typography sx={{ color: 'grey.400', lineHeight: 1.75, mb: 4 }}>
             {gone
-              ? t('The company removed it or it has been replaced. Similar rentals are still available:')
+              ? t('The company removed it or it has been replaced. Similar offers are still available:')
               : t('Sorry, we couldn’t find the page you’re looking for. It may have been moved or deleted.')}
           </Typography>
           {gone ? (

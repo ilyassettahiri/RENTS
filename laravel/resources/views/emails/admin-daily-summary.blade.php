@@ -151,7 +151,7 @@
                 <tr><td>{{ $tr('New bookings', 'Nouvelles réservations') }}</td><td class="v"><a href="{{ $admin }}/bookings/">{{ $y['bookings'] }}</a> · {{ $dh($y['booking_value']) }}</td></tr>
                 <tr><td>{{ $tr('Cancellations', 'Annulations') }}</td><td class="v">{{ $y['cancellations'] }}</td></tr>
                 <tr><td>{{ $tr('New customers', 'Nouveaux clients') }}</td><td class="v"><a href="{{ $admin }}/customers/">{{ $y['new_customers'] }}</a></td></tr>
-                <tr><td>{{ $tr('New store accounts', 'Nouveaux comptes loueurs') }}</td><td class="v"><a href="{{ $admin }}/sellers/">{{ $y['new_sellers'] }}</a></td></tr>
+                <tr><td>{{ $tr('New store accounts', 'Nouveaux comptes partenaires') }}</td><td class="v"><a href="{{ $admin }}/sellers/">{{ $y['new_sellers'] }}</a></td></tr>
                 <tr><td>{{ $tr('New listings', 'Nouvelles annonces') }}</td><td class="v"><a href="{{ $admin }}/listings/">{{ $y['new_listings'] }}</a></td></tr>
                 <tr><td>{{ $tr('Subscription payments', 'Paiements d\'abonnement') }}</td><td class="v"><a href="{{ $admin }}/payments/">{{ $y['payments'] }}</a> · {{ $dh($y['payments_amount']) }}</td></tr>
             </table>

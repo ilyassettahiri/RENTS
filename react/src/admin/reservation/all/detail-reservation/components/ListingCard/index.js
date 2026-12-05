@@ -7,8 +7,9 @@ import SoftBox from "components/SoftBox";
 import SoftTypography from "components/SoftTypography";
 import SoftBadge from "components/SoftBadge";
 import LISTING_PLACEHOLDER from "utils/listing-placeholder";
+import { unitLabel, categoryLabel } from "utils/listing-labels";
 
-function ListingCard({ title, picture, category, city, price, currency }) {
+function ListingCard({ title, picture, category, city, price, per, currency }) {
   const { t, i18n } = useTranslation();
   const imageSource = picture 
     ? `${process.env.REACT_APP_IMAGE_LISTING_SMALL || ''}${picture}`
@@ -42,12 +43,12 @@ function ListingCard({ title, picture, category, city, price, currency }) {
           <SoftBox display="flex" flexDirection="column" justifyContent="center">
             {category && (
               <SoftBox mb={0.5}>
-                <SoftBadge badgeContent={category} color="dark" variant="caption" size="xs" />
+                <SoftBadge badgeContent={categoryLabel(t, category)} color="dark" variant="caption" size="xs" />
               </SoftBox>
             )}
 
             <SoftTypography variant="h5" fontWeight="bold" color="dark" gutterBottom>
-              {title || "Untitled Vehicle / Property"}
+              {title || t("Untitled listing")}
             </SoftTypography>
 
             <SoftBox display="flex" alignItems="center" gap={2}>
@@ -58,7 +59,7 @@ function ListingCard({ title, picture, category, city, price, currency }) {
               )}
 
               <SoftTypography variant="subtitle2" fontWeight="medium" >
-                {formattedPrice} / {t("day")}
+                {formattedPrice} / {unitLabel(t, per, category)}
               </SoftTypography>
             </SoftBox>
           </SoftBox>
@@ -74,6 +75,7 @@ ListingCard.propTypes = {
   category: PropTypes.string,
   city: PropTypes.string,
   price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  per: PropTypes.string,
   currency: PropTypes.string,
 };
 

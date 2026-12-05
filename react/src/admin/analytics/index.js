@@ -191,7 +191,7 @@ export default function Analytics() {
         <Grid item xs={12} md={6}>
           <Card sx={{ p: 3, height: "100%" }}>
             <SoftTypography variant="h6" fontWeight="bold" mb={2}>
-              {t("Renters by Nationality")}
+              {t("Customers by nationality")}
             </SoftTypography>
 
             {nationalities.length === 0 ? (
@@ -208,7 +208,7 @@ export default function Analytics() {
                       🌐 {countryName(item.nationality, i18n.language)}
                     </SoftTypography>
                     <SoftTypography variant="button" fontWeight="bold" color="info">
-                      {item.count} {item.count === 1 ? t("Renter") : t("Renters")}
+                      {item.count} {item.count === 1 ? t("customer") : t("customers")}
                     </SoftTypography>
                   </SoftBox>
                 ))}

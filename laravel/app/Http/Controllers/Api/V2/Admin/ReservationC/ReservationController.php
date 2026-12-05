@@ -151,6 +151,11 @@ class ReservationController extends JsonApiController
                     'price' => $listing->price ?? 0,
                     'picture' => $listing->picture ?? null,
                     'currency' => $listing->currency ?? 'MAD',
+                    // The portal's booking page reads these (Start / End for activities, tours and
+                    // services, "/ hour" or "/ night" after the price); they were never sent, so every
+                    // booking showed as a rental (Picked up / Returned, "Vehicle returned?")
+                    'category' => $listing->category ?? null,
+                    'per' => $listing->per ?? null,
 
                     // One-tap review links (no account needed, same as the review email) for the
                     // WhatsApp "Thank you" message, once the rental is completed and not yet reviewed.

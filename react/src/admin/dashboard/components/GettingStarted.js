@@ -104,7 +104,7 @@ export default function GettingStarted() {
       key: "listing",
       done: listings.length > 0,
       title: t("Create your first listing"),
-      hint: t("A vehicle or activity, with its price per day."),
+      hint: t("A rental or an activity, with its price."),
       action: t("Create listing"),
       to: "/listing/create-listing",
     },

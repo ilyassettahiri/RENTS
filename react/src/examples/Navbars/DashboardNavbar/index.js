@@ -198,9 +198,9 @@ export function DashboardNavbar({ userDetails }) {
         if (notification.type === "active") {
           notifTitle = t("Rental Active");
         } else if (notification.type === "ending_today") {
-          notifTitle = t("Checkout Today");
+          notifTitle = t("Return today");
         } else if (notification.type === "overdue") {
-          notifTitle = t("Vehicle not returned");
+          notifTitle = t("Rental not returned");
         } else if (notification.type === "canceled") {
           // a customer cancelled their booking on rents.ma
           notifTitle = t("Booking cancelled by the customer");

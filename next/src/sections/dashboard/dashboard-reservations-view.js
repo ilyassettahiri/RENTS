@@ -270,7 +270,7 @@ export default function DashboardReservationsPage() {
             {t('No bookings yet')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, mx: 'auto', mb: 3 }}>
-            {t('When you book a scooter, car or surfboard, it will appear here with its dates and the shop contact.')}
+            {t('When you book a rental or an activity, it will appear here with its dates and the company contact details.')}
           </Typography>
           <Button
             component={RouterLink}

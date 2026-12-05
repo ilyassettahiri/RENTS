@@ -156,7 +156,7 @@ export default async function HomePage() {
 
       <HomeView listedCategories={listedCategories}
         heroTitle="Location de scooters, voitures et matériel de surf à Taghazout, Tamraght et Agadir"
-        heroSubtitle="La place de marché marocaine des loueurs vérifiés. Comparez scooters, voitures, matériel de surf et activités, réservez gratuitement et payez le loueur sur place."
+        heroSubtitle="La place de marché marocaine des sociétés vérifiées. Comparez scooters, voitures, matériel de surf et activités, réservez gratuitement et payez la société sur place."
         sections={sections}
         homeData={homeData ? { data: slimListingsForCards(homeData.data), popular: slimListingsForCards(homeData.popular || []) } : null} />
 
