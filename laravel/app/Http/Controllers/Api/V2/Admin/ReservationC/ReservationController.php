@@ -321,7 +321,9 @@ class ReservationController extends JsonApiController
         // its dates again: refuse if another booking of the listing took them meanwhile. Before,
         // this could double-book a vehicle. Same lock and rule as checkout and manual bookings.
         $blocking = ['pending', 'upcoming', 'starting_today', 'active', 'ending_today', 'overdue'];
-        $reopening = in_array($status, $blocking, true) && !in_array($previousStatus, $blocking, true);
+        $reopening = in_array($status, $blocking, true) && !in_array($previousStatus, $blocking, true)
+            // Activities, tours, excursions, services take several bookings per date: nothing to check
+            && !\App\Support\BookingKind::onSite(optional($reservation->listing)->category);
 
         $saved = \Illuminate\Support\Facades\DB::transaction(function () use ($reservation, $status, $previousStatus, $reopening, $blocking) {
             if ($reopening) {

@@ -664,6 +664,12 @@ class ReservationFrontController extends Controller
      */
     private function hasOverlappingReservation($listingId, Carbon $start, Carbon $end): bool
     {
+        // Activities, tours, excursions, services: several customers can book the same date (a
+        // group outing, not one vehicle). The company rejects or cancels a booking when it's full.
+        if (\App\Support\BookingKind::onSite(Listing::whereKey($listingId)->value('category'))) {
+            return false;
+        }
+
         return Reservation::where('listing_id', $listingId)
             ->whereIn('status', self::BLOCKING_STATUSES)
             ->where('reservationstart', '<', $end->format('Y-m-d H:i:s'))

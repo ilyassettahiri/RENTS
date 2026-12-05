@@ -57,6 +57,8 @@ class SellerReservationController extends Controller
             'total_paid'       => 'nullable|numeric|min:0',
             'payment_method'   => 'nullable|string|in:ondelivery,bank_transfer',
             'notify_customer'  => 'nullable|boolean',
+            // number of people (activities, tours, services); 1 when not sent, as before
+            'persons'          => 'nullable|integer|min:1|max:50',
         ], [
             'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
         ]);
@@ -129,7 +131,7 @@ class SellerReservationController extends Controller
             'email'            => $email,
             'phone'            => $data['phone'],
             'nationality'      => $data['nationality'] ?? null,
-            'persons'          => 1,
+            'persons'          => (int) ($data['persons'] ?? 1),
             'payment_method'   => $data['payment_method'] ?? 'ondelivery',
             'payment_status'   => $paymentStatus,
             'status'           => $status,
@@ -210,6 +212,7 @@ class SellerReservationController extends Controller
             // empty for walk-in bookings made without an email (it refused every edit of those)
             'email'            => 'sometimes|nullable|email|max:255',
             'phone'            => ['sometimes', 'string', 'regex:/^\+[1-9]\d{6,14}$/', 'max:20'],
+            'persons'          => 'sometimes|integer|min:1|max:50',
         ], [
             'phone.regex' => 'Enter the phone number with its country code, e.g. +212 6 12 34 56 78.',
         ]);
@@ -230,7 +233,7 @@ class SellerReservationController extends Controller
             'total_paid'       => $paid,
             'payment_status'   => $paid <= 0 ? 'unpaid' : ($paid >= $total ? 'paid' : 'deposit_paid'),
         ];
-        foreach (['first_name', 'last_name', 'email', 'phone'] as $field) {
+        foreach (['first_name', 'last_name', 'email', 'phone', 'persons'] as $field) {
             if (array_key_exists($field, $data)) {
                 $changes[$field] = $data[$field];
             }
@@ -274,6 +277,12 @@ class SellerReservationController extends Controller
 
     private function overlaps(int $listingId, Carbon $start, Carbon $end, ?int $ignoreId = null): bool
     {
+        // Activities, tours, excursions, services: several customers can book the same date (a
+        // group outing, not one vehicle). The company rejects or cancels a booking when it's full.
+        if (\App\Support\BookingKind::onSite(Listing::whereKey($listingId)->value('category'))) {
+            return false;
+        }
+
         return Reservation::where('listing_id', $listingId)
             ->whereIn('status', self::BLOCKING_STATUSES)
             ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))

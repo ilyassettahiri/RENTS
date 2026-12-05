@@ -124,7 +124,7 @@
             <span class="badge-new">{{ $tr('New Reservation', 'Nouvelle réservation') }}</span>
             <h2>{{ $tr('You got a new booking! 🎉', 'Vous avez une nouvelle réservation ! 🎉') }}</h2>
             <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
-            <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('A customer has just booked your listing:', 'Un client vient de réserver votre annonce :') }} <strong>{{ $reservation->listing->title ?? $tr('Your listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
@@ -132,7 +132,7 @@
                     <span class="value">#{{ $reservation->id }}</span>
                 </div>
                 <div class="details-row">
-                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
+                    <span class="label">{{ $tr('Customer name:', 'Nom du client :') }}</span>
                     <span class="value">{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</span>
                 </div>
                 <div class="details-row">
@@ -150,7 +150,8 @@
                     <span class="value">{{ $date($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
-                @if(!empty($reservation->persons))
+                {{-- Number of people: always on site; rentals are booked as 1, so only when more --}}
+                @if((int) $reservation->persons > ($onSite ? 0 : 1))
                 <div class="details-row">
                     <span class="label">{{ $tr('Persons:', 'Personnes :') }}</span>
                     <span class="value">{{ $reservation->persons }}</span>

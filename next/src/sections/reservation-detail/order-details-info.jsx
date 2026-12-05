@@ -43,6 +43,8 @@ const STATUS_LABELS = {
   rejected: 'Declined',
 };
 const PAYMENT_LABELS = { ondelivery: 'Pay at pickup', cash: 'Pay at pickup', creditcard: 'Card' };
+// Activities, tours, services: paid on site (it said "Paiement au loueur à la prise en charge")
+const PAYMENT_LABELS_ON_SITE = { ...PAYMENT_LABELS, ondelivery: 'Pay on site', cash: 'Pay on site' };
 
 
 // onSite: activities, tours and services, where the address is a meeting point, not a pickup
@@ -95,13 +97,13 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
   // this page from the pickup reminder; it showed only the owner's name and a plain number)
   const renderSeller = (
     <>
-      <CardHeader title={t('Rental Provider')} />
+      <CardHeader title={t(onSite ? 'companyCardTitleStart' : 'Rental Provider')} />
       <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
-            {t('Host / Agency')}
+            {t(onSite ? 'Provider' : 'Host / Agency')}
           </Box>
-          <Typography variant="subtitle2">{seller?.name || t('Rental company')}</Typography>
+          <Typography variant="subtitle2">{seller?.name || t(onSite ? 'The provider' : 'Rental company')}</Typography>
         </Stack>
 
         {seller?.phone && (
@@ -185,7 +187,13 @@ export function OrderDetailsInfo({ customer, seller, paymentMethod, status, list
           </Box>
           <Stack direction="row" alignItems="center" spacing={1}>
             <Iconify icon="solar:wallet-money-bold-duotone" width={20} />
-            <Box>{t(PAYMENT_LABELS[String(paymentMethod || '').toLowerCase()] || paymentMethod || 'Pay at pickup')}</Box>
+            <Box>
+              {t(
+                (onSite ? PAYMENT_LABELS_ON_SITE : PAYMENT_LABELS)[String(paymentMethod || '').toLowerCase()] ||
+                  paymentMethod ||
+                  (onSite ? 'Pay on site' : 'Pay at pickup')
+              )}
+            </Box>
           </Stack>
         </Stack>
       </Stack>

@@ -16,6 +16,7 @@ import FormField from "admin/components/FormField";
 
 import { toast } from "components/snackbar";
 import HttpService from "services/http.service";
+import { startsOnSite } from "utils/booking-kind";
 
 // "Edit reservation": change the dates (e.g. an extension), the price, the amount paid and the
 // customer's contact details (PATCH seller-reservations/{id}). It replaces a leftover
@@ -37,6 +38,8 @@ export default function EditReservationDialog({ open, onClose, reservationId, at
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const finished = FINISHED.includes(attributes.status);
+  // Activities, tours, services: the number of people can be corrected
+  const onSite = startsOnSite(attributes.category);
 
   const initial = () => ({
     reservationstart: toLocalInput(attributes.reservationstart),
@@ -47,6 +50,7 @@ export default function EditReservationDialog({ open, onClose, reservationId, at
     last_name: attributes.last_name || "",
     phone: attributes.phone || "",
     email: attributes.email || "",
+    persons: attributes.persons ? String(attributes.persons) : "1",
   });
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState({});
@@ -80,6 +84,7 @@ export default function EditReservationDialog({ open, onClose, reservationId, at
         email: form.email,
         phone: form.phone,
       };
+      if (onSite) payload.persons = Math.min(50, Math.max(1, Number(form.persons) || 1));
       if (!finished) {
         // Send with the time zone: the inputs are in the seller's local time, the server stores
         // UTC. Without it every save moved the booking by the UTC offset (1 hour in Morocco).
@@ -133,6 +138,12 @@ export default function EditReservationDialog({ open, onClose, reservationId, at
             <FormField label={t("End")} type="datetime-local" value={form.reservationsend} onChange={set("reservationsend")} disabled={finished} />
             {err("reservationsend")}
           </Grid>
+          {onSite && (
+            <Grid item xs={12} sm={6}>
+              <FormField label={t("People")} type="number" inputProps={{ min: 1, max: 50 }} value={form.persons} onChange={set("persons")} />
+              {err("persons")}
+            </Grid>
+          )}
         </Grid>
 
         <SoftTypography variant="h6" mt={3} mb={1}>

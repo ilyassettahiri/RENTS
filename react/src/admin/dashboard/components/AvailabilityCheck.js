@@ -12,6 +12,7 @@ import SoftTypography from "components/SoftTypography";
 
 import CrudService from "services/cruds-service";
 import { withBookingTime } from "utils/booking-time";
+import { startsOnSite } from "utils/booking-kind";
 
 // "Check availability" on the dashboard: a customer asks "is it free from Friday to Sunday?",
 // the seller picks the dates and sees which listings are free (with the price for those
@@ -77,7 +78,8 @@ export default function AvailabilityCheck() {
           .filter((b) => new Date(b.reservationstart) < end && new Date(b.reservationsend) > start)
           .sort((x, y) => new Date(x.reservationstart) - new Date(y.reservationstart));
         const item = { id: l.id, title: a.title || `#${l.id}`, price: Number(a.price) || 0, clash };
-        (clash.length ? busy : free).push(item);
+        // Activities, tours, services take several bookings per date: always free
+        (clash.length && !startsOnSite(a.category) ? busy : free).push(item);
       });
     free.sort((x, y) => x.title.localeCompare(y.title));
     return { free, busy };

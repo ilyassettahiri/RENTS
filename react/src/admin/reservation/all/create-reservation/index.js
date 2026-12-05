@@ -21,6 +21,7 @@ import { toast } from "components/snackbar";
 import CrudService from "services/cruds-service";
 import { withBookingTime } from "utils/booking-time";
 import { rentalQuote } from "utils/rental-total";
+import { startsOnSite } from "utils/booking-kind";
 
 // "New Reservation": the seller records a booking themselves (walk-in, phone, WhatsApp).
 // This page used to be empty. It posts to seller-reservations, which applies the same
@@ -59,7 +60,7 @@ function days(start, end) {
 }
 
 function CreateReservation() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -78,6 +79,7 @@ function CreateReservation() {
           weekly_price: l.attributes?.weekly_price,
           monthly_price: l.attributes?.monthly_price,
           status: l.attributes?.status,
+          category: l.attributes?.category,
         }))
         .filter((l) => l.status !== "inactive"),
     [listingsData]
@@ -101,6 +103,7 @@ function CreateReservation() {
     total_paid: "",
     payment_method: "ondelivery",
     notify_customer: true,
+    persons: "1",
   });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState(null);
@@ -146,6 +149,8 @@ function CreateReservation() {
 
   const listing = listings.find((l) => String(l.id) === String(form.listing_id));
   const nbDays = days(form.reservationstart, form.reservationsend);
+  // Activities, tours, services: the number of people (rentals are saved as 1, as before)
+  const onSite = startsOnSite(listing?.category);
 
   // Live availability: warn before saving if the listing is already booked for these dates,
   // and offer the listings that are free (the server still checks on save).
@@ -159,14 +164,20 @@ function CreateReservation() {
       .map((r) => r.attributes || {})
       .filter((a) => BLOCKING.includes(a.status) && a.reservationstart && a.reservationsend)
       .filter((a) => new Date(a.reservationstart) < endDate && new Date(a.reservationsend) > startDate);
-    const busyIds = new Set(active.map((a) => String(a.listing_id)));
+    // Activities, tours, services take several bookings per date: never "already booked"
+    const onSiteIds = new Set(listings.filter((l) => startsOnSite(l.category)).map((l) => String(l.id)));
+    const busyIds = new Set(active.map((a) => String(a.listing_id)).filter((id) => !onSiteIds.has(id)));
     return {
-      clashes: form.listing_id ? active.filter((a) => String(a.listing_id) === String(form.listing_id)) : [],
+      clashes: form.listing_id && !onSite ? active.filter((a) => String(a.listing_id) === String(form.listing_id)) : [],
       free: listings.filter((l) => !busyIds.has(String(l.id)) && String(l.id) !== String(form.listing_id)),
     };
   }, [bookingsData, form.listing_id, form.reservationstart, form.reservationsend, listings]); // eslint-disable-line react-hooks/exhaustive-deps
+  // In the portal's language (it used the browser's: "Sep 2, 09:00 AM" on the French page)
   const fmtDate = (iso) =>
-    new Date(iso).toLocaleString(undefined, withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
+    new Date(iso).toLocaleString(
+      i18n.language === "fr" ? "fr-FR" : "en-GB",
+      withBookingTime(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    );
   // Same total the server saves when "Total" is left empty (weekly / monthly prices, per week...)
   const quote = listing && nbDays ? rentalQuote(listing, nbDays) : null;
   const suggestedTotal = quote ? quote.total : 0;
@@ -189,6 +200,7 @@ function CreateReservation() {
         nationality: form.nationality || undefined,
         email: form.email.trim() || undefined,
         notify_customer: form.notify_customer && Boolean(form.email.trim()),
+        persons: onSite ? Math.min(50, Math.max(1, Number(form.persons) || 1)) : undefined,
       };
       const res = await CrudService.createSellerReservation(payload);
       toast.success(t("Reservation created"));
@@ -222,7 +234,12 @@ function CreateReservation() {
         <SoftBox p={3}>
           <SoftTypography variant="h5">{t("New reservation")}</SoftTypography>
           <SoftTypography variant="button" color="text" fontWeight="regular">
-            {t("Record a booking taken in person, by phone or on WhatsApp. The dates are blocked on your listing.")}
+            {/* Activities, tours, services take several bookings per date: nothing gets blocked */}
+            {t(
+              onSite
+                ? "Record a booking taken in person, by phone or on WhatsApp."
+                : "Record a booking taken in person, by phone or on WhatsApp. The dates are blocked on your listing."
+            )}
           </SoftTypography>
 
           {message && (
@@ -258,6 +275,12 @@ function CreateReservation() {
               <FormField label={t("End")} type="datetime-local" value={form.reservationsend} onChange={set("reservationsend")} />
               {fieldError("reservationsend")}
             </Grid>
+            {onSite && (
+              <Grid item xs={12} sm={6}>
+                <FormField label={t("People")} type="number" inputProps={{ min: 1, max: 50 }} value={form.persons} onChange={set("persons")} />
+                {fieldError("persons")}
+              </Grid>
+            )}
           </Grid>
 
           {form.reservationstart && form.reservationsend && !datesValid && (

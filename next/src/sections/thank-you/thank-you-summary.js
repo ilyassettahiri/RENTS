@@ -176,7 +176,7 @@ export default function ThankYouSummary({ reservation }) {
               {t(startsOnSite(attributes?.listing?.category || attributes?.category)
                 ? '{{name}} will contact you to confirm the time and meeting point. You can also message them now.'
                 : '{{name}} will contact you to confirm the delivery or pickup. You can also message them now.', {
-                name: attributes.seller.name || t('The rental company'),
+                name: attributes.seller.name || t(onSiteDates ? 'The provider' : 'The rental company'),
                 // React escapes text itself; i18next's escaping showed "Surf &amp; Ride"
                 interpolation: { escapeValue: false },
               })}

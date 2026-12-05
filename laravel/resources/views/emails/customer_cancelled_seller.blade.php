@@ -109,6 +109,8 @@
         // Store owner's language (set by the mail class: User::sellerLocale). These emails were English only.
         $fr = ($lang ?? 'en') === 'fr';
         $tr = fn ($en, $frText) => $fr ? $frText : $en;
+        // Activities, tours, services (App\Support\BookingKind): several bookings per date, no dates to free
+        $onSite = \App\Support\BookingKind::onSite(optional($reservation->listing)->category);
         $date = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
         // "300 MAD", cents only when there are some: same as the portal and the customer emails
         $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
@@ -120,8 +122,8 @@
         <div class="content">
             <span class="badge-cancelled">{{ $tr('Cancellation Notice', 'Annulation') }}</span>
             <h2>{{ $tr('Reservation #' . $reservation->id . ' has been cancelled', 'La réservation n°' . $reservation->id . ' a été annulée') }}</h2>
-            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Renter', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
+            <p>{{ $tr('The customer', 'Le client') }} <strong>{{ \App\Support\PersonName::display($reservation->name) ?? $tr('Customer', 'Client') }}</strong> {{ $tr('has cancelled their reservation for:', 'a annulé sa réservation pour :') }} <strong>{{ $reservation->listing->title ?? $tr('Your listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="details-box">
                 <div class="details-row">
@@ -144,9 +146,12 @@
                 @endif
             </div>
 
+            {{-- Not for activities, tours, services: their dates were never blocked --}}
+            @unless($onSite)
             <div class="info-alert">
                 💡 <strong>{{ $tr('Calendar Unlocked:', 'Calendrier libéré :') }}</strong> {{ $tr('Your calendar dates for this listing have been freed up automatically so other customers can book them.', 'les dates de cette annonce ont été libérées automatiquement : d\'autres clients peuvent les réserver.') }}
             </div>
+            @endunless
 
             <div class="btn-wrapper">
                 <a href="https://accounts.rents.ma/reservation/detail-reservation/{{ $reservation->id }}" class="btn">{{ $tr('View Reservation Details', 'Voir la réservation') }}</a>

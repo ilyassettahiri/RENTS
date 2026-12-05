@@ -36,7 +36,7 @@ import LISTING_PLACEHOLDER from "utils/listing-placeholder";
 function ModernStatCard({ title, count, icon, percentage, isPrice = false }) {
   const { i18n } = useTranslation();
   // MAD like the rest of the dashboard (it said "DH" with decimals here)
-  const formattedCount = isPrice ? formatMAD(Math.round(parseFloat(count || 0)), i18n.language) : (count || 0).toLocaleString();
+  const formattedCount = isPrice ? formatMAD(Math.round(parseFloat(count || 0)), i18n.language) : (count || 0).toLocaleString(i18n.language === "fr" ? "fr-FR" : "en-GB");
 
   return (
     <Card

@@ -2117,5 +2117,6 @@
   "Booking reminder": "Rappel de réservation",
   "personCount_one": "{{count}} personne",
   "personCount_other": "{{count}} personnes",
-  "People": "Personnes"
+  "People": "Personnes",
+  "Record a booking taken in person, by phone or on WhatsApp.": "Enregistrez une réservation prise sur place, par téléphone ou sur WhatsApp."
 }

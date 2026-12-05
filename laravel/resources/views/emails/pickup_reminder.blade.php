@@ -155,7 +155,7 @@
                 </div>
                 @unless(optional($reservation->listing)->isPerBooking())
                 <div class="details-row">
-                    <span class="label">{{ $tr('Return Date:', 'Retour :') }}</span>
+                    <span class="label">{{ $onSite ? $tr('End:', 'Fin :') : $tr('Return Date:', 'Retour :') }}</span>
                     <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
                 @endunless

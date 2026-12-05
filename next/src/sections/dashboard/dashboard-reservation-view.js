@@ -221,7 +221,10 @@ export default function DashboardReservationPage({ params }) {
         <DialogTitle>{t('Cancel this booking?')}</DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
-            {t('The company will be told by email and the dates will be freed. This cannot be undone.')}
+            {/* Activities, tours, services take several bookings per date: no dates to free */}
+            {t(startsOnSite(reservationData.listing?.category)
+              ? 'The company will be told by email. This cannot be undone.'
+              : 'The company will be told by email and the dates will be freed. This cannot be undone.')}
           </Typography>
           <TextField
             fullWidth

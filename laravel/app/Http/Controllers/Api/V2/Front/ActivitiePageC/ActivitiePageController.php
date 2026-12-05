@@ -71,7 +71,9 @@ class ActivitiePageController extends JsonApiController
         ->where('url', $url)
         ->firstOrFail(); // Throws 404 naturally if bad URL path requested
 
-        $reservations = $listing->reservation()->orderBy('reservationstart')->get();
+        // No booked dates: several customers can book the same date (see BookingKind::onSite). It also
+        // sent every booking, cancelled ones included, which greyed out dates that were free.
+        $reservations = collect();
         $reviewslistings = $listing->review()->orderBy('created_at')->get();
 
         $user = $listing->user;

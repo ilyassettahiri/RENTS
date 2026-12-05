@@ -35,7 +35,7 @@ class CustomerCancelledSellerMail extends Mailable implements ShouldQueue
     {
         $subject = $this->lang === 'fr'
             ? '❌ Réservation n°' . $this->reservation->id . ' annulée par le client - RENTS.ma'
-            : '❌ Booking Cancelled by Renter #' . $this->reservation->id . ' - RENTS.ma';
+            : '❌ Booking #' . $this->reservation->id . ' cancelled by the customer - RENTS.ma';
 
         return $this->subject($subject)
                     ->view('emails.customer_cancelled_seller');

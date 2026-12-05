@@ -142,13 +142,13 @@
             @if($status === 'active')
                 <span class="badge-approved">✓ {{ $tr('Listing Approved', 'Annonce approuvée') }}</span>
                 <h2>{{ $tr('Your listing is now live! 🚀', 'Votre annonce est en ligne ! 🚀') }}</h2>
-                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Great news! Your listing', 'Bonne nouvelle ! Votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong> {{ $tr('has passed admin review and is now published on', 'a été validée et est maintenant publiée sur') }} <strong>RENTS.ma</strong>.</p>
+                <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Great news! Your listing', 'Bonne nouvelle ! Votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Your listing', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong> {{ $tr('has passed admin review and is now published on', 'a été validée et est maintenant publiée sur') }} <strong>RENTS.ma</strong>.</p>
             @else
                 <span class="badge-rejected">⚠️ {{ $tr('Action Required', 'Action requise') }}</span>
                 <h2>{{ $tr('Updates needed for your listing', 'Modifications nécessaires pour votre annonce') }}</h2>
-                <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-                <p>{{ $tr('Our moderation team reviewed your listing', 'Notre équipe a examiné votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Rental Item', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong>{{ $tr(', but we need a few updates before it can go live.', ', mais quelques modifications sont nécessaires avant sa mise en ligne.') }}</p>
+                <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
+                <p>{{ $tr('Our moderation team reviewed your listing', 'Notre équipe a examiné votre annonce') }} <strong>{{ $fr ? '« ' : '"' }}{{ $listing->title ?? $tr('Your listing', 'Votre annonce') }}{{ $fr ? ' »' : '"' }}</strong>{{ $tr(', but we need a few updates before it can go live.', ', mais quelques modifications sont nécessaires avant sa mise en ligne.') }}</p>
 
                 @if(!empty($reason))
                     <div class="reason-box">
@@ -161,7 +161,7 @@
             <div class="details-box">
                 <div class="details-row">
                     <span class="label">{{ $tr('Listing Title:', 'Titre :') }}</span>
-                    <span class="value">{{ $listing->title ?? $tr('Rental Listing', 'Votre annonce') }}</span>
+                    <span class="value">{{ $listing->title ?? $tr('Your listing', 'Votre annonce') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Category:', 'Catégorie :') }}</span>

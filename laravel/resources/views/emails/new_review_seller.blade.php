@@ -127,8 +127,8 @@
         <div class="content">
             <span class="badge-review">{{ $tr('New Customer Review', 'Nouvel avis client') }}</span>
             <h2>{{ $tr('You\'ve got new feedback! ⭐', 'Vous avez reçu un nouvel avis ! ⭐') }}</h2>
-            <p>{{ $tr('Hello Host,', 'Bonjour,') }}</p>
-            <p>{{ $tr('A customer has just left a review for your listing:', 'Un client vient de laisser un avis sur votre annonce :') }} <strong>{{ $review->listing->title ?? $tr('Rental Item', 'Votre annonce') }}</strong>.</p>
+            <p>{{ $tr('Hello,', 'Bonjour,') }}</p>
+            <p>{{ $tr('A customer has just left a review for your listing:', 'Un client vient de laisser un avis sur votre annonce :') }} <strong>{{ $review->listing->title ?? $tr('Your listing', 'Votre annonce') }}</strong>.</p>
 
             <div class="stars">
                 @for ($i = 1; $i <= 5; $i++)
@@ -151,8 +151,8 @@
 
             <div class="details-box">
                 <div class="details-row">
-                    <span class="label">{{ $tr('Renter Name:', 'Nom du client :') }}</span>
-                    <span class="value">{{ \App\Support\PersonName::display($review->user->name ?? $review->author_name) ?? $tr('Verified Renter', 'Client vérifié') }}</span>
+                    <span class="label">{{ $tr('Customer name:', 'Nom du client :') }}</span>
+                    <span class="value">{{ \App\Support\PersonName::display($review->user->name ?? $review->author_name) ?? $tr('Verified customer', 'Client vérifié') }}</span>
                 </div>
                 <div class="details-row">
                     <span class="label">{{ $tr('Listing:', 'Annonce :') }}</span>
