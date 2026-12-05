@@ -83,6 +83,15 @@ function QA({ qa, onQaChange, category }) {
   
    return (
     <SoftBox>
+      {/* Title: the card started straight with "Question 1", without saying what it is for */}
+      <SoftBox mb={2}>
+        <SoftTypography variant="h6" fontWeight="bold">
+          {t("Frequently asked questions (optional)")}
+        </SoftTypography>
+        <SoftTypography variant="caption" color="text" display="block">
+          {t("Shown on your listing page. Answer what customers often ask you.")}
+        </SoftTypography>
+      </SoftBox>
       <SoftBox>
         <Grid container spacing={3}>
           {/* Q & A - A */}

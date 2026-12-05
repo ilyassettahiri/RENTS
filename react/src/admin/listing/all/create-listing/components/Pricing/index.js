@@ -49,7 +49,7 @@ function Pricing({ pricing, onPricingChange }) {
 
             {pricing.phone.error && (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {pricing.phone.textError || "Phone number is required"}
+                {t(pricing.phone.textError || "Phone number is required")}
               </SoftTypography>
             )}
           </Grid>
@@ -71,7 +71,7 @@ function Pricing({ pricing, onPricingChange }) {
 
             {pricing.price.error ? (
               <SoftTypography variant="caption" color="error" fontWeight="light">
-                {pricing.price.textError || "Valid price is required"}
+                {t(pricing.price.textError || "Price is required.")}
               </SoftTypography>
             ) : longStay && (
               <SoftTypography variant="caption" color="text" fontWeight="regular" display="block" lineHeight={1.3}>

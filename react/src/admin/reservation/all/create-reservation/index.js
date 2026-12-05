@@ -26,15 +26,16 @@ import { rentalQuote } from "utils/rental-total";
 // This page used to be empty. It posts to seller-reservations, which applies the same
 // double-booking check as the public site and only emails the customer if asked to.
 
+// Same look as the form's other fields (grey fill, 54px): the selects were smaller and white
 const selectStyle = {
   width: "100%",
-  height: "40px",
+  height: "54px",
   padding: "0 12px",
-  border: "1px solid #d2d6da",
-  borderRadius: "0.5rem",
+  border: "1px solid #e7e7e7",
+  borderRadius: "8px",
   fontSize: "0.875rem",
   color: "#495057",
-  background: "#fff",
+  background: "#f8f9fa",
 };
 
 function Label({ children, required = true }) {

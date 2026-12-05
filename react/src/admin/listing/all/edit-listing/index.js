@@ -833,7 +833,7 @@ function EditListing() {
     if (value.trim().length > 0) {
       if (value.length > 255) {
         error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+        textError = "Use 255 characters or fewer.";
       } else if (urlPattern.test(value)) {
         error = true;
         textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
@@ -863,7 +863,7 @@ function EditListing() {
     if (value.trim().length > 0) {
       if (value.length > 255) {
         error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+        textError = "Use 255 characters or fewer.";
       } else if (urlPattern.test(value)) {
         error = true;
         textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
@@ -900,10 +900,10 @@ function EditListing() {
         if (value.trim().length > 0) {
           if (value.length > 255) {
             error = true;
-            textError = `${name} cannot exceed 255 characters.`;
+            textError = "Use 255 characters or fewer.";
           } else if (urlPattern.test(value)) {
             error = true;
-            textError = `${name} cannot contain URLs.`;
+            textError = "Links are not allowed here.";
           }
         }
       }
@@ -916,7 +916,7 @@ function EditListing() {
             textError = `${name} cannot exceed 2055 characters.`;
           } else if (urlPattern.test(value)) {
             error = true;
-            textError = `${name} cannot contain URLs.`;
+            textError = "Links are not allowed here.";
           } else if (imgPattern.test(value)) {
             error = true;
             textError = `${name} cannot contain images.`;
@@ -948,7 +948,7 @@ function EditListing() {
     if (value.trim().length > 0) {
       if (value.length > 255) {
         error = true;
-        textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`;
+        textError = "Use 255 characters or fewer.";
       } else if (urlPattern.test(value)) {
         error = true;
         textError = `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`;
@@ -1057,7 +1057,7 @@ function EditListing() {
           value.trim().length === 0 && name !== "zip"
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} is required.`
           : value.length > 255
-          ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot exceed 255 characters.`
+          ? "Use 255 characters or fewer."
           : urlPattern.test(value)
           ? `${name.charAt(0).toUpperCase() + name.slice(1)} cannot contain a URL.`
           : "",
@@ -2091,8 +2091,8 @@ function EditListing() {
               error: true,
               textError:
                 field.value.length > 255
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
-                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+                  ? "Use 255 characters or fewer."
+                  : "Links are not allowed here.",
             },
           }));
           return; // stop submission if any field is invalid
@@ -2118,8 +2118,8 @@ function EditListing() {
               error: true,
               textError:
                 field.value.length > 255
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
-                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+                  ? "Use 255 characters or fewer."
+                  : "Links are not allowed here.",
             },
           }));
           return; // stop submission if any field is invalid
@@ -2145,8 +2145,8 @@ function EditListing() {
               error: true,
               textError:
                 field.value.length > 255
-                  ? `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`
-                  : `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`,
+                  ? "Use 255 characters or fewer."
+                  : "Links are not allowed here.",
             },
           }));
           return; // stop submission if any field is invalid
@@ -2171,10 +2171,10 @@ function EditListing() {
       if (key.endsWith("title")) {
         if (value.length > 255) {
           error = true;
-          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 255 characters.`;
+          textError = "Use 255 characters or fewer.";
         } else if (urlPattern.test(value)) {
           error = true;
-          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`;
+          textError = "Links are not allowed here.";
         }
       }
 
@@ -2184,7 +2184,7 @@ function EditListing() {
           textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot exceed 2055 characters.`;
         } else if (urlPattern.test(value)) {
           error = true;
-          textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain URLs.`;
+          textError = "Links are not allowed here.";
         } else if (imgPattern.test(value)) {
           error = true;
           textError = `${key.charAt(0).toUpperCase() + key.slice(1)} cannot contain images.`;

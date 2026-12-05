@@ -202,7 +202,7 @@ export default function ContactView({ lang = 'en' }) {
                     {item.text}
                   </Typography>
                 </Box>
-                <Iconify icon="eva:arrow-ios-forward-fill" width={18} sx={{ color: 'text.disabled' }} />
+                <Iconify icon="eva:arrow-ios-forward-fill" width={18} sx={{ color: 'text.disabled', flexShrink: 0 }} />
               </Card>
             ))}
             <Stack

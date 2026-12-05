@@ -123,6 +123,10 @@ export default function FilterTime({
       textDecoration: 'line-through',
       opacity: 0.6,
     },
+    // The blank slots before the 1st of the month are "disabled" too: they showed as empty grey boxes
+    '& .MuiPickersDay-root.Mui-disabled.MuiPickersDay-hiddenDaySpacingFiller': {
+      bgcolor: 'transparent',
+    },
   };
 
   const sharedSlotProps = {

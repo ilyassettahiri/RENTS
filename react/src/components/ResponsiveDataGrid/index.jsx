@@ -160,9 +160,9 @@ function CardList({ rows = [], columns = [], loading, slots = {}, columnVisibili
 
   return (
     <SoftBox p={1.5}>
-      {/* Search */}
+      {/* Search (not on an empty list: nothing to search, it sat above "No reviews yet") */}
       <SoftBox
-        display="flex"
+        display={!loading && rows.length === 0 ? "none" : "flex"}
         alignItems="center"
         gap={1}
         px={1.5}

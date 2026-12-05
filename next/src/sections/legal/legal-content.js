@@ -362,7 +362,7 @@ export const TERMS = {
       {
         id: 'acceptance',
         title: '1. Acceptance & Eligibility',
-        icon: 'solar:document-check-bold-duotone',
+        icon: 'solar:clipboard-check-bold-duotone',
         blocks: [
           {
             p: 'Welcome to Rents.ma. By creating an account, browsing listings, or completing a booking, you agree to comply with and be bound by these Terms of Service.',
@@ -507,7 +507,7 @@ export const TERMS = {
       {
         id: 'acceptance',
         title: "1. Acceptation et conditions d'accès",
-        icon: 'solar:document-check-bold-duotone',
+        icon: 'solar:clipboard-check-bold-duotone',
         blocks: [
           {
             p: "Bienvenue sur Rents.ma. En créant un compte, en consultant des annonces ou en effectuant une réservation, vous acceptez de respecter les présentes conditions d'utilisation et d'y être lié.",

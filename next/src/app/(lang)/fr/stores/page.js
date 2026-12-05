@@ -120,7 +120,7 @@ export default async function BusinessListPage() {
       <BusinessListView heroTitle="Partenaires de location au Maroc" initialStores={storesData} />
 
       {/* Server-rendered heading, intro and store links for visitors and search engines */}
-      <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
+      <Container component="section" maxWidth={false} sx={{ pt: { xs: 5, md: 6 }, pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
         <Typography component="h2" variant="h4" sx={{ mb: 2 }}>
           Nos partenaires de location
         </Typography>

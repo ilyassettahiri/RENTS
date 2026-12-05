@@ -6,7 +6,7 @@ const STRINGS = {
     title: 'How Can We Help You?',
     subtitle:
       'Find instant answers to common questions about rentals, bookings, hosting, and payments on Rents.ma.',
-    searchPlaceholder: 'Search questions, keywords, or topics...',
+    searchPlaceholder: 'Search the FAQ…',
     searchLabel: 'Search the help center',
     topics: 'Topics',
     openTopics: 'Open topics menu',
@@ -24,7 +24,7 @@ const STRINGS = {
     title: 'Comment pouvons-nous vous aider\u00a0?',
     subtitle:
       'Trouvez rapidement les réponses aux questions fréquentes sur les locations, les réservations et le paiement sur RENTS.ma.',
-    searchPlaceholder: 'Rechercher une question, un mot-clé ou un sujet…',
+    searchPlaceholder: 'Rechercher dans la FAQ…',
     searchLabel: "Rechercher dans le centre d'aide",
     topics: 'Sujets',
     openTopics: 'Ouvrir le menu des sujets',
