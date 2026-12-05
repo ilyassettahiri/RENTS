@@ -132,6 +132,7 @@ class ReservationFrontController extends Controller
                     'total_paid'       => (float) $reservation->total_paid,
                     'reservationstart' => $reservation->reservationstart,
                     'reservationsend'   => $reservation->reservationsend,
+                    'persons'          => $reservation->persons !== null ? (int) $reservation->persons : null, // number of people chosen on the site
                     'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
                     'customer_info' => [
@@ -213,6 +214,7 @@ class ReservationFrontController extends Controller
                 'total_paid'       => (float) $reservation->total_paid,
                 'reservationstart' => $reservation->reservationstart,
                 'reservationsend'   => $reservation->reservationsend,
+                'persons'          => $reservation->persons !== null ? (int) $reservation->persons : null, // number of people chosen on the site
                 'created_at'       => $reservation->created_at ? $reservation->created_at->toIso8601String() : null,
 
                 'customer_info' => [

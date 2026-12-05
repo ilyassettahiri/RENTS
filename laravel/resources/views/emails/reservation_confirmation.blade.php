@@ -167,6 +167,13 @@
                     <td class="value">{{ $dateFmt($reservation->reservationsend) }}</td>
                 </tr>
                 @endunless
+                {{-- Number of people (always on site; rentals are sent as 1, so only when more) --}}
+                @if((int) $reservation->persons > ($onSite ? 0 : 1))
+                <tr>
+                    <td class="label">{{ $tr('People', 'Personnes') }}</td>
+                    <td class="value">{{ (int) $reservation->persons }}</td>
+                </tr>
+                @endif
                 <tr>
                     <td class="label">{{ $tr('Payment Method', 'Paiement') }}</td>
                     <td class="value">{{ $paymentLabels[$reservation->payment_method] ?? $reservation->payment_method }}</td>

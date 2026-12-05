@@ -2114,5 +2114,8 @@
   "On the day": "Le jour J",
   "Notes": "Remarques",
   "Provider signature": "Signature du prestataire",
-  "Booking reminder": "Rappel de réservation"
+  "Booking reminder": "Rappel de réservation",
+  "personCount_one": "{{count}} personne",
+  "personCount_other": "{{count}} personnes",
+  "People": "Personnes"
 }

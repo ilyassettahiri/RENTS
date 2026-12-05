@@ -38,6 +38,7 @@ class ThankYouController extends JsonApiController
                     // 🗓️ Rental Timeline Sequences
                     'reservationstart' => $reservation->reservationstart,
                     'reservationsend'   => $reservation->reservationsend,
+                    'persons'          => $reservation->persons !== null ? (int) $reservation->persons : null, // number of people chosen on the site
 
                     // 💰 Financial Tracking & Methods
                     'payment_method'   => $reservation->payment_method,

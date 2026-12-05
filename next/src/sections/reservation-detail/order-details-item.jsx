@@ -26,6 +26,7 @@ export function OrderDetailsItems({
   totalPaid,
   reservationStart,
   reservationEnd,
+  persons = null,
 }) {
   const { t, currentLang } = useTranslate();
   const formatGuide = useGuidePrice(); // visitor's currency (€ £ $)
@@ -130,6 +131,10 @@ export function OrderDetailsItems({
               {reservationStart && reservationEnd ? (
                 <>
                   {fDate(reservationStart, undefined, lang)} ➔ {fDate(reservationEnd, undefined, lang)}
+                  {/* Number of people (always on site; rentals are booked as 1, so only when more) */}
+                  {Number(persons) > (startsOnSite(listing?.category) ? 0 : 1) && (
+                    <Box component="span" sx={{ display: 'block' }}>{t('personCount', { count: Number(persons) })}</Box>
+                  )}
                 </>
               ) : (
                 '-'
@@ -162,5 +167,6 @@ OrderDetailsItems.propTypes = {
   total: PropTypes.number,
   totalPaid: PropTypes.number,
   reservationStart: PropTypes.string,
+  persons: PropTypes.number,
   reservationEnd: PropTypes.string,
 };

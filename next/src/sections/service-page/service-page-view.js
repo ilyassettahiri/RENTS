@@ -270,7 +270,7 @@ export default function ServicePageView({ params, serviceData: serverData}) {
 
 
 
-                        <CompanyCard seller={memoizedserviceData.seller} />
+                        <CompanyCard seller={memoizedserviceData.seller} start />
 
 
                         <Itenirary

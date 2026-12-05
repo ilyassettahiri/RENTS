@@ -70,13 +70,15 @@ export function buildWhatsappMessage(key, { booking: a = {}, store = {}, lang = 
   const storeLink = store.url ? `https://rents.ma/${fr ? "fr" : "en"}/store/${store.url}` : "https://rents.ma";
 
   // On-site wording: a start and an end, the customer comes as booked, no licence
+  const people = Number(a.persons) > 0 ? Number(a.persons) : 0;
+  const peopleLine = people ? (fr ? `\nPersonnes : ${people}` : `\nPeople: ${people}`) : "";
   const O = {
     confirmation: fr
-      ? `${hello}\nVotre réservation ${ref} est confirmée ✅\n${a.title || "Votre réservation"}\nDébut : ${start}\nFin : ${end}${whereLine}${dueLine}\n\nMerci de vous présenter un peu avant l'heure prévue. À bientôt !${sign}`
-      : `${hello}\nYour booking ${ref} is confirmed ✅\n${a.title || "Your booking"}\nStart: ${start}\nEnd: ${end}${whereLine}${dueLine}\n\nPlease arrive a little before the start time. See you soon!${sign}`,
+      ? `${hello}\nVotre réservation ${ref} est confirmée ✅\n${a.title || "Votre réservation"}\nDébut : ${start}\nFin : ${end}${peopleLine}${whereLine}${dueLine}\n\nMerci de vous présenter un peu avant l'heure prévue. À bientôt !${sign}`
+      : `${hello}\nYour booking ${ref} is confirmed ✅\n${a.title || "Your booking"}\nStart: ${start}\nEnd: ${end}${peopleLine}${whereLine}${dueLine}\n\nPlease arrive a little before the start time. See you soon!${sign}`,
     pickup: fr
-      ? `${hello}\nPetit rappel : votre réservation ${a.title ? `« ${a.title} » ` : ""}commence le ${start}.${whereLine}${dueLine}\n\nRépondez à ce message si vous avez un empêchement.${sign}`
-      : `${hello}\nA quick reminder: your booking${a.title ? ` "${a.title}"` : ""} starts on ${start}.${whereLine}${dueLine}\n\nReply to this message if anything changes.${sign}`,
+      ? `${hello}\nPetit rappel : votre réservation ${a.title ? `« ${a.title} » ` : ""}commence le ${start}.${peopleLine}${whereLine}${dueLine}\n\nRépondez à ce message si vous avez un empêchement.${sign}`
+      : `${hello}\nA quick reminder: your booking${a.title ? ` "${a.title}"` : ""} starts on ${start}.${peopleLine}${whereLine}${dueLine}\n\nReply to this message if anything changes.${sign}`,
     thanks: listingUrl
       ? fr
         ? `${hello}\nMerci d'avoir réservé ${a.title ? `« ${a.title} » ` : ""}avec nous ! Nous espérons que vous avez passé un bon moment.\nSi vous avez apprécié, un petit avis sur rents.ma nous aiderait beaucoup : ${listingUrl}${sign}`

@@ -12,7 +12,8 @@ import Iconify from 'src/components/iconify';
 
 // Heading above the map on listing, activity and tour pages (the map had no title or address).
 
-export default function MapHeading({ address, city, sx }) {
+// start: activities and tours, met at a meeting point (nothing is picked up)
+export default function MapHeading({ address, city, sx, start = false }) {
   const { t } = useTranslate();
   const cityLabel = city ? String(city).charAt(0).toUpperCase() + String(city).slice(1) : null;
   const place = [address, cityLabel && !String(address || '').toLowerCase().includes(String(city).toLowerCase()) ? cityLabel : null]
@@ -41,7 +42,7 @@ export default function MapHeading({ address, city, sx }) {
           {t('mapTitle')}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5 }}>
-          {place ? `${place} · ${t('mapText')}` : t('mapText')}
+          {place ? `${place} · ${t(start ? 'mapTextStart' : 'mapText')}` : t(start ? 'mapTextStart' : 'mapText')}
         </Typography>
       </Box>
     </Stack>
@@ -49,6 +50,7 @@ export default function MapHeading({ address, city, sx }) {
 }
 
 MapHeading.propTypes = {
+  start: PropTypes.bool,
   address: PropTypes.string,
   city: PropTypes.string,
   sx: PropTypes.object,

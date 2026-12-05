@@ -159,6 +159,13 @@
                     <span class="value">{{ $dateFmt($reservation->reservationsend) }}</span>
                 </div>
                 @endunless
+                {{-- Number of people (always on site; rentals are sent as 1, so only when more) --}}
+                @if((int) $reservation->persons > ($onSite ? 0 : 1))
+                <div class="details-row">
+                    <span class="label">{{ $tr('People:', 'Personnes :') }}</span>
+                    <span class="value">{{ (int) $reservation->persons }}</span>
+                </div>
+                @endif
                 @if($due > 0)
                 <div class="details-row">
                     <span class="label">{{ $onSite ? $tr('To pay on site:', 'À payer sur place :') : $tr('To pay at pickup:', 'À payer sur place :') }}</span>

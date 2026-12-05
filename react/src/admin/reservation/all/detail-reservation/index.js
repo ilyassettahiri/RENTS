@@ -297,6 +297,13 @@ function DetailReservation() {
               <SoftTypography variant="h6" fontWeight="bold" color="info" sx={{ mt:1 }}>
                 {t('dayCount', { count: rentalDays })}
               </SoftTypography>
+              {/* Number of people chosen on the site: activities, tours, services (every rental
+                  booking is sent as 1 person, so it only shows there when more were chosen) */}
+              {Number(attributes.persons) > (onSite ? 0 : 1) && (
+                <SoftTypography variant="button" fontWeight="medium" color="text" display="block">
+                  {t('personCount', { count: Number(attributes.persons) })}
+                </SoftTypography>
+              )}
             </SoftBox>
           </Grid>
 

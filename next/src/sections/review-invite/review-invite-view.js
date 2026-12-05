@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 
 import { listingPath } from 'src/utils/listing-seo';
+import { startsOnSite } from 'src/utils/price-display';
 
 import httpService from 'src/services/http.service';
 import { useTranslate } from 'src/locales/use-locales';
@@ -71,6 +72,8 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
 
   const {data} = state;
   const listing = data?.listing;
+  // Activities, tours, excursions, services: "your booking", not "your rental" / "the vehicle"
+  const sfx = startsOnSite(listing?.category) ? 'Start' : '';
   const listingHref = listing?.url && listing?.city ? listingPath({ category: listing.category, city: String(listing.city).toLowerCase().replace(/\s+/g, '-'), url: listing.url }, lang) : `/${lang}`;
   const fmt = (d) => (d ? new Date(d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 
@@ -110,7 +113,7 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
       <Message icon="solar:check-circle-bold-duotone" color="success.main" title={t('reviewInviteThanksTitle')} text={done ? t('reviewInviteThanksText') : t('reviewInviteAlready')} href={listingHref} action={t('reviewInviteSeeListing')} />
     );
   } else if (!data?.can_review) {
-    body = <Message icon="solar:calendar-mark-bold-duotone" title={t('reviewInviteNotYetTitle')} text={t('reviewInviteNotYetText')} href={listingHref} action={t('reviewInviteSeeListing')} />;
+    body = <Message icon="solar:calendar-mark-bold-duotone" title={t('reviewInviteNotYetTitle')} text={t(`reviewInviteNotYetText${sfx}`)} href={listingHref} action={t('reviewInviteSeeListing')} />;
   } else {
     body = (
       <Stack spacing={3}>
@@ -144,7 +147,7 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
           multiline
           minRows={4}
           label={t('reviewInviteComment')}
-          placeholder={t('reviewInviteCommentHint')}
+          placeholder={t(`reviewInviteCommentHint${sfx}`)}
           value={text}
           onChange={(e) => setText(e.target.value)}
           inputProps={{ maxLength: 500 }}
@@ -171,7 +174,7 @@ export default function ReviewInviteView({ id, exp, sig, initialRating = 0 }) {
   return (
     <Container maxWidth="sm" sx={{ py: { xs: 6, md: 10 } }}>
       <Typography variant="h4" component="h1" sx={{ mb: 1, textAlign: 'center' }}>
-        {data?.first_name && !state.invalid ? t('reviewInviteTitleName', { name: String(data.first_name).replace(/(^|\s)\S/g, (c) => c.toUpperCase()) }) : t('reviewInviteTitle')}
+        {data?.first_name && !state.invalid ? t(`reviewInviteTitleName${sfx}`, { name: String(data.first_name).replace(/(^|\s)\S/g, (c) => c.toUpperCase()) }) : t(`reviewInviteTitle${sfx}`)}
       </Typography>
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4, textAlign: 'center' }}>{t('reviewInviteIntro')}</Typography>
       <Card sx={{ p: { xs: 2.5, md: 4 } }}>{body}</Card>

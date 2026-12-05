@@ -119,7 +119,7 @@ function renderSpecificationsByCategory(category, specifications, lang) {
       key={key}
       icon={`${imageBaseUrl}/categoryicons/${folder}/${ICON_ALIASES[folder]?.[key] || key}.svg`}
       label={formatLabel(key)}
-      text={(key === 'duration' && durationText(value, lang)) || withUnit(key, category, formatLabel(value))}
+      text={(key === 'duration' && durationText(value, lang)) || (key === 'age_requirement' && ageText(value, lang)) || withUnit(key, category, formatLabel(value))}
     />
   ));
 }
@@ -169,6 +169,13 @@ const SPEC_UNITS = {
   length: 'm',
   volume: 'L',
 };
+
+// Minimum age typed as a bare number ("8"): shown as "8 ans et +" / "8+ years". Anything else as typed.
+function ageText(value, lang) {
+  const n = String(value ?? '').trim();
+  if (!/^\d{1,2}$/.test(n)) return null;
+  return lang === 'fr' ? `${n} ans et +` : `${n}+ years`;
+}
 
 function withUnit(key, category, text) {
   const unit = key === 'engine' && category === 'motorcycles' ? 'cc' : SPEC_UNITS[key];

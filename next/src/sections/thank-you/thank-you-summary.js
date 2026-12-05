@@ -132,6 +132,12 @@ export default function ThankYouSummary({ reservation }) {
               </Stack>
               )}
             </Stack>
+            {/* Number of people (always on site; rentals are booked as 1, so only when more) */}
+            {Number(attributes.persons) > (onSiteDates ? 0 : 1) && (
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, textAlign: 'center' }}>
+                {t('personCount', { count: Number(attributes.persons) })}
+              </Typography>
+            )}
           </Paper>
         </Box>
 
@@ -329,6 +335,7 @@ ThankYouSummary.propTypes = {
   reservation: PropTypes.shape({
     id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     attributes: PropTypes.shape({
+      persons: PropTypes.number,
       name: PropTypes.string.isRequired,
       phone: PropTypes.string.isRequired,
       city: PropTypes.string,

@@ -419,7 +419,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
             ✓ {t(startsOnSite(category) ? 'Free cancellation up to 24 hours before the start' : 'Free cancellation up to 24 hours before pickup')}
           </Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-            {t('Nothing to pay now: you pay the company at pickup')}
+            {t(startsOnSite(category) ? 'Nothing to pay now: you pay the company on site' : 'Nothing to pay now: you pay the company at pickup')}
           </Typography>
         </Stack>
       </Stack>

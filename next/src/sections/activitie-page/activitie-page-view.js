@@ -271,7 +271,7 @@ export default function ActivitiePageView({ params, serviceData: serverData}) {
 
 
 
-                      <CompanyCard seller={memoizedserviceData.seller} />
+                      <CompanyCard seller={memoizedserviceData.seller} start />
 
 
 
@@ -325,6 +325,7 @@ export default function ActivitiePageView({ params, serviceData: serverData}) {
 
 
               <MapHeading
+                start
                 address={serviceData?.data?.attributes?.address}
                 city={serviceData?.data?.attributes?.city}
                 sx={{ mt: 7 }}

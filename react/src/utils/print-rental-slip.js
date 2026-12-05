@@ -85,6 +85,7 @@ export default function printRentalSlip({ id, attributes: a = {}, store = {}, t,
   ${row(t(onSite ? "Start" : "Pickup"), when(a.reservationstart))}
   ${row(t(onSite ? "End" : "Return"), when(a.reservationsend))}
   ${days ? row(t("Duration"), `${days} ${days === 1 ? t("day") : t("days")}`) : ""}
+  ${Number(a.persons) > (onSite ? 0 : 1) ? row(t("People"), String(Number(a.persons))) : ""}
 </table>
 
 <h2>${esc(t("Payment"))}</h2>

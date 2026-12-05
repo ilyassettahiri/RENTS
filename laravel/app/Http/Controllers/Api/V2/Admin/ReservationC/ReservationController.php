@@ -142,6 +142,8 @@ class ReservationController extends JsonApiController
                     // Passenger Details
                     'adults' => $reservation->adults,
                     'children' => $reservation->children,
+                    // Number of people chosen on the site (activities, tours): was only in the new-booking email
+                    'persons' => $reservation->persons !== null ? (int) $reservation->persons : null,
 
                     // Vehicle Specifications Snapshot
                     'listing_id' => $reservation->listing_id ? (string) $reservation->listing_id : null,

@@ -19,7 +19,8 @@ import Iconify from 'src/components/iconify';
 // "Your rental company": who the traveller rents from, with the company's verified status and
 // what it means (registered company, documents checked by RENTS.ma), its time on RENTS.ma and
 // a link to its page with all its listings.
-export default function CompanyCard({ seller }) {
+// start: activities, tours, services (the company runs it, it isn't a rental company)
+export default function CompanyCard({ seller, start = false }) {
   const { t, currentLang } = useTranslate();
   const paths = getPaths(currentLang.value);
   if (!seller?.name) return null;
@@ -30,10 +31,10 @@ export default function CompanyCard({ seller }) {
   return (
     <Box
       component="section"
-      aria-label={t('companyCardTitle')}
+      aria-label={t(start ? 'companyCardTitleStart' : 'companyCardTitle')}
       sx={{ mt: { xs: 6, md: 8 }, p: { xs: 2.5, md: 3.5 }, borderRadius: 3, border: (theme) => `1px solid ${theme.palette.divider}`, bgcolor: 'background.paper' }}
     >
-      <Typography component="h2" sx={{ fontWeight: 700, fontSize: { xs: 20, md: 24 }, mb: 2.5 }}>{t('companyCardTitle')}</Typography>
+      <Typography component="h2" sx={{ fontWeight: 700, fontSize: { xs: 20, md: 24 }, mb: 2.5 }}>{t(start ? 'companyCardTitleStart' : 'companyCardTitle')}</Typography>
 
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2.5} alignItems={{ sm: 'center' }}>
         <Stack direction="row" spacing={2} alignItems="center" sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -76,6 +77,7 @@ export default function CompanyCard({ seller }) {
 }
 
 CompanyCard.propTypes = {
+  start: PropTypes.bool,
   seller: PropTypes.shape({
     name: PropTypes.string,
     profile_image: PropTypes.string,

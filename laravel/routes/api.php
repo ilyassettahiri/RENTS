@@ -267,7 +267,9 @@ JsonApiRoute::server('v2')
         // Off: a template leftover that served listing collections (not messages) under another name.
         // $server->resource('messagefronts', MessageFrontController::class);
         $server->resource('paymentfronts', PaymentFrontController::class)->readOnly();
-        $server->resource('reservationfronts', ReservationFrontController::class); // Fixed: ReservationFrontController instead of ReservationFront
+        // Off: ReservationFrontController has none of the JSON:API methods (index/show/store/update/destroy),
+        // so all five routes answered 500. Bookings use the plain checkout/... and customerreservation/... routes.
+        // $server->resource('reservationfronts', ReservationFrontController::class);
         $server->resource('reviewfronts', ReviewFrontController::class)->readOnly();
         // $server->resource('upcomingfronts', UpcomingFrontController::class); // off: see note below
         // Security: completedfronts, currentlyhostingfronts, dashboardfronts and upcomingfronts
@@ -458,7 +460,8 @@ JsonApiRoute::server('v2')
         $server->resource('faqs', FaqController::class)->only('index', 'show');
         $server->resource('cancelleds', CancelledController::class)->only('index', 'show');
 
-        $server->resource('homes', HomeController::class);
+        // Only index exists in HomeController: POST /homes and GET|PATCH|DELETE /homes/{id} answered 500
+        $server->resource('homes', HomeController::class)->only('index');
         $server->resource('listingfronts', ListingFrontController::class);
 
         $server->resource('stores', StoreController::class);

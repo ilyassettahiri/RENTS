@@ -73,6 +73,7 @@ export default function DashboardReservationPage({ params }) {
       totalPaid: Number(attrs.total_paid) || 0,
       reservationStart: attrs.reservationstart,
       reservationEnd: attrs.reservationsend,
+      persons: attrs.persons ?? null,
       createdAt: attrs.created_at,
       customer: attrs.customer_info || {},
       listing: attrs.listing || null,
@@ -153,6 +154,7 @@ export default function DashboardReservationPage({ params }) {
               totalPaid={reservationData.totalPaid}
               reservationStart={reservationData.reservationStart}
               reservationEnd={reservationData.reservationEnd}
+              persons={reservationData.persons}
             />
 
 

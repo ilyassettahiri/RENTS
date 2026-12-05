@@ -239,7 +239,7 @@
   "reviewInviteAlready": "This booking already has a review. Thank you!",
   "reviewInviteSeeListing": "See the listing",
   "reviewInviteInvalidTitle": "This link doesn't work",
-  "reviewInviteInvalidText": "It may have expired (links last 60 days). Ask the company you rented from for a new link, or write to us on WhatsApp or at contact@rents.ma and we'll send you one.",
+  "reviewInviteInvalidText": "It may have expired (links last 60 days). Ask the company you booked with for a new link, or write to us on WhatsApp or at contact@rents.ma and we'll send you one.",
   "reviewInviteNotYetTitle": "Not yet",
   "reviewInviteNotYetText": "You can review this booking once your rental has started.",
   "reviewInviteFailed": "Your review could not be sent. Please try again.",
@@ -338,7 +338,7 @@
   "menuMyAccount": "My account",
   "mapTitle": "Location",
   "mapText": "Where you meet the company for pickup.",
-  "reviewsVerifiedNote": "Only travellers who booked this rental can leave a review.",
+  "reviewsVerifiedNote": "Only travellers who booked this listing can leave a review.",
   "reviewsEmptyTitle": "No reviews yet",
   "reviewsEmptyText": "Reviews appear here after travellers complete a booking.",
   "headerForCompanies": "For companies",
@@ -413,5 +413,12 @@
   "thankYouStep3TitleStart": "Meet and pay",
   "thankYouStep3TextStart": "Pay the company on site. Free cancellation up to 24 hours before.",
   "homeStep3TitleStart": "Meet up and pay",
-  "homeStep3TextStart": "Meet the company at the meeting point and pay them directly, in dirhams. Free cancellation up to 24 hours before."
+  "homeStep3TextStart": "Meet the company at the meeting point and pay them directly, in dirhams. Free cancellation up to 24 hours before.",
+  "reviewInviteTitleStart": "How was your booking?",
+  "reviewInviteTitleNameStart": "How was your booking, {{name}}?",
+  "reviewInviteCommentHintStart": "What did you like? The activity, the meeting point, the team?",
+  "reviewInviteNotYetTextStart": "You can review this booking once it has started.",
+  "Nothing to pay now: you pay the company on site": "Nothing to pay now: you pay the company on site",
+  "companyCardTitleStart": "Your provider",
+  "mapTextStart": "Where you meet the company."
 }

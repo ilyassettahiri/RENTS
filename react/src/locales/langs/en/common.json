@@ -529,5 +529,8 @@
   "Zip is required.": "Postal code is required.",
   "Zip cannot exceed 255 characters.": "Postal code cannot exceed 255 characters.",
   "Zip cannot contain a URL.": "Postal code cannot contain a link.",
-  "\"{{name}}\" is larger than 25 MB.": "\"{{name}}\" is larger than 25 MB."
+  "\"{{name}}\" is larger than 25 MB.": "\"{{name}}\" is larger than 25 MB.",
+  "personCount_one": "{{count}} person",
+  "personCount_other": "{{count}} people",
+  "People": "People"
 }
