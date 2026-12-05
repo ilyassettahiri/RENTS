@@ -3,12 +3,9 @@
 import Script from 'next/script';
 import { useState, useEffect } from 'react';
 
+import { GA_ID, getConsent, isValidGaId, CONSENT_EVENT } from 'src/utils/consent';
+
 // ----------------------------------------------------------------------
-
-const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
-
-// Only an ID shaped like "G-XXXXXXX" goes into the inline script.
-const isValidGaId = (id) => typeof id === 'string' && /^G-[A-Z0-9]+$/.test(id);
 
 // Only the live site reports to Google Analytics. Local and test copies of the site sent their
 // visits to the same property, mixed in with real traffic (seen from localhost:3002).
@@ -17,7 +14,9 @@ const isLiveSite = () => /^(www\.)?rents\.ma$/.test(window.location.hostname);
 // How long to wait after the page has fully loaded before starting Google Analytics.
 const DELAY_AFTER_LOAD_MS = 3000;
 
-// Loads Google Analytics 4 (gtag.js) once for the whole site.
+// Loads Google Analytics 4 (gtag.js) once for the whole site, only for visitors who accepted it
+// in the cookie banner (src/utils/consent.js). A visitor who declines later is switched off
+// (ga-disable) and their Google Analytics cookies are deleted.
 //
 // It starts a few seconds after the page has loaded (or at the visitor's first click / key
 // press, if sooner) instead of during page start-up: gtag.js cost phones ~0.5s of CPU right
@@ -34,8 +33,19 @@ export default function ClientAnalytics() {
   useEffect(() => {
     if (!isValidGaId(GA_ID) || !isLiveSite()) return undefined;
 
+    const disableKey = `ga-disable-${GA_ID}`;
+    const onConsent = (event) => {
+      window[disableKey] = event.detail !== 'granted';
+      if (event.detail === 'granted') setReady(true); // accepted with a click: start now
+    };
+    window.addEventListener(CONSENT_EVENT, onConsent);
+    if (getConsent() !== 'granted') {
+      return () => window.removeEventListener(CONSENT_EVENT, onConsent);
+    }
+
     let timer;
-    const start = () => setReady(true);
+    // (unless the visitor declined in the meantime, from the footer link)
+    const start = () => getConsent() === 'granted' && setReady(true);
     const startAfterDelay = () => {
       timer = window.setTimeout(start, DELAY_AFTER_LOAD_MS);
     };
@@ -48,6 +58,7 @@ export default function ClientAnalytics() {
     window.addEventListener('keydown', start, { once: true });
 
     return () => {
+      window.removeEventListener(CONSENT_EVENT, onConsent);
       window.clearTimeout(timer);
       window.removeEventListener('load', startAfterDelay);
       window.removeEventListener('pointerdown', start);
@@ -66,6 +77,7 @@ export default function ClientAnalytics() {
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
           (window.__rentsPendingEvents || []).forEach(function (e) { gtag('event', e[0], e[1]); });

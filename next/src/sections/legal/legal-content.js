@@ -2,7 +2,9 @@
 // Each section: { id, title, icon, blocks }, block = { p: 'text' } or { ul: [[label, text], ...] }.
 // The privacy policy describes what the site really does (checked in the code). Updated December 2026:
 // partner verification documents, subscription receipts and the activity history are now covered;
-// no card payments, no SMS, no location tracking, no promotional emails.
+// no card payments, no SMS, no location tracking, no promotional emails. 5 December 2026: "partners"
+// (rental companies and activity providers alike), files on Cloudflare R2, nightly backups, and
+// Google Analytics only after the visitor accepts it in the cookie banner.
 
 const CONTACT_LINE = 'contact@rents.ma';
 
@@ -21,6 +23,9 @@ export const PRIVACY = {
         blocks: [
           {
             p: `The data controller is RENTS SARL AU, Tamraght, Agadir 80023, Morocco (${CONTACT_LINE}, +212 673-044836).`,
+          },
+          {
+            p: 'Rents.ma lists rentals and activities offered by independent local companies, called "partners" in this policy.',
           },
         ],
       },
@@ -41,20 +46,20 @@ export const PRIVACY = {
               ],
               [
                 'Your content',
-                "Reviews you publish (shown with your name) and messages you exchange with rental providers through the site's messaging.",
+                "Reviews you publish (shown with your name) and messages you exchange with partners through the site's messaging.",
               ],
               [
                 'Technical data',
-                'IP address, browser and device information, and pages visited, collected by our hosting and security services and by Google Analytics (see section 4). We also keep a history of important actions on accounts (sign-ins, including failed attempts, with the IP address; changes to listings, bookings and stores), to protect accounts and investigate abuse.',
+                'IP address, browser and device information, and pages visited, collected by our hosting and security services and, if you accept it, by Google Analytics (see section 5). We also keep a history of important actions on accounts (sign-ins, including failed attempts, with the IP address; changes to listings, bookings and stores), to protect accounts and investigate abuse.',
               ],
               [
-                'Rental providers (store owners)',
+                'Partners (store owners)',
                 "When you open a store: its name, description, address, phone and photos, which are shown on your public store page. To verify your company: its legal name and legal form, commercial register, ICE and taxe professionnelle numbers, the manager's name and CIN or passport number, and the documents you upload (commercial register extract, ICE and taxe professionnelle certificates, the manager's ID card or passport, and optionally a car rental authorization or insurance certificate). For your subscription: the payments you declare and the transfer receipts you upload. None of these numbers or documents is ever shown publicly.",
               ],
             ],
           },
           {
-            p: 'Renters are not asked for identity documents (ID card or passport) on the site. A rental provider may ask to see them at pickup; that happens directly between you and them.',
+            p: 'Travellers are not asked for identity documents (ID card or passport) on the site. A partner may ask to see them at pickup or at the start of an activity; that happens directly between you and them.',
           },
         ],
       },
@@ -66,23 +71,23 @@ export const PRIVACY = {
           {
             ul: [
               ['Account', 'To create and manage your account and sign you in.'],
-              ['Bookings', 'To record your bookings and send them to the rental provider concerned.'],
+              ['Bookings', 'To record your bookings and send them to the partner concerned.'],
               [
                 'Emails',
                 'To send emails about your account and bookings: welcome, booking confirmation, pickup reminder, cancellation, password reset, and a request to review your rental after it ends.',
               ],
-              ['Messages and reviews', 'To let you message rental providers and publish reviews.'],
+              ['Messages and reviews', 'To let you message partners and publish reviews.'],
               ['Security', 'To keep the site secure and prevent fraud and abuse, including through the history of account actions described in section 2.'],
               [
                 'Partner verification',
-                'To check that rental providers are registered companies, using the details and documents they provide. Only verified companies are published, with a "Verified company" badge.',
+                'To check that partners are registered companies, using the details and documents they provide. Only verified companies are published, with a "Verified company" badge.',
               ],
-              ['Statistics', 'To understand how the site is used and improve it (Google Analytics).'],
+              ['Statistics', 'To understand how the site is used and improve it (Cloudflare Web Analytics, which uses no cookies, and Google Analytics if you accept it).'],
               ['Legal', 'To comply with Moroccan law and respond to lawful requests from the authorities.'],
             ],
           },
           {
-            p: 'We do not send promotional emails. Travellers pay nothing on Rents.ma: rentals are paid directly to the rental provider. Rental companies pay their Rents.ma subscription by bank transfer or in cash; we keep a record of these payments and the receipts they send, but we do not process card payments.',
+            p: 'We do not send promotional emails. Travellers pay nothing on Rents.ma: rentals and activities are paid directly to the partner. Partners pay their Rents.ma subscription by bank transfer or in cash; we keep a record of these payments and the receipts they send, but we do not process card payments.',
           },
         ],
       },
@@ -95,12 +100,12 @@ export const PRIVACY = {
           {
             ul: [
               [
-                'With the rental provider you book',
-                'Your name, phone number, email, nationality, age, accommodation or pickup place, dates and number of persons, so they can prepare and hand over your rental. Providers are independent and handle this data under their own responsibility.',
+                'With the partner you book',
+                'Your name, phone number, email, nationality, age, accommodation or pickup place, dates and number of persons, so they can prepare your rental or activity. Partners are independent companies and handle this data under their own responsibility.',
               ],
               [
                 'Service providers working for us',
-                'Our website and database hosting, our file storage (DigitalOcean Spaces: photos, and partner documents and receipts stored privately), our email sending service, Cloudflare (security and delivery of the site), Pusher (real-time delivery of messages) and Google Analytics (visit statistics). They only process the data needed for their service.',
+                "Our website and database hosting; Cloudflare (security and delivery of the site, visit statistics without cookies, and file storage on Cloudflare R2: photos, plus partners' documents and receipts and the backup copies of our database, which are kept private); our email sending service; Pusher (real-time delivery of messages); Google Maps (maps on listing and contact pages); Iconify (some of the site's icons); and, if you accept it, Google Analytics (visit statistics). They only process the data needed for their service.",
               ],
               ['Public reviews', 'Reviews you publish are visible on the site with your name.'],
               [
@@ -111,7 +116,7 @@ export const PRIVACY = {
             ],
           },
           {
-            p: "If you contact a provider by WhatsApp or phone from a listing, that conversation takes place outside Rents.ma, under WhatsApp's or your phone operator's terms.",
+            p: "If you contact a partner by WhatsApp or phone from a listing, that conversation takes place outside Rents.ma, under WhatsApp's or your phone operator's terms.",
           },
         ],
       },
@@ -121,14 +126,23 @@ export const PRIVACY = {
         icon: 'solar:cookie-bold-duotone',
         blocks: [
           {
+            p: 'We only use the cookies the site needs to work, plus Google Analytics cookies if you accept them. On your first visit a banner asks for your choice: Google Analytics only starts if you click "Accept", and "Decline" is just as easy. Your choice is kept on your device for 6 months; you can change it at any time with the "Cookies" link at the bottom of every page. We do not use advertising cookies.',
+          },
+          {
             ul: [
-              ['Sign-in cookie (authToken, 1 day)', 'Keeps you signed in. Necessary for your account to work.'],
-              ['Google Analytics cookies', 'Measure visits anonymously and in aggregate.'],
+              ['Sign-in cookie (authToken)', 'Keeps you signed in for up to 30 days, or until you sign out. Necessary for your account to work.'],
+              [
+                'Google Analytics cookies (_ga and _ga_…, up to 2 years)',
+                'Set only if you accept them, they count visits and show which pages are used, in aggregate. If you decline later, they are deleted.',
+              ],
               [
                 'Preferences on your device',
-                'Your browser also stores a few preferences (for example the dates you chose or a closed language suggestion). They are not sent to us.',
+                'Your browser also stores a few preferences (for example the dates you chose, a closed language suggestion or your answer to the cookie banner). They are not sent to us.',
               ],
             ],
+          },
+          {
+            p: 'We also count visits with Cloudflare Web Analytics, which sets no cookies and does not identify you.',
           },
         ],
       },
@@ -144,7 +158,10 @@ export const PRIVACY = {
             p: 'All connections to the site are encrypted (HTTPS), passwords are stored encrypted, and access to personal data is limited to what each person or service needs.',
           },
           {
-            p: "We keep your account data while your account is open, and booking records for as long as needed for the booking and for our legal and accounting obligations. Rental companies' verification documents are kept for as long as the partnership lasts, then for the time required by law; subscription payments and receipts for our accounting obligations. The history of account actions is deleted after 12 months. You can ask us to delete your account at any time (see section 7).",
+            p: "We keep your account data while your account is open, and booking records for as long as needed for the booking and for our legal and accounting obligations. Partners' verification documents are kept for as long as the partnership lasts, then for the time required by law; subscription payments and receipts for our accounting obligations. The history of account actions is deleted after 12 months. You can ask us to delete your account at any time (see section 7).",
+          },
+          {
+            p: 'Our database is backed up every night. The backup copies are kept in a private space for 30 days, then deleted, so data you delete also disappears from the backups within 30 days.',
           },
         ],
       },
@@ -190,6 +207,9 @@ export const PRIVACY = {
           {
             p: `Le responsable du traitement est RENTS SARL AU, Tamraght, Agadir 80023, Maroc (${CONTACT_LINE}, +212 673-044836).`,
           },
+          {
+            p: 'Rents.ma présente des locations et des activités proposées par des sociétés locales indépendantes, appelées « partenaires » dans cette politique.',
+          },
         ],
       },
       {
@@ -209,20 +229,20 @@ export const PRIVACY = {
               ],
               [
                 'Vos contenus',
-                'Les avis que vous publiez (affichés avec votre nom) et les messages échangés avec les loueurs via la messagerie du site.',
+                'Les avis que vous publiez (affichés avec votre nom) et les messages échangés avec les partenaires via la messagerie du site.',
               ],
               [
                 'Données techniques',
-                "Adresse IP, informations sur le navigateur et l'appareil, et pages consultées, collectées par nos services d'hébergement et de sécurité et par Google Analytics (voir la section 4). Nous conservons aussi un historique des actions importantes sur les comptes (connexions, y compris les tentatives échouées, avec l'adresse IP ; modifications des annonces, réservations et boutiques), pour protéger les comptes et enquêter sur les abus.",
+                "Adresse IP, informations sur le navigateur et l'appareil, et pages consultées, collectées par nos services d'hébergement et de sécurité et, si vous l'acceptez, par Google Analytics (voir la section 5). Nous conservons aussi un historique des actions importantes sur les comptes (connexions, y compris les tentatives échouées, avec l'adresse IP ; modifications des annonces, réservations et boutiques), pour protéger les comptes et enquêter sur les abus.",
               ],
               [
-                'Loueurs (propriétaires de boutique)',
+                'Partenaires (propriétaires de boutique)',
                 "Lors de l'ouverture d'une boutique : son nom, sa description, son adresse, son téléphone et ses photos, affichés sur votre page boutique publique. Pour vérifier votre société : sa raison sociale et sa forme juridique, ses numéros de registre de commerce, d'ICE et de taxe professionnelle, le nom et le numéro de CIN ou de passeport du gérant, et les documents que vous envoyez (extrait du registre de commerce, attestations ICE et de taxe professionnelle, CIN ou passeport du gérant, et éventuellement l'autorisation de location de voitures ou l'attestation d'assurance). Pour votre abonnement : les paiements que vous déclarez et les justificatifs de virement que vous envoyez. Aucun de ces numéros ni documents n'est jamais affiché publiquement.",
               ],
             ],
           },
           {
-            p: "Aucune pièce d'identité (carte d'identité ou passeport) n'est demandée aux locataires sur le site. Un loueur peut vous demander de la présenter lors de la prise en charge ; cela se fait directement entre vous et lui.",
+            p: "Aucune pièce d'identité (carte d'identité ou passeport) n'est demandée aux voyageurs sur le site. Un partenaire peut vous demander de la présenter lors de la prise en charge ou au début d'une activité ; cela se fait directement entre vous et lui.",
           },
         ],
       },
@@ -234,23 +254,23 @@ export const PRIVACY = {
           {
             ul: [
               ['Compte', 'Créer et gérer votre compte et vous connecter.'],
-              ['Réservations', 'Enregistrer vos réservations et les transmettre au loueur concerné.'],
+              ['Réservations', 'Enregistrer vos réservations et les transmettre au partenaire concerné.'],
               [
                 'E-mails',
                 "Vous envoyer des e-mails liés à votre compte et à vos réservations : bienvenue, confirmation de réservation, rappel de prise en charge, annulation, réinitialisation du mot de passe, et une demande d'avis après la location.",
               ],
-              ['Messages et avis', 'Vous permettre d’écrire aux loueurs et de publier des avis.'],
+              ['Messages et avis', 'Vous permettre d’écrire aux partenaires et de publier des avis.'],
               ['Sécurité', "Assurer la sécurité du site et prévenir la fraude et les abus, notamment grâce à l'historique des actions sur les comptes décrit à la section 2."],
               [
                 'Vérification des partenaires',
-                "Vérifier que les loueurs sont des sociétés enregistrées, à l'aide des informations et documents qu'ils fournissent. Seules les sociétés vérifiées sont publiées, avec le badge « Société vérifiée ».",
+                "Vérifier que les partenaires sont des sociétés enregistrées, à l'aide des informations et documents qu'ils fournissent. Seules les sociétés vérifiées sont publiées, avec le badge « Société vérifiée ».",
               ],
-              ['Statistiques', "Comprendre l'utilisation du site et l'améliorer (Google Analytics)."],
+              ['Statistiques', "Comprendre l'utilisation du site et l'améliorer (Cloudflare Web Analytics, sans cookies, et Google Analytics si vous l'acceptez)."],
               ['Obligations légales', 'Respecter la loi marocaine et répondre aux demandes légales des autorités.'],
             ],
           },
           {
-            p: "Nous n'envoyons pas d'e-mails promotionnels. Les voyageurs ne paient rien sur Rents.ma : les locations sont payées directement au loueur. Les sociétés de location paient leur abonnement Rents.ma par virement ou en espèces ; nous conservons la trace de ces paiements et les justificatifs envoyés, mais nous ne traitons aucun paiement par carte.",
+            p: "Nous n'envoyons pas d'e-mails promotionnels. Les voyageurs ne paient rien sur Rents.ma : les locations et les activités sont payées directement au partenaire. Les partenaires paient leur abonnement Rents.ma par virement ou en espèces ; nous conservons la trace de ces paiements et les justificatifs envoyés, mais nous ne traitons aucun paiement par carte.",
           },
         ],
       },
@@ -263,12 +283,12 @@ export const PRIVACY = {
           {
             ul: [
               [
-                'Avec le loueur que vous réservez',
-                "Vos nom, numéro de téléphone, e-mail, nationalité, âge, hébergement ou lieu de prise en charge, dates et nombre de personnes, afin qu'il prépare et vous remette la location. Les loueurs sont indépendants et traitent ces données sous leur propre responsabilité.",
+                'Avec le partenaire que vous réservez',
+                "Vos nom, numéro de téléphone, e-mail, nationalité, âge, hébergement ou lieu de prise en charge, dates et nombre de personnes, afin qu'il prépare votre location ou votre activité. Les partenaires sont des sociétés indépendantes et traitent ces données sous leur propre responsabilité.",
               ],
               [
                 'Prestataires travaillant pour nous',
-                "L'hébergement du site et de la base de données, notre stockage de fichiers (DigitalOcean Spaces : photos, et documents et justificatifs des loueurs stockés de manière privée), notre service d'envoi d'e-mails, Cloudflare (sécurité et diffusion du site), Pusher (acheminement des messages en temps réel) et Google Analytics (statistiques de visite). Ils ne traitent que les données nécessaires à leur service.",
+                "L'hébergement du site et de la base de données ; Cloudflare (sécurité et diffusion du site, statistiques de visite sans cookies, et stockage de fichiers sur Cloudflare R2 : photos, ainsi que documents et justificatifs des partenaires et copies de sauvegarde de notre base de données, conservés de manière privée) ; notre service d'envoi d'e-mails ; Pusher (acheminement des messages en temps réel) ; Google Maps (cartes des pages d'annonces et de contact) ; Iconify (certaines icônes du site) ; et, si vous l'acceptez, Google Analytics (statistiques de visite). Ils ne traitent que les données nécessaires à leur service.",
               ],
               ['Avis publics', 'Les avis que vous publiez sont visibles sur le site avec votre nom.'],
               [
@@ -282,7 +302,7 @@ export const PRIVACY = {
             ],
           },
           {
-            p: "Si vous contactez un loueur par WhatsApp ou par téléphone depuis une annonce, l'échange a lieu en dehors de Rents.ma, selon les conditions de WhatsApp ou de votre opérateur.",
+            p: "Si vous contactez un partenaire par WhatsApp ou par téléphone depuis une annonce, l'échange a lieu en dehors de Rents.ma, selon les conditions de WhatsApp ou de votre opérateur.",
           },
         ],
       },
@@ -292,17 +312,26 @@ export const PRIVACY = {
         icon: 'solar:cookie-bold-duotone',
         blocks: [
           {
+            p: "Nous n'utilisons que les cookies nécessaires au fonctionnement du site, et les cookies de Google Analytics si vous les acceptez. Lors de votre première visite, un bandeau vous demande votre choix : Google Analytics ne démarre que si vous cliquez sur « Accepter », et « Refuser » est tout aussi simple. Votre choix est conservé sur votre appareil pendant 6 mois ; vous pouvez le modifier à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Nous n'utilisons aucun cookie publicitaire.",
+          },
+          {
             ul: [
               [
-                'Cookie de connexion (authToken, 1 jour)',
-                'Vous garde connecté. Nécessaire au fonctionnement de votre compte.',
+                'Cookie de connexion (authToken)',
+                "Vous garde connecté jusqu'à 30 jours, ou jusqu'à votre déconnexion. Nécessaire au fonctionnement de votre compte.",
               ],
-              ['Cookies Google Analytics', 'Mesurent les visites de façon anonyme et globale.'],
+              [
+                "Cookies Google Analytics (_ga et _ga_…, jusqu'à 2 ans)",
+                'Déposés uniquement si vous les acceptez, ils mesurent les visites et les pages consultées, de façon globale. Si vous refusez ensuite, ils sont supprimés.',
+              ],
               [
                 'Préférences sur votre appareil',
-                'Votre navigateur conserve aussi quelques préférences (par exemple les dates choisies ou une suggestion de langue fermée). Elles ne nous sont pas envoyées.',
+                'Votre navigateur conserve aussi quelques préférences (par exemple les dates choisies, une suggestion de langue fermée ou votre réponse au bandeau cookies). Elles ne nous sont pas envoyées.',
               ],
             ],
+          },
+          {
+            p: 'Nous mesurons aussi les visites avec Cloudflare Web Analytics, qui ne dépose aucun cookie et ne vous identifie pas.',
           },
         ],
       },
@@ -318,7 +347,10 @@ export const PRIVACY = {
             p: "Toutes les connexions au site sont chiffrées (HTTPS), les mots de passe sont stockés chiffrés et l'accès aux données personnelles est limité à ce dont chaque personne ou service a besoin.",
           },
           {
-            p: "Nous conservons les données de votre compte tant qu'il est ouvert, et les données de réservation aussi longtemps que nécessaire pour la réservation et pour nos obligations légales et comptables. Les documents de vérification des sociétés de location sont conservés pendant la durée du partenariat, puis le temps exigé par la loi ; les paiements d'abonnement et leurs justificatifs, pour nos obligations comptables. L'historique des actions sur les comptes est supprimé après 12 mois. Vous pouvez demander la suppression de votre compte à tout moment (voir la section 7).",
+            p: "Nous conservons les données de votre compte tant qu'il est ouvert, et les données de réservation aussi longtemps que nécessaire pour la réservation et pour nos obligations légales et comptables. Les documents de vérification des partenaires sont conservés pendant la durée du partenariat, puis le temps exigé par la loi ; les paiements d'abonnement et leurs justificatifs, pour nos obligations comptables. L'historique des actions sur les comptes est supprimé après 12 mois. Vous pouvez demander la suppression de votre compte à tout moment (voir la section 7).",
+          },
+          {
+            p: 'Notre base de données est sauvegardée chaque nuit. Les copies de sauvegarde sont conservées 30 jours dans un espace privé, puis supprimées : les données que vous supprimez disparaissent donc aussi des sauvegardes dans un délai de 30 jours.',
           },
         ],
       },
@@ -387,10 +419,10 @@ export const TERMS = {
         icon: 'solar:buildings-bold-duotone',
         blocks: [
           {
-            p: 'Rents.ma operates an online marketplace connecting independent rental providers ("Hosts") with individuals seeking to rent vehicles, property, gear, or experiences ("Renters").',
+            p: 'Rents.ma operates an online marketplace connecting independent local companies that offer rentals and activities ("Partners") with people who want to rent a vehicle, gear or property, or book an activity ("Customers").',
           },
           {
-            p: 'Rents.ma is not an owner, operator, or direct provider of listed vehicles, real estate, or equipment, unless explicitly stated. Contracts for lease or usage are formed directly between the Host and the Renter.',
+            p: 'Rents.ma does not own, operate or provide the vehicles, property, equipment or activities listed, unless explicitly stated. The rental or activity contract is formed directly between the Partner and the Customer.',
           },
         ],
       },
@@ -400,13 +432,13 @@ export const TERMS = {
         icon: 'solar:card-send-bold-duotone',
         blocks: [
           {
-            p: 'Prices on Rents.ma are set by each rental provider and shown in Moroccan Dirham (MAD). Amounts shown in other currencies (for example € or $) are approximate and for guidance only.',
+            p: 'Prices on Rents.ma are set by each partner and shown in Moroccan Dirham (MAD). Amounts shown in other currencies (for example € or $) are approximate and for guidance only.',
           },
           {
             ul: [
               [
                 'Booking Confirmation',
-                'Your booking is confirmed once you submit it and receive a confirmation email. The provider may cancel a booking they cannot honour; you will then be notified by email (see section 4).',
+                'Your booking is confirmed once you submit it and receive a confirmation email. The partner may cancel a booking they cannot honour; you will then be notified by email (see section 4).',
               ],
               [
                 'Price',
@@ -414,12 +446,12 @@ export const TERMS = {
               ],
               [
                 'Payment',
-                'Unless the checkout states otherwise, nothing is paid on Rents.ma. You pay the provider directly at pickup or delivery, in cash or as agreed with them. Ask the provider for a receipt.',
+                'Unless the checkout states otherwise, nothing is paid on Rents.ma. You pay the partner directly, at pickup, delivery or the start of the activity, in cash or as agreed with them. Ask the partner for a receipt.',
               ],
-              ['No Booking Fees', 'Rents.ma does not charge renters any booking or service fee.'],
+              ['No Booking Fees', 'Rents.ma does not charge customers any booking or service fee.'],
               [
                 'Security Deposits',
-                'Some providers require a security deposit, for example for vehicles. The amount and conditions are set by the provider and shown on the listing or given by them. The deposit is agreed and settled directly between you and the provider; Rents.ma does not take or hold it.',
+                'Some partners require a security deposit, for example for vehicles. The amount and conditions are set by the partner and shown on the listing or given by them. The deposit is agreed and settled directly between you and the partner; Rents.ma does not take or hold it.',
               ],
             ],
           },
@@ -438,19 +470,19 @@ export const TERMS = {
               ],
               [
                 'Less Than 24 Hours Before',
-                'The booking can no longer be cancelled online. Contact the provider directly; any conditions are agreed with them.',
+                'The booking can no longer be cancelled online. Contact the partner directly; any conditions are agreed with them.',
               ],
               [
                 'Changes',
-                'To change dates or details, contact the provider. Where the change is not possible, you can cancel (within the period above) and make a new booking.',
+                'To change dates or details, contact the partner. Where the change is not possible, you can cancel (within the period above) and make a new booking.',
               ],
               [
-                'Cancellation by the Provider',
-                'If a provider cancels your booking, you receive an email and the booking shows as cancelled in your account. You can then book another listing.',
+                'Cancellation by the Partner',
+                'If a partner cancels your booking, you receive an email and the booking shows as cancelled in your account. You can then book another listing.',
               ],
               [
                 'Refunds',
-                'Since nothing is paid on Rents.ma in advance, there is normally nothing to refund. If you paid a provider directly, any refund is a matter between you and that provider.',
+                'Since nothing is paid on Rents.ma in advance, there is normally nothing to refund. If you paid a partner directly, any refund is a matter between you and that partner.',
               ],
             ],
           },
@@ -458,11 +490,11 @@ export const TERMS = {
       },
       {
         id: 'responsibilities',
-        title: '5. Host & Renter Conduct',
+        title: '5. Partner & Customer Conduct',
         icon: 'solar:user-speak-bold-duotone',
         blocks: [
           {
-            p: 'Community integrity is paramount. Users agree to respect rental property, adhere to agreement deadlines, and fulfill safety obligations:',
+            p: 'Community integrity is paramount. Users agree to respect what they rent or book, keep to agreed times, and fulfill safety obligations:',
           },
           {
             ul: [
@@ -472,8 +504,9 @@ export const TERMS = {
               ],
               [
                 'Property Care',
-                'Renters must leave accommodations and equipment in clean, orderly condition and report any accidental damage immediately.',
+                'Customers must return equipment and leave accommodations in clean, orderly condition and report any accidental damage immediately.',
               ],
+              ['Activities', "Follow the partner's instructions and safety rules during activities."],
               [
                 'Prohibited Actions',
                 'Subletting, illegal activities, hazardous material transport, or unauthorized third-party transfers are strictly forbidden.',
@@ -532,10 +565,10 @@ export const TERMS = {
         icon: 'solar:buildings-bold-duotone',
         blocks: [
           {
-            p: 'Rents.ma exploite une plateforme en ligne qui met en relation des loueurs indépendants (les « Loueurs ») avec des personnes souhaitant louer des véhicules, des biens, du matériel ou des expériences (les « Locataires »).',
+            p: 'Rents.ma exploite une plateforme en ligne qui met en relation des sociétés locales indépendantes proposant des locations et des activités (les « Partenaires ») avec des personnes souhaitant louer un véhicule, du matériel ou un bien, ou réserver une activité (les « Clients »).',
           },
           {
-            p: "Sauf mention contraire, Rents.ma n'est ni propriétaire, ni exploitant, ni fournisseur direct des véhicules, biens immobiliers ou équipements proposés. Les contrats de location ou d'utilisation sont conclus directement entre le Loueur et le Locataire.",
+            p: "Sauf mention contraire, Rents.ma n'est ni propriétaire, ni exploitant, ni fournisseur des véhicules, biens, équipements ou activités proposés. Le contrat de location ou d'activité est conclu directement entre le Partenaire et le Client.",
           },
         ],
       },
@@ -545,13 +578,13 @@ export const TERMS = {
         icon: 'solar:card-send-bold-duotone',
         blocks: [
           {
-            p: "Les prix affichés sur Rents.ma sont fixés par chaque loueur et indiqués en dirhams marocains (MAD). Les montants affichés dans d'autres devises (par exemple en € ou en $) sont approximatifs et donnés à titre indicatif.",
+            p: "Les prix affichés sur Rents.ma sont fixés par chaque partenaire et indiqués en dirhams marocains (MAD). Les montants affichés dans d'autres devises (par exemple en € ou en $) sont approximatifs et donnés à titre indicatif.",
           },
           {
             ul: [
               [
                 'Confirmation de la réservation',
-                "Votre réservation est confirmée dès son envoi et la réception d'un e-mail de confirmation. Le loueur peut annuler une réservation qu'il ne peut pas honorer ; vous en êtes alors informé par e-mail (voir la section 4).",
+                "Votre réservation est confirmée dès son envoi et la réception d'un e-mail de confirmation. Le partenaire peut annuler une réservation qu'il ne peut pas honorer ; vous en êtes alors informé par e-mail (voir la section 4).",
               ],
               [
                 'Prix',
@@ -559,15 +592,15 @@ export const TERMS = {
               ],
               [
                 'Paiement',
-                "Sauf indication contraire lors de la réservation, rien n'est payé sur Rents.ma. Vous payez directement le loueur à la prise en charge ou à la livraison, en espèces ou selon ce qui est convenu avec lui. Demandez un reçu au loueur.",
+                "Sauf indication contraire lors de la réservation, rien n'est payé sur Rents.ma. Vous payez directement le partenaire, à la prise en charge, à la livraison ou au début de l'activité, en espèces ou selon ce qui est convenu avec lui. Demandez-lui un reçu.",
               ],
               [
                 'Aucuns frais de réservation',
-                'Rents.ma ne facture aux locataires aucuns frais de réservation ni de service.',
+                'Rents.ma ne facture aux clients aucuns frais de réservation ni de service.',
               ],
               [
                 'Caution',
-                "Certains loueurs demandent une caution, par exemple pour les véhicules. Son montant et ses conditions sont fixés par le loueur et indiqués sur l'annonce ou communiqués par lui. La caution est convenue et réglée directement entre vous et le loueur ; Rents.ma ne la perçoit ni ne la détient.",
+                "Certains partenaires demandent une caution, par exemple pour les véhicules. Son montant et ses conditions sont fixés par le partenaire et indiqués sur l'annonce ou communiqués par lui. La caution est convenue et réglée directement entre vous et le partenaire ; Rents.ma ne la perçoit ni ne la détient.",
               ],
             ],
           },
@@ -586,19 +619,19 @@ export const TERMS = {
               ],
               [
                 'Moins de 24 heures avant',
-                'La réservation ne peut plus être annulée en ligne. Contactez directement le loueur ; les éventuelles conditions sont à convenir avec lui.',
+                'La réservation ne peut plus être annulée en ligne. Contactez directement le partenaire ; les éventuelles conditions sont à convenir avec lui.',
               ],
               [
                 'Modifications',
-                "Pour modifier les dates ou d'autres détails, contactez le loueur. Si la modification n'est pas possible, vous pouvez annuler (dans le délai ci-dessus) et effectuer une nouvelle réservation.",
+                "Pour modifier les dates ou d'autres détails, contactez le partenaire. Si la modification n'est pas possible, vous pouvez annuler (dans le délai ci-dessus) et effectuer une nouvelle réservation.",
               ],
               [
-                'Annulation par le loueur',
-                'Si un loueur annule votre réservation, vous recevez un e-mail et la réservation apparaît comme annulée dans votre compte. Vous pouvez alors réserver une autre annonce.',
+                'Annulation par le partenaire',
+                'Si un partenaire annule votre réservation, vous recevez un e-mail et la réservation apparaît comme annulée dans votre compte. Vous pouvez alors réserver une autre annonce.',
               ],
               [
                 'Remboursements',
-                "Rien n'étant payé à l'avance sur Rents.ma, il n'y a normalement rien à rembourser. Si vous avez payé directement un loueur, tout remboursement relève de vous et de ce loueur.",
+                "Rien n'étant payé à l'avance sur Rents.ma, il n'y a normalement rien à rembourser. Si vous avez payé directement un partenaire, tout remboursement relève de vous et de ce partenaire.",
               ],
             ],
           },
@@ -606,11 +639,11 @@ export const TERMS = {
       },
       {
         id: 'responsibilities',
-        title: '5. Comportement des loueurs et des locataires',
+        title: '5. Comportement des partenaires et des clients',
         icon: 'solar:user-speak-bold-duotone',
         blocks: [
           {
-            p: 'Le respect mutuel est essentiel. Les utilisateurs s’engagent à respecter les biens loués, les délais convenus et les règles de sécurité :',
+            p: 'Le respect mutuel est essentiel. Les utilisateurs s’engagent à respecter ce qu’ils louent ou réservent, les horaires convenus et les règles de sécurité :',
           },
           {
             ul: [
@@ -620,8 +653,9 @@ export const TERMS = {
               ],
               [
                 'Soin des biens',
-                'Les locataires doivent rendre les logements et le matériel propres et en bon état, et signaler immédiatement tout dommage accidentel.',
+                'Les clients doivent rendre le matériel et laisser les logements propres et en bon état, et signaler immédiatement tout dommage accidentel.',
               ],
+              ['Activités', 'Suivez les consignes et les règles de sécurité du partenaire pendant les activités.'],
               [
                 'Actions interdites',
                 'La sous-location, les activités illégales, le transport de matières dangereuses et toute cession non autorisée à un tiers sont strictement interdits.',

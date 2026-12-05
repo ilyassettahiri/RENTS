@@ -25,6 +25,9 @@ class AdminDailySummaryMail extends Mailable implements ShouldQueue
         if ($n > 0) {
             $subject .= $fr ? " ({$n} à traiter)" : " ({$n} to handle)";
         }
+        if (($this->summary['system']['backup']['status'] ?? null) === 'missing') {
+            $subject .= $fr ? ' - sauvegarde à vérifier' : ' - check the backup';
+        }
         return $this->subject($subject)->view('emails.admin-daily-summary');
     }
 }

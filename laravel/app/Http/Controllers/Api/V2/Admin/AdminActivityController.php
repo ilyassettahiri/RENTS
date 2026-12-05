@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\DB;
  * GET admin/activity (super-admin only): the activity history of rents.ma, newest first, 50 a page.
  *   ?user=<id>    things this account did, or that concern it (its bookings, its suspension...)
  *   ?store=<id>   everything about one company
- *   ?type=listing|booking|store|review|payment|account|article|settings
+ *   ?type=listing|booking|store|review|payment|account|article|settings|verification|report|backup
  *   ?role=super-admin|seller|customer|system|guest   who did it
  *   ?type=listing&subject=<id>   one record (a listing's own history)
  *   ?from=&to=    dates (YYYY-MM-DD)
  */
 class AdminActivityController extends Controller
 {
-    private const TYPES = ['listing', 'booking', 'store', 'review', 'payment', 'account', 'article', 'settings', 'verification', 'report'];
+    private const TYPES = ['listing', 'booking', 'store', 'review', 'payment', 'account', 'article', 'settings', 'verification', 'report', 'backup'];
 
     public function index(Request $request)
     {

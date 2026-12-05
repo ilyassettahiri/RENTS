@@ -50,3 +50,9 @@ Schedule::command('verification:remind')->dailyAt('10:00')->withoutOverlapping()
 // Companies are told 14 and 3 days before a listing's booking dates end: nobody can book it after
 // (see App\Console\Commands\RemindListingDates)
 Schedule::command('listings:remind-dates')->dailyAt('09:30')->withoutOverlapping();
+
+// Copy of last night's database backup (made at 03:30 by /usr/local/bin/rents-db-backup.sh, root's
+// crontab) to the private R2 bucket, off the server; keeps 30 days. See config/backup.php.
+// (the overlap lock expires after an hour, so a run that crashed can't block the next night's)
+Schedule::command('backup:offsite')->dailyAt('04:15')->withoutOverlapping(60)
+    ->appendOutputTo(storage_path('logs/backup-offsite.log'));

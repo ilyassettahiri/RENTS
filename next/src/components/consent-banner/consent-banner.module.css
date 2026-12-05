@@ -1,0 +1,78 @@
+/* Cookie banner (consent-banner.js): a small card at the bottom of the screen, above the page but
+   under dialogs (MUI dialogs are at z-index 1300). Both buttons look the same on purpose. */
+
+.banner {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1250;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1c252e;
+  box-shadow: 0 8px 32px rgba(28, 37, 46, 0.18);
+  border: 1px solid rgba(145, 158, 171, 0.24);
+}
+
+.text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.title {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.button {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #1c252e;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #454f5b;
+}
+
+.button:focus-visible {
+  outline: 3px solid #1e90ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .banner {
+    left: 8px;
+    bottom: 8px;
+    width: calc(100% - 16px);
+    max-width: none;
+    padding: 14px;
+  }
+
+  .text {
+    font-size: 13px;
+  }
+}

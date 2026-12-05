@@ -21,6 +21,9 @@ export const REPORT_REASON = {
 
 const val = (v) => (v === null || v === undefined || v === '' ? '—' : String(v));
 
+/** 159744 -> "156 KB" (database backups) */
+const fSize = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
 /** "status: active → inactive, price: 100 → 150" plus the other changed fields by name. */
 export function changesText(details) {
   if (!details) return '';
@@ -85,6 +88,8 @@ const T = {
   'verification.reminder_sent': (d) => `Reminder sent: ${d?.missing || 0} item(s) missing in the verification`,
   'verification.terms_accepted': (d) => `Accepted the partner terms (version ${d?.version || ''})`,
   'settings.updated': (d) => `Changed settings: ${d?.price} DH / month, ${d?.trial_days} free days, ${d?.grace_days} grace days`,
+  'backup.offsite_copied': (d) => `Database backup copied off the server: ${d?.file || ''}${d?.size ? ` (${fSize(d.size)})` : ''}${d?.copies ? ` · ${d.copies} copies kept` : ''}`,
+  'backup.offsite_failed': (d) => `Database backup NOT copied off the server: ${d?.message || d?.reason || ''}`,
 };
 
 export function describe(row) {
@@ -102,4 +107,5 @@ export const ROLE = {
 
 export const TYPE_LABEL = {
   verification: 'Verification', listing: 'Listings', booking: 'Bookings', store: 'Stores', review: 'Reviews', payment: 'Payments', report: 'Reports', account: 'Accounts', article: 'Articles', settings: 'Settings',
+  backup: 'Backups',
 };

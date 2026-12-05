@@ -111,6 +111,8 @@
         $a = $summary['action']; $y = $summary['yesterday']; $sec = $summary['security'];
         $admin = 'https://admin.rents.ma/dashboard';
         $dh = fn ($v) => number_format((float) $v, 0, ',', ' ') . ' DH';
+        // "5 December at 04:15 UTC" (times are stored in UTC)
+        $utcTime = fn ($t) => \Illuminate\Support\Carbon::parse($t)->locale($fr ? 'fr' : 'en')->translatedFormat('j F') . ' ' . $tr('at', 'à') . ' ' . \Illuminate\Support\Carbon::parse($t)->format('H:i') . ' UTC';
     @endphp
     <div class="container">
         <div class="header"><h1>RENTS</h1></div>
@@ -185,6 +187,26 @@
                     : $sys['queue_waiting'] . ' ' . $tr('emails or tasks still waiting: the queue worker may be stopped.', "e-mails ou tâches encore en attente : le traitement de la file est peut-être arrêté.") }}</div>
             @endif
             <p class="muted">{{ $tr('On the server: php artisan queue:failed to see them, php artisan queue:retry all to send them again.', 'Sur le serveur : php artisan queue:failed pour les voir, php artisan queue:retry all pour les renvoyer.') }}</p>
+            @endif
+
+            @php($bk = $sys['backup'] ?? null)
+            @if($bk)
+            <div class="section">{{ $tr('Database backup', 'Sauvegarde de la base de données') }}</div>
+            @if($bk['status'] === 'ok')
+                <div class="item">{{ $tr('Last copy off the server:', 'Dernière copie hors du serveur :') }} {{ $utcTime($bk['last_copy_at']) }}
+                    <span class="muted">· {{ \App\Support\OffsiteBackup::humanSize($bk['size'], $fr) }}@if($bk['copies']) · {{ $bk['copies'] }} {{ $tr('copies kept', 'copies conservées') }}@endif</span></div>
+            @elseif($bk['status'] === 'missing')
+                <div class="item" style="color:#b91c1c;font-weight:600;">{{ $bk['last_copy_at']
+                    ? $tr('No copy off the server since', 'Aucune copie hors du serveur depuis le') . ' ' . $utcTime($bk['last_copy_at']) . '.'
+                    : $tr('No copy off the server has been made yet.', "Aucune copie hors du serveur n'a encore été faite.") }}</div>
+                @if($bk['reason'])
+                    <div class="item">{{ $tr(...(\App\Support\OffsiteBackup::REASONS[$bk['reason']] ?? [$bk['reason'], $bk['reason']])) }}
+                        @if($bk['message'])<br><span class="muted">{{ $bk['message'] }}</span>@endif</div>
+                @endif
+                <p class="muted">{{ $tr('On the server: sudo -u www-data php artisan backup:offsite to try again (log: storage/logs/backup-offsite.log).', 'Sur le serveur : sudo -u www-data php artisan backup:offsite pour réessayer (journal : storage/logs/backup-offsite.log).') }}</p>
+            @else
+                <div class="item muted">{{ $tr('Copies off the server are not set up yet (BACKUP_R2_* settings in the server .env).', 'Les copies hors du serveur ne sont pas encore configurées (réglages BACKUP_R2_* dans le .env du serveur).') }}</div>
+            @endif
             @endif
 
             <div class="btn-wrapper"><a href="{{ $admin }}/" class="btn">{{ $tr('Open the dashboard', 'Ouvrir le tableau de bord') }}</a></div>

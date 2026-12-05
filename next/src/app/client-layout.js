@@ -13,6 +13,7 @@ import { AuthContextProvider } from 'src/context/AuthContextProvider';
 import { ListedCategoriesProvider } from 'src/context/listed-categories';
 
 import { SettingsProvider } from 'src/components/settings';
+import ConsentBanner from 'src/components/consent-banner/consent-banner';
 
 // ----------------------------------------------------------------------
 
@@ -59,6 +60,8 @@ export default function ClientLayout({ children, lang, initialAuthState, listedC
                   <FavoritesProvider>{children}</FavoritesProvider>
                 </CurrencyProvider>
               </ListedCategoriesProvider>
+              {/* Asks before Google Analytics starts (src/utils/consent.js) */}
+              <ConsentBanner />
             </ThemeProvider>
           </SettingsProvider>
         </I18nProvider>

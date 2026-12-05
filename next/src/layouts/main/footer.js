@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslate } from 'src/locales/use-locales';
+import { GA_ID, isValidGaId, openConsent } from 'src/utils/consent';
 
 import PhoneIcon from 'src/assets/icons/PhoneIcon';
 import EmailIcon from 'src/assets/icons/EmailIcon';
+import { useTranslate } from 'src/locales/use-locales';
 import LocationIcon from 'src/assets/icons/LocationIcon';
 
 import styles from './footer.module.css';
@@ -105,6 +106,12 @@ export default function Footer() {
                   {link.label}
                 </a>
               ))}
+              {/* Shows the cookie banner again, to change the Google Analytics choice */}
+              {isValidGaId(GA_ID) && (
+                <button type="button" className={`${styles.link} ${styles.linkButton}`} onClick={openConsent}>
+                  {t('cookieSettings')}
+                </button>
+              )}
             </nav>
           </div>
 

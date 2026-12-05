@@ -1381,5 +1381,11 @@
   "The company removed it or it has been replaced. Similar offers are still available:": "La société l'a retirée ou remplacée. Des offres similaires sont disponibles :",
   "When you book a rental or an activity, it will appear here with its dates and the company contact details.": "Quand vous réservez une location ou une activité, la réservation apparaît ici avec ses dates et les coordonnées de la société.",
   "No dates available": "Aucune date disponible",
-  "This listing has no dates open for booking at the moment. Please choose another one nearby.": "Cette annonce n'a plus de dates ouvertes à la réservation pour le moment. Choisissez-en une autre à proximité."
+  "This listing has no dates open for booking at the moment. Please choose another one nearby.": "Cette annonce n'a plus de dates ouvertes à la réservation pour le moment. Choisissez-en une autre à proximité.",
+  "cookieBannerTitle": "Mesure d'audience",
+  "cookieBannerText": "Avec votre accord, nous utilisons les cookies de Google Analytics pour compter les visites et améliorer le site. Aucun cookie publicitaire.",
+  "cookieAccept": "Accepter",
+  "cookieDecline": "Refuser",
+  "cookieLearnMore": "En savoir plus",
+  "cookieSettings": "Gérer les cookies"
 }

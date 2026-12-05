@@ -112,6 +112,16 @@
   transform: translateX(4px);
 }
 
+/* "Cookies": a button styled like the links */
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 /* Contact */
 .contact {
   display: flex;

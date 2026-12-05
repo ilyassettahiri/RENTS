@@ -6,6 +6,7 @@ use App\Mail\AdminDailySummaryMail;
 use App\Models\Onlinestore;
 use App\Models\User;
 use App\Support\ListingDates;
+use App\Support\OffsiteBackup;
 use App\Support\SubscriptionSettings;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
@@ -160,12 +161,15 @@ class AdminDailySummary extends Command
             // still waiting in the queue at summary time: a high number means the worker is stuck
             'queue_waiting' => $waiting,
             'queue_stuck' => $waiting < 0 || $waiting >= self::QUEUE_STUCK_AT,
+            // when last night's database backup left the server (backup:offsite, 04:15)
+            'backup' => OffsiteBackup::status(),
         ];
 
         $hasContent = collect($action)->contains(fn ($v) => count($v) > 0)
             || collect($yesterday)->contains(fn ($v) => $v > 0)
             || $failed || $blocked > 0
-            || $system['failed_total'] > 0 || $system['queue_stuck'];
+            || $system['failed_total'] > 0 || $system['queue_stuck']
+            || $system['backup']['status'] === 'missing';
 
         return [
             'day' => $from->toDateString(),

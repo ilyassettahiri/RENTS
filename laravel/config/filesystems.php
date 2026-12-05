@@ -97,6 +97,21 @@ return [
             'throw' => true,
         ],
 
+        // Off-server copies of the nightly database backups (config/backup.php): their own PRIVATE
+        // R2 bucket and their own key, limited to that bucket, so the key the website uses for
+        // photos and documents can't touch the backups. The endpoint defaults to the other buckets'.
+        'backups' => [
+            'driver' => 's3',
+            'key' => env('BACKUP_R2_ACCESS_KEY_ID'),
+            'secret' => env('BACKUP_R2_SECRET_ACCESS_KEY'),
+            'region' => 'auto',
+            'bucket' => env('BACKUP_R2_BUCKET'),
+            'endpoint' => env('BACKUP_R2_ENDPOINT', env('R2_ENDPOINT')),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
 
     ],
 
