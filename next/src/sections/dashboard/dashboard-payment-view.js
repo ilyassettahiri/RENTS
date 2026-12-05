@@ -25,7 +25,7 @@ const STEPS = [
   {
     icon: 'solar:hand-money-bold-duotone',
     title: 'Pay the company',
-    text: 'Pay at pickup or delivery, in cash or as agreed with the company (for example a bank transfer). Ask for a receipt.',
+    text: 'Pay at pickup, at delivery or on site, in cash or as agreed with the company (for example a bank transfer). Ask for a receipt.',
   },
   {
     icon: 'solar:shield-check-bold-duotone',

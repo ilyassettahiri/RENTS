@@ -411,5 +411,7 @@
   "calendarPayOnSite": "Pay the company on site.",
   "thankYouStep2TextStart": "It contacts you to confirm the time and meeting point.",
   "thankYouStep3TitleStart": "Meet and pay",
-  "thankYouStep3TextStart": "Pay the company on site. Free cancellation up to 24 hours before."
+  "thankYouStep3TextStart": "Pay the company on site. Free cancellation up to 24 hours before.",
+  "homeStep3TitleStart": "Meet up and pay",
+  "homeStep3TextStart": "Meet the company at the meeting point and pay them directly, in dirhams. Free cancellation up to 24 hours before."
 }

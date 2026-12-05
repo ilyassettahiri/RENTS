@@ -1,5 +1,7 @@
 'use client';
 
+import PropTypes from 'prop-types';
+
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
@@ -17,13 +19,21 @@ const STEPS = [
   { icon: 'solar:key-minimalistic-square-bold-duotone', title: 'homeStep3Title', text: 'homeStep3Text' },
 ];
 
-export default function HomeHowItWorks() {
+// Activities, tours, services: nothing is picked up, the customer meets the company on site
+const STEPS_START = [
+  STEPS[0],
+  STEPS[1],
+  { icon: 'solar:map-point-bold-duotone', title: 'homeStep3TitleStart', text: 'homeStep3TextStart' },
+];
+
+export default function HomeHowItWorks({ start = false }) {
   const { t } = useTranslate();
+  const steps = start ? STEPS_START : STEPS;
   return (
     <Box component="section">
       <SectionHeading eyebrow={t('homeHowEyebrow')} title={t('homeHowTitle')} center />
       <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, counterReset: 'step' }}>
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <Box key={s.title} sx={{ position: 'relative', p: { xs: 3, md: 4 }, borderRadius: 3, bgcolor: 'background.paper', border: (theme) => `1px solid ${theme.palette.divider}` }}>
             <Typography sx={{ position: 'absolute', top: 16, right: 20, fontSize: 48, fontWeight: 800, lineHeight: 1, color: 'rgba(30,144,255,0.12)' }} aria-hidden="true">
               {i + 1}
@@ -39,3 +49,7 @@ export default function HomeHowItWorks() {
     </Box>
   );
 }
+
+HomeHowItWorks.propTypes = {
+  start: PropTypes.bool,
+};

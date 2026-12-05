@@ -103,11 +103,13 @@
         @php
             $fr = ($lang ?? 'en') === 'fr';
             $tr = fn ($en, $frText) => $fr ? $frText : $en;
+            // Activities, tours, excursions, services (App\Support\BookingKind): a company, not a rental agency
+            $onSite = \App\Support\BookingKind::onSite(optional($reservation->listing)->category);
             $money = fn ($v) => number_format((float) $v, fmod((float) $v, 1) ? 2 : 0, $fr ? ',' : '.', $fr ? ' ' : ',');
             $dateFmt = fn ($v) => $fr ? \App\Support\BookingTime::format($v, 'j F Y', ' · H:i', 'fr') : \App\Support\BookingTime::format($v);
             // the dashboard's default reasons in French; a reason typed by the seller is shown as written
             $reasonText = $fr
-                ? (['Booking canceled by vendor' => 'Réservation annulée par le loueur', 'Booking rejected by vendor' => 'Réservation refusée par le loueur', 'Cancelled as requested' => 'Annulée à votre demande'][$reason] ?? $reason)
+                ? (['Booking canceled by vendor' => 'Réservation annulée par ' . ($onSite ? 'la société' : 'le loueur'), 'Booking rejected by vendor' => 'Réservation refusée par ' . ($onSite ? 'la société' : 'le loueur'), 'Cancelled as requested' => 'Annulée à votre demande'][$reason] ?? $reason)
                 : $reason;
             // "Find another rental": the same kind of rental in the same city (it opened the home page)
             $listing = $reservation->listing;
@@ -116,15 +118,23 @@
                 'boats' => 'boat', 'villas' => 'villa', 'apartments' => 'apartment', 'riads' => 'riad', 'caravans' => 'caravan',
             ][optional($listing)->category] ?? null;
             $langPath = $fr ? 'fr' : 'en';
-            $searchUrl = (optional($listing)->city && $singular)
-                ? "https://rents.ma/{$langPath}/{$listing->city}/{$singular}-rentals"
-                : "https://rents.ma/{$langPath}";
+            // Activities, tours, excursions, services: their own section pages (excursions are on tours)
+            $section = ['activities' => 'activities', 'tours' => 'tours', 'excursions' => 'tours', 'services' => 'services'][optional($listing)->category] ?? null;
+            $citySlug = strtolower(str_replace(' ', '-', trim((string) optional($listing)->city)));
+            if ($section) {
+                $searchUrl = "https://rents.ma/{$langPath}/{$section}" . ($citySlug !== '' ? "/{$citySlug}" : '');
+            } else {
+                $searchUrl = (optional($listing)->city && $singular)
+                    ? "https://rents.ma/{$langPath}/{$listing->city}/{$singular}-rentals"
+                    : "https://rents.ma/{$langPath}";
+            }
+            $company = $onSite ? 'la société' : 'le loueur';
         @endphp
         <div class="content">
             <span class="badge-cancelled">{{ $tr('Booking Cancelled', 'Réservation annulée') }}</span>
             <h2>{{ $tr('Reservation', 'Réservation') }} #{{ $reservation->id }}</h2>
             <p>{{ $tr('Hello', 'Bonjour') }} {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
-            <p>{!! $tr('Your booking for <strong>' . e($listing->title ?? 'your rental') . '</strong> has been cancelled.', 'Votre réservation <strong>' . e($listing->title ?? 'votre location') . '</strong> a été annulée.') !!}</p>
+            <p>{!! $tr('Your booking for <strong>' . e($listing->title ?? ($onSite ? 'your booking' : 'your rental')) . '</strong> has been cancelled.', 'Votre réservation <strong>' . e($listing->title ?? ($onSite ? 'votre réservation' : 'votre location')) . '</strong> a été annulée.') !!}</p>
 
             <div class="details-box">
                 <div class="details-row">
@@ -147,7 +157,7 @@
                 $shopName = optional($shop)->name ?: optional(optional($listing)->user)->name;
                 $shopPhone = optional($shop)->phone ?: optional(optional($listing)->user)->phone_number;
             @endphp
-            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ $money($reservation->total_paid) }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez le loueur à ce sujet.') }}
+            <p>{{ $tr('You already paid', 'Vous avez déjà payé') }} <strong>{{ $money($reservation->total_paid) }} MAD</strong>{{ $tr(': please contact the company about it.', ' : contactez ' . $company . ' à ce sujet.') }}
             @if($shopPhone)
                 <br><strong>{{ $shopName }}</strong> · <a href="tel:{{ preg_replace('/\s/', '', $shopPhone) }}">{{ $shopPhone }}</a>
             @endif
@@ -155,10 +165,10 @@
             @else
             <p>{{ $tr('You have nothing to pay for this booking.', "Vous n'avez rien à payer pour cette réservation.") }}</p>
             @endif
-            <p>{{ $tr('Other companies may still have something free for your dates:', "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
+            <p>{{ $tr('Other companies may still have something free for your dates:', $onSite ? "D'autres sociétés ont peut-être encore des disponibilités à vos dates\u{a0}:" : "D'autres loueurs ont peut-être encore des disponibilités à vos dates :") }}</p>
 
             <div class="btn-wrapper">
-                <a href="{{ $searchUrl }}" class="btn">{{ $tr('Find Another Rental', 'Trouver une autre location') }}</a>
+                <a href="{{ $searchUrl }}" class="btn">{{ $onSite ? $tr('See other offers', "Voir d'autres offres") : $tr('Find Another Rental', 'Trouver une autre location') }}</a>
             </div>
         </div>
         <div class="footer">

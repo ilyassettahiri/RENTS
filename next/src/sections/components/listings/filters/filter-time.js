@@ -44,11 +44,16 @@ export default function FilterTime({
   const LABELS = {
     rental: { start: t('Pickup'), end: t('Return') },
     stay: { start: t('Arrival'), end: t('Departure') },
+    // Activities, tours, excursions, services: nothing is picked up or returned
+    event: { start: t('StartDate'), end: t('EndDate') },
   };
   const labels = LABELS[dateLabels] || { start: t('StartDate'), end: t('EndDate') };
   // Calendar title: was "Pickup date" for every listing, a flat included
-  const startTitle = dateLabels === 'stay' ? t('Arrival date') : t('Pickup date');
-  const endTitle = dateLabels === 'stay' ? t('Departure date') : t('Return date');
+  const TITLES = {
+    stay: [t('Arrival date'), t('Departure date')],
+    event: [t('StartDate'), t('EndDate')],
+  };
+  const [startTitle, endTitle] = TITLES[dateLabels] || [t('Pickup date'), t('Return date')];
 
   const [openStart, setOpenStart] = useState(false);
   const [openEnd, setOpenEnd] = useState(false);
@@ -363,7 +368,7 @@ export default function FilterTime({
 
 FilterTime.propTypes = {
   singleDate: PropTypes.bool,
-  dateLabels: PropTypes.oneOf(['rental', 'stay']),
+  dateLabels: PropTypes.oneOf(['rental', 'stay', 'event']),
   departureDay: PropTypes.arrayOf(
     PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
   ).isRequired,

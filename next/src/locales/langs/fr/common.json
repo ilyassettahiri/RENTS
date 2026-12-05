@@ -1360,5 +1360,10 @@
   "{{name}} will contact you to confirm the time and meeting point. You can also message them now.": "{{name}} vous contactera pour confirmer l'heure et le lieu de rendez-vous. Vous pouvez aussi lui écrire dès maintenant.",
   "thankYouStep2TextStart": "Elle vous contacte pour confirmer l'heure et le lieu de rendez-vous.",
   "thankYouStep3TitleStart": "Sur place et paiement",
-  "thankYouStep3TextStart": "Payez la société sur place. Annulation gratuite jusqu'à 24 heures avant."
+  "thankYouStep3TextStart": "Payez la société sur place. Annulation gratuite jusqu'à 24 heures avant.",
+  "Choose your start and end dates to continue.": "Choisissez vos dates de début et de fin pour continuer.",
+  "Pay at pickup, at delivery or on site, in cash or as agreed with the company (for example a bank transfer). Ask for a receipt.": "Payez à la prise en charge, à la livraison ou sur place, en espèces ou comme convenu avec la société (par exemple un virement). Demandez un reçu.",
+  "Balance due on site": "À payer sur place",
+  "homeStep3TitleStart": "Rendez-vous et paiement",
+  "homeStep3TextStart": "Retrouvez la société au point de rendez-vous et payez-la directement, en dirhams. Annulation gratuite jusqu'à 24 heures avant."
 }

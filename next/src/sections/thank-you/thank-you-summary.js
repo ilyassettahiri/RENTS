@@ -33,6 +33,8 @@ export default function ThankYouSummary({ reservation }) {
   const lang = currentLang?.value === 'fr' ? 'fr' : 'en';
   // Transfers, rides and trips: one date (stored as date -> next day), no drop-off
   const oneDate = isPerBooking(attributes?.listing?.per);
+  // Activities, tours, excursions, services: a start and an end, nothing picked up or returned
+  const onSiteDates = startsOnSite(attributes?.listing?.category || attributes?.category);
 
   const totalAmount = Number(attributes.total) || 0;
   const paidAmount = Number(attributes.total_paid) || 0;
@@ -84,7 +86,7 @@ export default function ThankYouSummary({ reservation }) {
                 </Box>
                 <Box>
                   <Typography variant="caption" color="text.secondary">
-                    {oneDate ? t('Date') : t('Pick-up Date')}
+                    {oneDate ? t('Date') : t(onSiteDates ? 'StartDate' : 'Pick-up Date')}
                   </Typography>
                   <Typography variant="subtitle2" fontWeight="bold">
                     {fDate(attributes.reservationstart, undefined, lang)}
@@ -121,7 +123,7 @@ export default function ThankYouSummary({ reservation }) {
                 </Box>
                 <Box>
                   <Typography variant="caption" color="text.secondary">
-                    {t('Drop-off Date')}
+                    {t(onSiteDates ? 'EndDate' : 'Drop-off Date')}
                   </Typography>
                   <Typography variant="subtitle2" fontWeight="bold">
                     {fDate(attributes.reservationsend, undefined, lang)}
@@ -248,7 +250,7 @@ export default function ThankYouSummary({ reservation }) {
             {balanceDue > 0 && (
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Typography variant="body2" color="text.secondary">
-                  {t('Balance Due at Pick-up')}
+                  {t(onSiteDates ? 'Balance due on site' : 'Balance Due at Pick-up')}
                 </Typography>
                 {/* Amount on one line ("(≈" and "18 €)" were split on phones) */}
                 <Typography variant="subtitle2" color="text.secondary" fontWeight="bold" sx={{ whiteSpace: 'nowrap', flexShrink: 0, pl: 1 }}>

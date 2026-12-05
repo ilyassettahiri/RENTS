@@ -1,6 +1,8 @@
 @php
     $fr = $lang === 'fr';
-    $title = $reservation->listing->title ?? ($fr ? 'votre location' : 'your rental');
+    // Activities, tours, excursions, services: booked, not rented (App\Support\BookingKind)
+    $onSite = \App\Support\BookingKind::onSite(optional($reservation->listing)->category);
+    $title = $reservation->listing->title ?? ($fr ? ($onSite ? 'votre réservation' : 'votre location') : ($onSite ? 'your booking' : 'your rental'));
     $store = optional(optional($reservation->seller)->onlinestore)->name;
     $email = optional($reservation->user)->email ?: $reservation->email;
 @endphp
@@ -30,14 +32,14 @@
         </div>
         <div class="content">
             @if($fr)
-                <h2>Merci d'avoir loué avec nous&nbsp;! 🙏</h2>
+                <h2>{{ $onSite ? "Merci d'avoir réservé avec nous" : "Merci d'avoir loué avec nous" }}&nbsp;! 🙏</h2>
                 <p>Bonjour {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: ''))) }},</p>
-                <p>Votre location <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée&nbsp;?</p>
-                <p>Votre avis aide les autres voyageurs à choisir, et aide {{ $store ?: 'le loueur' }} à s'améliorer. Ça prend moins d'une minute.</p>
+                <p>{{ $onSite ? 'Votre réservation' : 'Votre location' }} <strong>{{ $title }}</strong>@if($store) chez <strong>{{ $store }}</strong>@endif est terminée. Comment s'est-elle passée&nbsp;?</p>
+                <p>Votre avis aide les autres voyageurs à choisir, et aide {{ $store ?: ($onSite ? 'la société' : 'le loueur') }} à s'améliorer. Ça prend moins d'une minute.</p>
             @else
-                <h2>Thanks for renting with us! 🙏</h2>
+                <h2>{{ $onSite ? 'Thanks for booking with us!' : 'Thanks for renting with us!' }} 🙏</h2>
                 <p>Hello {{ \Illuminate\Support\Str::ucfirst((string) ($reservation->first_name ?: ($reservation->name ?: 'there'))) }},</p>
-                <p>Your rental of <strong>{{ $title }}</strong>@if($store) from <strong>{{ $store }}</strong>@endif is complete. How did it go?</p>
+                <p>{{ $onSite ? 'Your booking' : 'Your rental of' }} <strong>{{ $title }}</strong>@if($store) from <strong>{{ $store }}</strong>@endif is complete. How did it go?</p>
                 <p>Your review helps other travellers choose, and helps {{ $store ?: 'the company' }} get better. It takes less than a minute.</p>
             @endif
 

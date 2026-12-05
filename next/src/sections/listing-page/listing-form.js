@@ -70,6 +70,10 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
 
   // Per hour / tour / trip: one date, price counted once (see isPerBooking)
   const perBooking = isPerBooking(per);
+  // Date field labels: arrival / departure for stays, start / end on site, pickup / return otherwise
+  let dateLabels = 'rental';
+  if (STAY_CATEGORIES.includes(category)) dateLabels = 'stay';
+  else if (startsOnSite(category)) dateLabels = 'event';
   const hourly = String(per).toLowerCase() === 'hour';
 
   // Memoize disabled date ranges
@@ -266,7 +270,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               <Typography variant="caption" sx={{ color: 'error.main', display: 'block', mb: 1, fontWeight: 600 }}>
                 {perBooking
                   ? t('Choose a date to continue.')
-                  : t('Choose your pickup and return dates to continue.')}
+                  : t(startsOnSite(category) ? 'Choose your start and end dates to continue.' : 'Choose your pickup and return dates to continue.')}
               </Typography>
             )}
             <FilterTime
@@ -276,7 +280,7 @@ export default function ListingForm({ tour, action = 'Book Now' }) {
               maxDate={new Date(enddate)}
               disabledDateRanges={disabledDateRanges}
               singleDate={perBooking}
-              dateLabels={STAY_CATEGORIES.includes(category) ? 'stay' : 'rental'}
+              dateLabels={dateLabels}
               sx={{
                 borderRadius: 1.5,
                 bgcolor: 'background.paper',

@@ -68,9 +68,11 @@ class ReviewRequestMail extends Mailable implements ShouldQueue
     public function build()
     {
         $title = $this->reservation->listing->title ?? 'rents.ma';
+        // Activities, tours, excursions, services: a booking, not a rental
+        $onSite = \App\Support\BookingKind::onSite(optional($this->reservation->listing)->category);
         $subject = $this->lang === 'fr'
-            ? "Comment s'est passée votre location ? ({$title})"
-            : "How was your rental? ({$title})";
+            ? ($onSite ? "Comment s'est passée votre réservation ? ({$title})" : "Comment s'est passée votre location ? ({$title})")
+            : ($onSite ? "How was your booking? ({$title})" : "How was your rental? ({$title})");
 
         return $this->subject($subject)->view('emails.review_request');
     }

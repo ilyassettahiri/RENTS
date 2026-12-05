@@ -136,7 +136,7 @@ export default async function ServicesPage() {
       <Container component="section" maxWidth={false} sx={{ pb: { xs: 8, md: 10 }, px: { xs: '16px', lg: '50px' } }}>
         {/* How booking works, before the details (same three steps as the home page) */}
         <Box sx={{ mb: { xs: 8, md: 10 } }}>
-          <HomeHowItWorks />
+          <HomeHowItWorks start />
         </Box>
 
         <Typography component="h2" variant="h5" sx={{ mb: 2, fontSize: { xs: 20, md: 24 } }}>
