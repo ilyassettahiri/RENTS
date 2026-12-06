@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { unstable_noStore as noStore } from 'next/cache';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -64,7 +65,14 @@ export async function generateMetadata() {
 }
 
 async function getToursData() {
-  const { data } = await fetchApi('/tour/search?page=1', undefined, 600);
+  const { ok, data } = await fetchApi('/tour/search?page=1', undefined, 600);
+  if (!ok) {
+    // Temporary API problem: don't cache a page without tours (it stayed empty for 10 minutes).
+    // This visit is rendered fresh, and a cached page that already exists keeps being served,
+    // as on the home page.
+    noStore();
+    return null;
+  }
   return data;
 }
 
