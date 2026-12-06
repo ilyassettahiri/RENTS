@@ -2447,8 +2447,6 @@ class ListingController extends JsonApiController
             $listing->save();
             $this->saveLongStayPrices($listing, $request, 'attributes');
 
-            $thumb = $imagePathssmall[0];
-
 
         foreach ($imagePathslarge as $index => $largePath) {
 
