@@ -192,7 +192,7 @@
                             $tr('Check the vehicle with the company before you leave (scratches, fuel level) and take a few photos.', 'Vérifiez le véhicule avec le loueur avant de partir (rayures, niveau de carburant) et prenez quelques photos.'),
                         ],
                         $kind === 'airport-taxis' => [
-                            $tr('Send your flight number and arrival time to the company, so the driver can follow delays.', "Envoyez votre numéro de vol et votre heure d'arrivée au loueur, pour que le chauffeur suive les retards."),
+                            $tr('Send your flight number and arrival time to the company, so the driver can follow delays.', "Envoyez votre numéro de vol et votre heure d'arrivée au prestataire, pour que le chauffeur suive les retards."),
                             $tr('Keep your phone on when you land: the driver may call or message you on WhatsApp.', "Gardez votre téléphone allumé à l'atterrissage : le chauffeur peut vous appeler ou vous écrire sur WhatsApp."),
                         ],
                         in_array($kind, ['activities', 'tours', 'excursions'], true) => [

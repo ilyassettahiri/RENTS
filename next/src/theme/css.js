@@ -15,13 +15,9 @@ export const paper = ({ theme, bgcolor, dropdown }) => ({
       color: bgcolor,
     }),
   }),
-  backgroundImage: `url(${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/assets/cyan-blur.png), url(${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/assets/red-blur.png)`,
-  backgroundRepeat: 'no-repeat, no-repeat',
-  backgroundPosition: 'top right, left bottom',
-  backgroundSize: '50%, 50%',
-  ...(theme.direction === 'rtl' && {
-    backgroundPosition: 'top left, right bottom',
-  }),
+  // The template's two blur pictures (assets/cyan-blur.png, red-blur.png) were never on the CDN:
+  // every menu, drawer and dropdown asked for them and got a 404 (2026-12-05). 'none' looks the same.
+  backgroundImage: 'none',
   ...(dropdown && {
     padding: theme.spacing(0.5),
     boxShadow: theme.customShadows.dropdown,

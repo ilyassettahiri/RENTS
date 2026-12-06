@@ -10,15 +10,16 @@
     <link rel="apple-touch-icon" sizes="76x76" href="%PUBLIC_URL%/apple-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>RENTS.ma</title>
-    <!-- Preload font, then load asynchronously -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@500;600;700&display=swap" as="style" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@500;600;700&display=swap" media="print" onload="this.onload=null;this.removeAttribute('media');" />
+    <!-- Account pages stay out of search results (like the sign-in pages on rents.ma) -->
+    <meta name="robots" content="noindex" />
+    <!-- Fonts served from the portal itself, not Google Fonts (visitors' IP addresses went to Google).
+         Preloaded: icons, and Poppins for body text (500), buttons (700) and headings (900). -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/material-icons-round.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="%PUBLIC_URL%/fonts/fonts.css" />
 
-    <link
-      href="https://fonts.googleapis.com/css?family=Material+Icons+Round"
-      rel="stylesheet"
-    />
-    
   </head>
 
   <body>

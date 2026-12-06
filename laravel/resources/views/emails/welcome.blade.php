@@ -100,18 +100,18 @@
         @endphp
         <div class="content">
             <h2>{{ $tr('Welcome aboard', 'Bienvenue') }}, {{ \Illuminate\Support\Str::ucfirst((string) ($user->first_name ?: ($user->name ?: ''))) }}{{ $fr ? ' !' : '!' }} 👋</h2>
-            <p>{!! $tr('Thank you for joining <strong>RENTS.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>RENTS.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de loueurs locaux vérifiés.') !!}</p>
+            <p>{!! $tr('Thank you for joining <strong>RENTS.ma</strong>, the rental marketplace for Morocco: scooters with surf racks, cars, surf gear and activities from verified local companies.', 'Merci de votre inscription sur <strong>RENTS.ma</strong>, la place de marché de la location au Maroc : scooters avec porte-planche, voitures, matériel de surf et activités, auprès de sociétés locales vérifiées.') !!}</p>
 
             <div class="features">
                 <ul>
                     <li>🛵 {!! $tr('<strong>Book in a minute:</strong> choose your dates, nothing to pay online.', '<strong>Réservez en une minute :</strong> choisissez vos dates, rien à payer en ligne.') !!}</li>
                     <li>🚚 {!! $tr('<strong>Delivered to your stay:</strong> many companies bring your rental to your hotel or riad.', '<strong>Livré à votre hébergement :</strong> beaucoup de loueurs apportent votre location à votre hôtel ou riad.') !!}</li>
-                    <li>💬 {!! $tr('<strong>Talk to the company:</strong> by WhatsApp or phone, before and during the rental.', '<strong>Échangez avec le loueur :</strong> par WhatsApp ou par téléphone, avant et pendant la location.') !!}</li>
+                    <li>💬 {!! $tr('<strong>Talk to the provider:</strong> by WhatsApp or phone, before and during your rental or activity.', '<strong>Échangez avec le prestataire :</strong> par WhatsApp ou par téléphone, avant et pendant votre location ou activité.') !!}</li>
                 </ul>
             </div>
 
             <div class="btn-wrapper">
-                <a href="{{ $site }}" class="btn">{{ $tr('Explore Available Rentals', 'Voir les locations') }}</a>
+                <a href="{{ $site }}" class="btn">{{ $tr('Explore rentals and activities', 'Voir les locations et activités') }}</a>
             </div>
             <p style="text-align:center; font-size:13px;">
                 <a href="{{ $site }}/dashboard/reservations">{{ $tr('My reservations', 'Mes réservations') }}</a> ·

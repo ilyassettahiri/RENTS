@@ -75,7 +75,8 @@ export default function AccountLayout({ children }) {
     };
   }, [userProfile]);
 
-  const defaultAvatar = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/images/member.jpg`;
+  // No photo: the Avatar shows its own placeholder (images/member.jpg was never on the CDN: a 404 on every account page)
+  const defaultAvatar = null;
 
   const image = useMemo(() => {
     if (!userProfile?.data?.attributes) return defaultAvatar;

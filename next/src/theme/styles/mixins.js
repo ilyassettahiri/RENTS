@@ -175,13 +175,8 @@ export function paper({ theme, color, dropdown }) {
       color: color ?? varAlpha(theme.vars.palette.background.paperChannel, 0.9),
       blur: 20,
     }),
-    backgroundImage: `url(${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/assets/cyan-blur.png), url(${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/assets/red-blur.png)`,
-    backgroundRepeat: 'no-repeat, no-repeat',
-    backgroundPosition: 'top right, left bottom',
-    backgroundSize: '50%, 50%',
-    ...(theme.direction === 'rtl' && {
-      backgroundPosition: 'top left, right bottom',
-    }),
+    // No blur pictures: they were never on the CDN (404 on every menu), see theme/css.js
+    backgroundImage: 'none',
     ...(dropdown && {
       padding: theme.spacing(0.5),
       boxShadow: theme.customShadows.dropdown,

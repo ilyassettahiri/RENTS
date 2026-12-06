@@ -73,7 +73,8 @@ export default function Nav({ open, onClose }) {
     };
   }, [userProfile]);
 
-  const defaultAvatar = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_BASE_URL}/images/member.jpg`;
+  // No photo: the Avatar shows the name's first letter (images/member.jpg was never on the CDN: a 404 on every account page)
+  const defaultAvatar = null;
 
   const image = useMemo(() => {
     if (!userProfile?.data?.attributes) return defaultAvatar;
@@ -151,7 +152,7 @@ export default function Nav({ open, onClose }) {
       <Stack spacing={1.5} alignItems="center" sx={{ textAlign: 'center', pb: 2, pt: 1 }}>
         <Box sx={{ position: 'relative' }}>
           <Avatar
-            src={imageUrl || image}
+            src={imageUrl || image || undefined}
             alt={user ? user.name : ''}
             sx={{
               width: 72,
@@ -159,7 +160,9 @@ export default function Nav({ open, onClose }) {
               boxShadow: (theme) => `0 4px 16px ${alpha(theme.palette.common.black, 0.08)}`,
               border: (theme) => `3px solid ${theme.palette.background.paper}`,
             }}
-          />
+          >
+            {!(imageUrl || image) && user ? user.name.charAt(0) : undefined}
+          </Avatar>
           <Box
             component="label"
             htmlFor="mobile-profile-image-upload"
